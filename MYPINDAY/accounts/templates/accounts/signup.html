@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>회원가입 테스트</title>
+</head>
+<body>
+    <h2>회원가입 테스트</h2>
+    <form method="POST">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">가입하기</button>
+    </form>
+    <br>
+    <a href="{% url 'login' %}">이미 계정이 있나요? 로그인하러 가기</a>
+</body>
+</html>

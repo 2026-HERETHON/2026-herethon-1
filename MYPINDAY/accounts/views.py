@@ -1,3 +1,61 @@
-from django.shortcuts import render
+from django.shortcuts import render, redirect
+from django.contrib.auth import login as auth_login
+from django.contrib.auth.forms import AuthenticationForm
+from django.http import JsonResponse
+from django.contrib.auth import get_user_model
+from .forms import SignUpForm
+from django.contrib.auth import logout
+from django.contrib.auth.decorators import login_required
+from django.contrib import messages
 
-# Create your views here.
+User = get_user_model()
+
+def signup(request):
+    if request.method == 'POST':
+        form = SignUpForm(request.POST)
+        if form.is_valid():
+            user = form.save()
+            auth_login(request, user)
+            return redirect('signup_complete')
+    else:
+        form = SignUpForm()
+    
+    return render(request, 'accounts/signup.html', {'form': form})
+
+def signup_complete(request):
+    return render(request, 'accounts/signup_complete.html')
+
+def login(request):
+    if request.method == 'POST':
+        form = AuthenticationForm(request, data=request.POST)
+        if form.is_valid():
+            auth_login(request, form.get_user())
+            return redirect('home:index')
+    else:
+        form = AuthenticationForm()
+    
+    return render(request, 'accounts/login.html', {'form': form})
+
+def check_email(request):
+    email = request.GET.get('email', None)
+    exists = User.objects.filter(email=email).exists()
+    return JsonResponse({'is_taken': exists})
+
+def check_username(request):
+    username = request.GET.get('username', None)
+    exists = User.objects.filter(username=username).exists()
+    return JsonResponse({'is_taken': exists})
+
+def logout_view(request):
+    if request.method == 'POST':
+        logout(request)
+        return redirect('login')
+    
+@login_required
+def delete_account_view(request):
+    if request.method == 'POST':
+        user = request.user
+        user.delete()
+        messages.success(request, "계정 탈퇴가 완료되었습니다.")
+        return redirect('signup')
+    return redirect('signup')
