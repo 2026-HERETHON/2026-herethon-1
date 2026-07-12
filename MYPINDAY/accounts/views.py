@@ -30,7 +30,7 @@ def login(request):
         form = AuthenticationForm(request, data=request.POST)
         if form.is_valid():
             auth_login(request, form.get_user())
-            return redirect('home:index')
+            return redirect('home:home')
     else:
         form = AuthenticationForm()
     
