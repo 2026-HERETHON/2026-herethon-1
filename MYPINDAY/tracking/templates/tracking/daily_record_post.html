@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>MY PIN DAY - 오늘의 기록</title>
+</head>
+<body>
+
+<div class="daily-record-page daily-record-post">
+
+    {% if messages %}
+        <ul class="messages">
+            {% for message in messages %}
+                <li class="message {{ message.tags }}">{{ message }}</li>
+            {% endfor %}
+        </ul>
+    {% endif %}
+
+    <form method="post" class="daily-record-form" novalidate>
+        {% csrf_token %}
+
+        {% if form.non_field_errors %}
+            <div class="form-errors">{{ form.non_field_errors }}</div>
+        {% endif %}
+
+        {% include "tracking/_common_top_fields.html" %}
+
+        <div class="field-group" id="field-exercise-yn" data-exercise-toggle>
+            <label>운동 여부</label>
+            {{ form.exercise_yn }}
+            {% if form.exercise_yn.errors %}
+                <div class="field-error">{{ form.exercise_yn.errors }}</div>
+            {% endif %}
+        </div>
+
+        <div class="field-group" id="field-exercise-intensity" data-show-when="exercise_yn=Y">
+            <label>운동 강도</label>
+            {{ form.exercise_intensity }}
+            {% if form.exercise_intensity.errors %}
+                <div class="field-error">{{ form.exercise_intensity.errors }}</div>
+            {% endif %}
+        </div>
+
+        <div class="field-group" id="field-sleep-quality">
+            <label>수면의 질</label>
+            {{ form.sleep_quality }}
+            {% if form.sleep_quality.errors %}
+                <div class="field-error">{{ form.sleep_quality.errors }}</div>
+            {% endif %}
+        </div>
+
+        {% include "tracking/_scale_fields.html" %}
+
+        <button type="submit" class="btn-primary btn-save">저장</button>
+
+    </form>
+</div>
+
+</body>
+</html>

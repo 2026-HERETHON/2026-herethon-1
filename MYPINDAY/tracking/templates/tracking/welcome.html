@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>MY PIN DAY</title>
+</head>
+<body>
+
+<div class="welcome-page">
+
+    {% if messages %}
+        <ul class="messages">
+            {% for message in messages %}
+                <li class="message {{ message.tags }}">{{ message }}</li>
+            {% endfor %}
+        </ul>
+    {% endif %}
+
+    <div class="welcome-heart-icon"></div>
+
+    <h1 class="welcome-title">
+        {{ user.username }} 님<br>
+        돌아오신 걸 환영합니다!
+    </h1>
+
+    <a href="{% url 'tracking:daily_record_create' %}" class="btn-primary btn-go-record">
+        오늘 건강 데이터 기록하러 가기
+    </a>
+
+</div>
+
+</body>
+</html>

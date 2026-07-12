@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>MY PIN DAY - 오늘의 기록</title>
+</head>
+<body>
+
+<div class="daily-record-page daily-record-progress">
+
+    {% if messages %}
+        <ul class="messages">
+            {% for message in messages %}
+                <li class="message {{ message.tags }}">{{ message }}</li>
+            {% endfor %}
+        </ul>
+    {% endif %}
+
+    <form method="post" class="daily-record-form" novalidate>
+        {% csrf_token %}
+
+        {% if form.non_field_errors %}
+            <div class="form-errors">{{ form.non_field_errors }}</div>
+        {% endif %}
+
+        {% include "tracking/_common_top_fields.html" %}
+
+        {% include "tracking/_scale_fields.html" %}
+
+        <button type="submit" class="btn-primary btn-save">저장</button>
+
+    </form>
+</div>
+
+</body>
+</html>
