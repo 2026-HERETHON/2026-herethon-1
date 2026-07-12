@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>Calendar</title>
+</head>
+<body>
+
+<h1>Calendar Page</h1>
+
+<p>기록 개수 : {{ records|length }}</p>
+
+<hr>
+
+<h3>기록된 날짜</h3>
+
+{% for record in records %}
+    <p>
+        <a href="{% url 'home:summary' record.record_date|date:'Y-m-d' %}">
+            {{ record.record_date }}
+        </a>
+    </p>
+{% endfor %}
+
+</body>
+</html>

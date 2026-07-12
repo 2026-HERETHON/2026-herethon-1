@@ -50,9 +50,12 @@
         </div>
 
         {% include "tracking/_scale_fields.html" %}
-
-        <button type="submit" class="btn-primary btn-save">저장</button>
-
+        
+        {% if is_edit %}
+        <button type="submit">수정하기</button>
+        {% else %}
+        <button type="submit">저장하기</button>
+        {% endif %}
     </form>
 </div>
 

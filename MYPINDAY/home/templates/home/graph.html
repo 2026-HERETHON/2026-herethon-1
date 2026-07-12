@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>Graph</title>
+</head>
+<body>
+
+<h1>기록 요약</h1>
+
+<p>
+기간 :
+{{ period_text }}
+</p>
+
+<p>
+선택 기간 :
+{{ period_name }}
+</p>
+
+<p>
+선택 증상 :
+{{ symptom_name }}
+</p>
+
+<hr>
+
+<h3>그래프 데이터</h3>
+
+{% for item in graph_data %}
+
+<p>
+
+{{ item.date }}
+
+→
+
+{{ item.value }}
+
+</p>
+
+{% empty %}
+
+<p>기록이 없습니다.</p>
+
+{% endfor %}
+
+<hr>
+
+<h3>JSON</h3>
+
+<pre>
+
+{{ graph_json }}
+
+</pre>
+
+</body>
+</html>
