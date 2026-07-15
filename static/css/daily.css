@@ -1,0 +1,232 @@
+*{
+    box-sizing: border-box;
+}
+body{
+    margin: 0;
+    background: #FFE4EA;
+}
+
+
+.myHeaderContainer{
+    display: flex;
+    justify-content: space-between;
+}
+.myLogo{
+    padding: 20px;
+}
+.myPagePin{
+    padding: 50px;
+}
+.myPagePinTxt{
+    color: #705959;
+    font-family: Paperlogy;
+    font-weight: 500;
+    font-size: 25px;
+    letter-spacing: 1px;
+}
+
+
+.bigBox{
+    max-width: 900px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 34px;
+    padding: 20px;
+}
+.heartCondition, .heartCondition1, .heartCondition2{
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+.heartCondition span, .heartCondition1 span, .heartCondition2 span{
+    color: #995656;
+    font-family: Recipekorea;
+    font-size: 20px;
+    font-style: normal;
+    font-weight: 800;
+    line-height: normal;
+}
+.heartCondition1{
+    display: flex;
+    flex-direction: column;
+}
+
+/* ===== 오늘의 마음 상태 (선택 가능한 하트 버튼) ===== */
+.threeImg{
+    display: flex;
+    gap: 18px;
+}
+.heartBtn{
+    border: none;
+    background: transparent;
+    padding: 4px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: inline-flex;
+    line-height: 0;
+    transition: transform .15s ease, box-shadow .15s ease;
+}
+.heartBtn img{
+    display: block;
+    pointer-events: none;
+}
+.heartBtn:hover{
+    transform: translateY(-2px);
+}
+.heartBtn.active{
+    box-shadow: 0 0 0 3px #fff, 0 0 0 6px #B16E75;
+    transform: translateY(-2px);
+}
+
+.fiveBtns, .twoBtns, .fourBtns, .threeBtns{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+.fiveBtn, .twoBtn, .fourBtn, .threeBtn, .saveBtn{
+    border: none;
+    background: #fff;
+    border-radius: 10px;
+    padding: 10px;
+    padding-left: 15px;
+    padding-right: 15px;
+    margin-right: 10px;
+    color: #B16E75;
+    text-align: center;
+    font-family: Paperlogy;
+    font-size: 13px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: normal;
+    box-shadow: 0 4px 4px 0 rgba(0, 0, 0, 0.25);
+    cursor: pointer;
+    
+}
+.fiveBtn:hover, .twoBtn:hover, .fourBtn:hover, .threeBtn:hover{
+    background: #B16E75;
+    color: #fff;
+}
+.fiveBtn.active, .twoBtn.active, .fourBtn.active, .threeBtn.active{
+    background: #B16E75;
+    color: #fff;
+}
+
+/* ===== 라디오 스케일 (관절/근육통, 건망증) ===== */
+.ratingScale{
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+.ratingScale .scaleLabel{
+    color: #B16E75;
+    font-family: 'Paperlogy', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    white-space: nowrap;
+}
+.ratingScale .scaleOptions{
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+.ratingScale input[type="radio"]{
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    width: 22px;
+    height: 22px;
+    min-width: 22px;
+    min-height: 22px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    border: 2px solid #C98E93;
+    background: #fff;
+    background-clip: padding-box;
+    outline: none;
+    cursor: pointer;
+    margin: 0;
+    padding: 0;
+}
+.ratingScale input[type="radio"]:checked{
+    background: #B16E75;
+    border-color: #B16E75;
+}
+.ratingScale input[type="radio"]:focus-visible{
+    outline: 2px solid #B16E75;
+    outline-offset: 2px;
+}
+
+
+/* ===== 최근 생리 (캘린더) ===== */
+.dateInputWrap{
+    position: relative;
+    width: 100%;
+}
+.dateInput{
+    border: none;
+    border-radius: 7px;
+    padding: 10px 38px 10px 14px;
+    box-shadow: 0 4px 4px 0 rgba(0, 0, 0, 0.25);
+    width: 100%;
+    box-sizing: border-box;
+    background: #fff;
+    color: #B16E75;
+    font-family: Paperlogy;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+}
+.dateInput::-webkit-calendar-picker-indicator{
+    position: absolute;
+    right: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+}
+.dateIcon{
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #B16E75;
+    pointer-events: none;
+}
+
+
+.btnContainer{
+    display: flex;
+    justify-content: center;
+    padding: 20px 0 60px;
+}
+.saveBtn{
+    border: none;
+    font-weight: 900;
+    font-size: 20px;
+    color: #B16E75;
+    padding: 20px 90px;
+    box-shadow: 0 4px 4px 0 rgba(0, 0, 0, 0.25);
+    cursor: pointer;
+}
+.saveBtn:hover{
+    transform: translateY(-2px);
+}
+.heartCondition2{
+    display: flex;
+    flex-direction: column;
+    width: 150px;
+}
+@media (max-width: 600px){
+    .bigBox{
+        padding: 20px 24px 40px;
+    }
+    .myPagePin{
+        padding: 20px;
+    }
+    .saveBtn{
+        padding: 18px 50px;
+    }
+}
