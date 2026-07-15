@@ -10,6 +10,10 @@
 
 <p>기록 개수 : {{ records|length }}</p>
 
+{% if banner_message %}
+<div>{{ banner_message }}</div>
+{% endif %}
+
 <hr>
 
 <h3>기록된 날짜</h3>
