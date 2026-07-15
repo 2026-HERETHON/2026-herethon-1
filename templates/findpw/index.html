@@ -1,0 +1,44 @@
+
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>마이핀데이</title>
+    <link rel="stylesheet" href="/static/css/findpw.css">
+</head>
+<body>
+    <div class="frame">
+        <header class="myHeader">
+            <div class="myHeaderContainer">
+                <img src="../img/01a9f1a53c1fffd67329c95949f7294261923b46.png" class="myLogo" width="200">
+            </div>
+        </header>
+    </div>
+
+    <form class="Container" id="findpwForm" novalidate>
+        <div class="welcomeBox">
+            <div class="welcomeTxt">비밀번호 찾기</div>
+            <div class="subTxt">가입하신 이메일을 입력하시면<br>비밀번호 재설정 링크를 보내드립니다.</div>
+
+            <div class="emailContainer">
+                <div class="emailTxt">이메일</div>
+                <input class="emailBox" type="email" id="emailInput" autocomplete="email">
+            </div>
+
+            <div class="pwContainer">
+                <button class="pwBox" type="submit">비밀번호 재설정 링크 전송</button>
+            </div>
+
+            <!-- 미가입 이메일일 때만 표시되는 에러 박스 -->
+            <div class="errorBox" id="errorBox">
+                <p>가입되지 않은 이메일입니다.</p>
+                <p>입력한 정보를 다시 확인해 주세요.</p>
+            </div>
+        </div>
+    </form>
+
+    <script src="/static/js/findpw.js"></script>
+</body>
+</html>
