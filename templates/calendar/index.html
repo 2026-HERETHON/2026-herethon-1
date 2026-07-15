@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>캘린더 | MY PIN DAY</title>
+<link rel="stylesheet" href="/static/css/calendar.css">
+</head>
+<body>
+<main class="frame calendar">
+
+  <img class="calendar__logo" src="/static/images/logo.svg" alt="MY PIN DAY 로고">
+
+  <nav class="calendar__nav">
+    <a href="/templates/home/index.html" class="calendar__nav-link">마이페이지</a>
+    <span class="calendar__nav-divider" aria-hidden="true"></span>
+    <a href="/templates/pins/index.html" class="calendar__nav-link">핀마크</a>
+  </nav>
+
+  <div class="calendar__notice">
+    <button type="button" class="calendar__notice-close" aria-label="닫기">X</button>
+    <p class="calendar__notice-text">
+      최근 월경 주기에 이전과 다른 변화가 보이기 시작했어요. 아직은 자연스러운 변화일 수 있으니 너무 걱정하지 마세요.<br>
+      지금부터 몸의 변화를 차근차근 기록하면 앞으로의 변화를 더 잘 이해할 수 있어요.
+    </p>
+  </div>
+
+  <div class="calendar__grid">
+
+    <div class="calendar__toolbar">
+      <p class="calendar__month"><strong>July</strong> 2026</p>
+      <div class="calendar__view-toggle">
+        <button type="button" class="calendar__view-btn">Week</button>
+        <button type="button" class="calendar__view-btn calendar__view-btn--active">Month</button>
+      </div>
+      <div class="calendar__nav-controls">
+        <button type="button" class="calendar__nav-arrow" aria-label="이전 달">&#8249;</button>
+        <button type="button" class="calendar__today-btn">Today</button>
+        <button type="button" class="calendar__nav-arrow" aria-label="다음 달">&#8250;</button>
+      </div>
+    </div>
+
+    <div class="calendar__weekdays">
+      <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
+    </div>
+
+    <div class="calendar__days">
+      <div class="calendar__day calendar__day--muted"><span class="calendar__day-num">28</span></div>
+      <div class="calendar__day calendar__day--muted"><span class="calendar__day-num">29</span></div>
+      <div class="calendar__day calendar__day--muted"><span class="calendar__day-num">30</span></div>
+      <div class="calendar__day">
+        <span class="calendar__day-num">Jul 1</span>
+        <span class="calendar__dot calendar__dot--pink"></span>
+      </div>
+      <div class="calendar__day">
+        <span class="calendar__day-num">2</span>
+        <span class="calendar__dot calendar__dot--yellow"></span>
+      </div>
+      <div class="calendar__day">
+        <span class="calendar__day-num">3</span>
+        <span class="calendar__dot calendar__dot--yellow"></span>
+      </div>
+      <div class="calendar__day">
+        <span class="calendar__day-num">4</span>
+        <span class="calendar__dot calendar__dot--blue"></span>
+      </div>
+
+      <div class="calendar__day">
+        <span class="calendar__day-num">5</span>
+        <span class="calendar__dot calendar__dot--pink"></span>
+      </div>
+      <div class="calendar__day">
+        <span class="calendar__day-num">6</span>
+        <span class="calendar__dot calendar__dot--pink"></span>
+      </div>
+      <div class="calendar__day">
+        <span class="calendar__day-num">7</span>
+        <span class="calendar__dot calendar__dot--pink"></span>
+      </div>
+      <div class="calendar__day">
+        <span class="calendar__day-num calendar__day-num--today">8</span>
+        <span class="calendar__dot calendar__dot--blue"></span>
+      </div>
+      <div class="calendar__day">
+        <span class="calendar__day-num">9</span>
+        <span class="calendar__dot calendar__dot--blue"></span>
+      </div>
+      <div class="calendar__day"><span class="calendar__day-num">10</span></div>
+      <div class="calendar__day"><span class="calendar__day-num">11</span></div>
+
+      <div class="calendar__day"><span class="calendar__day-num">12</span></div>
+      <div class="calendar__day"><span class="calendar__day-num">13</span></div>
+      <div class="calendar__day"><span class="calendar__day-num">14</span></div>
+      <div class="calendar__day"><span class="calendar__day-num">15</span></div>
+      <div class="calendar__day"><span class="calendar__day-num">16</span></div>
+      <div class="calendar__day"><span class="calendar__day-num">17</span></div>
+      <div class="calendar__day"><span class="calendar__day-num">18</span></div>
+
+      <div class="calendar__day"><span class="calendar__day-num">19</span></div>
+      <div class="calendar__day"><span class="calendar__day-num">20</span></div>
+      <div class="calendar__day"><span class="calendar__day-num">21</span></div>
+      <div class="calendar__day"><span class="calendar__day-num">22</span></div>
+      <div class="calendar__day"><span class="calendar__day-num">23</span></div>
+      <div class="calendar__day"><span class="calendar__day-num">24</span></div>
+      <div class="calendar__day"><span class="calendar__day-num">25</span></div>
+
+      <div class="calendar__day"><span class="calendar__day-num">26</span></div>
+      <div class="calendar__day"><span class="calendar__day-num">27</span></div>
+      <div class="calendar__day"><span class="calendar__day-num">28</span></div>
+      <div class="calendar__day"><span class="calendar__day-num">29</span></div>
+      <div class="calendar__day"><span class="calendar__day-num">30</span></div>
+      <div class="calendar__day"><span class="calendar__day-num">31</span></div>
+      <div class="calendar__day calendar__day--muted"><span class="calendar__day-num">Aug 1</span></div>
+
+      <div class="calendar__day calendar__day--muted"><span class="calendar__day-num">2</span></div>
+      <div class="calendar__day calendar__day--muted"><span class="calendar__day-num">3</span></div>
+      <div class="calendar__day calendar__day--muted"><span class="calendar__day-num">4</span></div>
+      <div class="calendar__day calendar__day--muted"><span class="calendar__day-num">5</span></div>
+      <div class="calendar__day calendar__day--muted"><span class="calendar__day-num">6</span></div>
+      <div class="calendar__day calendar__day--muted"><span class="calendar__day-num">7</span></div>
+      <div class="calendar__day calendar__day--muted"><span class="calendar__day-num">8</span></div>
+    </div>
+
+  </div>
+
+</main>
+</body>
+</html>
