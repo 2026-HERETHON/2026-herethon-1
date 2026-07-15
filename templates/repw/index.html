@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>마이핀데이</title>
+    <link rel="stylesheet" href="/static/css/repw.css">
+</head>
+<body>
+    <div class="frame">
+        <header class="myHeader">
+            <div class="myHeaderContainer">
+                <img src="../img/01a9f1a53c1fffd67329c95949f7294261923b46.png" class="myLogo" width="200">
+            </div>
+        </header>
+    </div>
+
+    <form class="Container" id="repwForm" novalidate>
+        <div class="welcomeBox">
+            <div class="welcomeTxt">비밀번호 재설정</div>
+
+            <div class="emailContainer">
+                <div class="emailTxt">이메일</div>
+                <div class="inputWrap">
+                    <input class="emailBox" type="email" id="emailInput" autocomplete="email">
+                    <button type="button" class="dupCheckBtn" id="verifyBtn">인증</button>
+                </div>
+            </div>
+
+            <div class="pwContainer">
+                <div class="pwTxt">새 비밀번호 입력</div>
+                <div class="inputWrap">
+                    <input class="pwBox" type="password" id="pwInput" autocomplete="new-password">
+                    <button type="button" class="togglePwBtn" aria-label="비밀번호 보기">
+                        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"></path>
+                            <circle cx="12" cy="12" r="3"></circle>
+                            <line class="eyeSlash" x1="2" y1="2" x2="22" y2="22"></line>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <div class="pwContainer">
+                <div class="pwTxt">새 비밀번호 확인</div>
+                <div class="inputWrap">
+                    <input class="pwBox" type="password" id="repwInput" autocomplete="new-password">
+                    <button type="button" class="togglePwBtn" aria-label="비밀번호 보기">
+                        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"></path>
+                            <circle cx="12" cy="12" r="3"></circle>
+                            <line class="eyeSlash" x1="2" y1="2" x2="22" y2="22"></line>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 미가입 이메일, 비밀번호 불일치 등의 경우에만 표시되는 에러 박스 -->
+            <div class="errorBox" id="errorBox">
+                <p>가입되지 않은 이메일입니다.</p>
+                <p>입력한 정보를 다시 확인해 주세요.</p>
+            </div>
+
+            <button class="Btn" type="submit">확인</button>
+        </div>
+    </form>
+
+    <script src="/static/js/repw.css"></script>
+</body>
+</html>
