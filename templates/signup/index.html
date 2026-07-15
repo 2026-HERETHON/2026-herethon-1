@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>마이핀데이</title>
+    <link rel="stylesheet" href="/static/css/signup.css">
+</head>
+<body>
+    <div class="frame">
+        <header class="myHeader">
+            <div class="myHeaderContainer">
+                <img src="../img/01a9f1a53c1fffd67329c95949f7294261923b46.png" class="myLogo" width="200">
+            </div>
+        </header>
+    </div>
+
+    <form class="Container" id="signupForm" novalidate>
+        <div class="welcomeBox">
+            <div class="welcomeTxt">welcome to my pin day!</div>
+
+            <div class="emailContainer">
+                <div class="emailTxt">이메일</div>
+                <div class="inputWrap">
+                    <input class="emailBox" type="email" id="emailInput" autocomplete="email">
+                    <button type="button" class="dupCheckBtn" id="emailDupCheckBtn">중복확인</button>
+                </div>
+            </div>
+
+            <div class="idContainer">
+                <div class="idTxt">아이디</div>
+                <div class="inputWrap">
+                    <input class="idBox" type="text" id="idInput" autocomplete="username">
+                    <button type="button" class="dupCheckBtn" id="idDupCheckBtn">중복확인</button>
+                </div>
+            </div>
+
+            <div class="pwContainer">
+                <div class="pwTxt">비밀번호</div>
+                <div class="inputWrap">
+                    <input class="pwBox" type="password" id="pwInput" autocomplete="new-password">
+                    <button type="button" class="togglePwBtn" aria-label="비밀번호 보기">
+                        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"></path>
+                            <circle cx="12" cy="12" r="3"></circle>
+                            <line class="eyeSlash" x1="2" y1="2" x2="22" y2="22"></line>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <div class="repwContainer">
+                <div class="repwTxt">비밀번호 확인</div>
+                <div class="inputWrap">
+                    <input class="repwBox" type="password" id="repwInput" autocomplete="new-password">
+                    <button type="button" class="togglePwBtn" aria-label="비밀번호 보기">
+                        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"></path>
+                            <circle cx="12" cy="12" r="3"></circle>
+                            <line class="eyeSlash" x1="2" y1="2" x2="22" y2="22"></line>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <div class="agreeContainer">
+                <input class="agree" type="checkbox" id="agreeCheckbox">
+                <label for="agreeCheckbox">개인정보 동의 (필수)</label>
+            </div>
+
+            <!-- 중복된 아이디/이메일, 비밀번호 불일치 등의 경우에만 표시되는 에러 박스 -->
+            <div class="errorBox" id="errorBox">
+                <p>중복된 아이디 또는 이메일입니다.</p>
+            </div>
+
+            <button class="signupBtn" type="submit">가입하기</button>
+        </div>
+    </form>
+
+    <script src="/static/js/signup.js"></script>
+</body>
+</html>
