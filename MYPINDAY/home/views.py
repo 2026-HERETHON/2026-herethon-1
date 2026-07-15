@@ -3,13 +3,13 @@ from django.contrib.auth.decorators import login_required
 from django.utils import timezone
 import json
 from datetime import timedelta
-
+from .utils import get_banner_message
 from tracking.models import DailyRecord
 
 
 @login_required
 def home_view(request):
-    today = timezone.localdate()
+    banner_message = get_banner_message(request.user)
 
     records = DailyRecord.objects.filter(
         user=request.user
@@ -31,9 +31,11 @@ def home_view(request):
     context = {
         "records": records,
         "events": events,
+        "events_json": json.dumps(events),
+        "banner_message": banner_message,
     }
 
-    return render(request, "home/calendar.html", context)
+    return render(request,"home/calendar.html",context)
 
 
 @login_required
