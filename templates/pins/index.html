@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>다른 사람들이 작성한 핀 한번에 보기 | MY PIN DAY</title>
+<link rel="stylesheet" href="/static/css/pins.css">
+</head>
+<body>
+<main class="frame pins">
+
+  <img class="pins__bg-decoration" src="/static/images/logo.svg" alt="">
+
+  <nav class="pins__nav">
+    <a href="/templates/home/index.html" class="pins__nav-link">마이페이지</a>
+    <span class="pins__nav-divider" aria-hidden="true"></span>
+    <a href="#" class="pins__nav-link">핀마크</a>
+  </nav>
+
+  <div class="pins__card"></div>
+
+  <div class="pins__tabs">
+    <div class="pins__tabs-bg"></div>
+    <div class="pins__tab-active-bg"></div>
+    <button type="button" class="pins__tab pins__tab--1">전체</button>
+    <button type="button" class="pins__tab pins__tab--2 pins__tab--active">신체적 변화</button>
+    <button type="button" class="pins__tab pins__tab--3">정신적 변화</button>
+    <button type="button" class="pins__tab pins__tab--4">극복방법</button>
+  </div>
+
+  <div class="pins__zoom">
+    <button type="button" class="pins__zoom-btn" aria-label="확대">
+      <img class="pins__zoom-icon" src="/static/images/pin-zoom-icon-body.svg" alt="">
+      <img class="pins__zoom-plus" src="/static/images/pin-zoom-plus.svg" alt="">
+    </button>
+    <button type="button" class="pins__zoom-btn pins__zoom-btn--out" aria-label="축소">
+      <img class="pins__zoom-icon" src="/static/images/pin-zoom-minus.svg" alt="">
+    </button>
+  </div>
+
+  <img class="pins__timeline-line" src="/static/images/pin-timeline-line.svg" alt="">
+
+  <!-- 클러스터 1: 변화시작 -->
+  <img class="pins__marker pins__marker--large-1" src="/static/images/pin-marker-large-left.svg" alt="">
+  <img class="pins__marker pins__marker--1" src="/static/images/pin-marker-small.svg" alt="">
+  <img class="pins__marker pins__marker--2" src="/static/images/pin-marker-small.svg" alt="">
+  <img class="pins__marker pins__marker--3" src="/static/images/pin-marker-small.svg" alt="">
+  <img class="pins__marker pins__marker--4" src="/static/images/pin-marker-small.svg" alt="">
+  <img class="pins__glow pins__glow--1" src="/static/images/pin-glow-red.svg" alt="">
+  <img class="pins__dot pins__dot--1" src="/static/images/pin-dot-gray.svg" alt="">
+  <p class="pins__label pins__label--1">변화시작</p>
+
+  <!-- 클러스터 2: 완경 진행중 -->
+  <img class="pins__marker pins__marker--5" src="/static/images/pin-marker-small.svg" alt="">
+  <img class="pins__marker pins__marker--6" src="/static/images/pin-marker-small.svg" alt="">
+  <img class="pins__marker pins__marker--7" src="/static/images/pin-marker-small.svg" alt="">
+  <img class="pins__marker pins__marker--8" src="/static/images/pin-marker-small.svg" alt="">
+  <img class="pins__glow pins__glow--2" src="/static/images/pin-glow-pink.svg" alt="">
+  <img class="pins__dot pins__dot--2" src="/static/images/pin-dot-red.svg" alt="">
+  <p class="pins__label pins__label--2">완경 진행중</p>
+
+  <!-- 클러스터 3: 완경 이후 -->
+  <img class="pins__marker pins__marker--large-2" src="/static/images/pin-marker-large-right.svg" alt="">
+  <img class="pins__marker pins__marker--9" src="/static/images/pin-marker-small.svg" alt="">
+  <img class="pins__glow pins__glow--3" src="/static/images/pin-glow-pink.svg" alt="">
+  <img class="pins__dot pins__dot--3" src="/static/images/pin-dot-gray.svg" alt="">
+  <p class="pins__label pins__label--3">완경 이후</p>
+
+  <div class="pins__pagination">
+    <img src="/static/images/pin-pagination-dot-active.svg" alt="">
+    <img src="/static/images/pin-pagination-dot-inactive.svg" alt="">
+  </div>
+
+  <form class="pins__input-bar">
+    <div class="pins__select">
+      <span class="pins__select-stepper">
+        <img class="pins__select-arrow pins__select-arrow--up" src="/static/images/pin-input-stepper-arrow.svg" alt="">
+        <img class="pins__select-arrow pins__select-arrow--down" src="/static/images/pin-input-stepper-arrow.svg" alt="">
+      </span>
+      <span class="pins__select-label">정신적 변화</span>
+    </div>
+    <input type="text" class="pins__input" placeholder="입력해 주세요">
+    <button type="submit" class="pins__submit">완료</button>
+  </form>
+
+</main>
+</body>
+</html>
