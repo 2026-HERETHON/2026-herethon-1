@@ -1,0 +1,11 @@
+from django.urls import path
+from . import views
+
+app_name = 'home' 
+
+urlpatterns = [
+    path("", views.home_view, name="home"),
+    path("summary/<str:record_date>/", views.summary_view, name="summary"),
+    path("record/<str:record_date>/", views.record_detail_view, name="record_detail"),
+    path("graph/", views.graph_view, name="graph"),
+]

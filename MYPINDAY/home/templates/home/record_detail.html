@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>Summary</title>
+</head>
+<body>
+<h2>{{ record_date }}</h2>
+
+<p>마음 상태 : {{ record.get_mood_display }}</p>
+
+<p>열감 : {{ record.get_hot_flash_count_display }}</p>
+
+<p>식은땀 : {{ record.get_night_sweat_count_display }}</p>
+
+<p>질 건조 : {{ record.get_vaginal_dryness_count_display }}</p>
+
+<p>관절통 : {{ record.joint_muscle_pain }}</p>
+
+<p>건망증 : {{ record.forgetfulness }}</p>
+
+{% if record.sleep_quality %}
+<p>수면 : {{ record.get_sleep_quality_display }}</p>
+{% endif %}
+
+<a href="{% url 'tracking:daily_record_edit' record.record_date|date:'Y-m-d' %}">
+    수정하기
+</a>
+
+</body>
+</html>
