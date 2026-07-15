@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>마이핀데이</title>
+    <link rel="stylesheet" href="/static/css/graph.css">
+</head>
+<body>
+    <div class="frame">
+        <header class="myHeader">
+            <div class="myHeaderContainer">
+                <img src="../img/01a9f1a53c1fffd67329c95949f7294261923b46.png" class="myLogo" width="200">
+                <div class="myPagePin">
+                    <div class="myPagePinTxt">
+                        <a href="../mypage/mypage.html" class="myPagePinLink">마이페이지</a>
+                        <span class="myPagePinDivider">|</span>
+                        <a href="../pinmark/pinmark.html" class="myPagePinLink">핀마크</a>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <main class="myMain">
+            <div class="dateContainer">
+                <button class="week active" data-range="week">1주</button>
+                <button class="week" data-range="month">1개월</button>
+                <button class="week" data-range="6month">6개월</button>
+                <button class="week" data-range="year">1년</button>
+            </div>
+
+            <div class="chartCard">
+                <div class="chartCardHeader">
+                    <div class="detailDate" id="detailDate">2026년 7월 11일 - 2026년 7월 17일</div>
+
+                    <div class="mySelectWrap">
+                        <select id="metricSelect">
+                            <option value="hotflash">열감발생횟수</option>
+                            <option value="sleep">식은땀 발생으로 잠에서 깬 횟수 </option>
+                            <option value="mood">질 건조증으로 인한 가려움, 작열감</option>
+                        </select>
+                        <img src="../img/formkit_down.svg" class="mySelectArrow" width="15"></img>
+                    </div>
+                </div>
+
+                <div class="chartArea" id="chartArea"></div>
+
+            </div>
+        </main>
+    </div>
+
+    <script src="/static/js/graph.js"></script>
+</body>
+</html>

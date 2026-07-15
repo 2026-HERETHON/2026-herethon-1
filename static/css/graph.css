@@ -1,0 +1,356 @@
+/* body{
+    background: #FFE4EA;
+}
+.myHeaderContainer{
+    display: flex;
+    justify-content: space-between;
+}
+.myLogo{
+    padding: 20px;
+}
+.myPagePin{
+    padding: 50px;
+}
+.myPagePinTxt{
+    color: #705959;
+    font-family: Paperlogy;
+    font-weight: 500;
+    font-size: 25px;
+} */
+
+@font-face {
+    font-family: 'Paperlogy';
+    src: url('../fonts/Paperlogy-1Thin.woff2') format('woff2');
+    font-weight: 100;
+    font-style: normal;
+    font-display: swap;
+}
+@font-face {
+    font-family: 'Paperlogy';
+    src: url('../fonts/Paperlogy-2ExtraLight.woff2') format('woff2');
+    font-weight: 200;
+    font-style: normal;
+    font-display: swap;
+}
+@font-face {
+    font-family: 'Paperlogy';
+    src: url('../fonts/Paperlogy-3Light.woff2') format('woff2');
+    font-weight: 300;
+    font-style: normal;
+    font-display: swap;
+}
+@font-face {
+    font-family: 'Paperlogy';
+    src: url('../fonts/Paperlogy-4Regular.woff2') format('woff2');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+@font-face {
+    font-family: 'Paperlogy';
+    src: url('../fonts/Paperlogy-5Medium.woff2') format('woff2');
+    font-weight: 500;
+    font-style: normal;
+    font-display: swap;
+}
+@font-face {
+    font-family: 'Paperlogy';
+    src: url('../fonts/Paperlogy-6SemiBold.woff2') format('woff2');
+    font-weight: 600;
+    font-style: normal;
+    font-display: swap;
+}
+@font-face {
+    font-family: 'Paperlogy';
+    src: url('../fonts/Paperlogy-7Bold.woff2') format('woff2');
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+}
+@font-face {
+    font-family: 'Paperlogy';
+    src: url('../fonts/Paperlogy-8ExtraBold.woff2') format('woff2');
+    font-weight: 800;
+    font-style: normal;
+    font-display: swap;
+}
+@font-face {
+    font-family: 'Paperlogy';
+    src: url('../fonts/Paperlogy-9Black.woff2') format('woff2');
+    font-weight: 900;
+    font-style: normal;
+    font-display: swap;
+}
+
+:root{
+    --bg: #FFE4EA;
+    --card: #FFFFFF;
+    --ink: #705959;
+    --ink-soft: #A98F8F;
+    --line: #F0A6BB;
+    --line-dark: #E07C99;
+    --grid: #F3DCE2;
+    --pill-inactive-text: #B67D8E;
+}
+
+*{
+    box-sizing: border-box;
+}
+
+body{
+    margin: 0;
+    background: var(--bg);
+    font-family: 'Paperlogy', 'Pretendard', 'Apple SD Gothic Neo', sans-serif;
+    color: var(--ink);
+}
+
+.myHeaderContainer{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.myLogo{
+    padding: 20px;
+}
+
+.myPagePin{
+    padding: 50px;
+}
+
+.myPagePinTxt{
+    color: #705959;
+    font-family: 'Paperlogy', sans-serif;
+    font-weight: 500;
+    font-size: 25px;
+    white-space: nowrap;
+}
+
+.myPagePinLink{
+    color: inherit;
+    font: inherit;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.myPagePinDivider{
+    margin: 0 10px;
+    color: var(--ink-soft);
+}
+
+.myMain{
+    max-width: 1100px;
+    margin: 0 auto 60px;
+    padding: 0 24px;
+}
+
+
+.dateContainer{
+    display: flex;
+    background: #AC676E;
+    border-radius: 15px;
+    padding: 6px;
+    gap: 4px;
+}
+
+.week{
+    flex: 1;
+    border: none;
+    background: transparent;
+    padding: 12px 0;
+    border-radius: 13px;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 600;
+    color: #fff;
+    cursor: pointer;
+    transition: background .2s ease, color .2s ease, box-shadow .2s ease;
+}
+
+.week:hover{
+    color: var(--line-dark);
+}
+
+.week.active{
+    background: #FFFFFF;
+    color: #AC676E;
+    box-shadow: 0 2px 6px rgba(112, 89, 89, 0.15);
+}
+
+.week:focus-visible{
+    outline: 2px solid var(--line-dark);
+    outline-offset: 2px;
+}
+
+
+.chartCard{
+    margin-top: 22px;
+    background: transparent;
+}
+
+.chartCardHeader{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 14px;
+}
+
+.detailDate{
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--ink);
+}
+
+.mySelectWrap{
+    position: relative;
+}
+
+.mySelectWrap select{
+    appearance: none;
+    -webkit-appearance: none;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ink);
+    background: #FFFFFF;
+    /* border: 1px solid #F0C3CF; */
+    border: none;
+    border-radius: 13px;
+    padding: 8px 32px 8px 16px;
+    cursor: pointer;
+    box-shadow: 0 4px 4px 0 rgba(0, 0, 0, 0.25);
+}
+
+.mySelectWrap select:focus-visible{
+    outline: 2px solid var(--line-dark);
+    outline-offset: 2px;
+}
+
+.mySelectArrow{
+    position: absolute;
+    right: 14px;
+    top: 50%;
+    transform: translateY(-55%);
+    pointer-events: none;
+    color: var(--ink-soft);
+    font-size: 14px;
+}
+
+.chartArea{
+    background: #FFFFFF;
+    border-radius: 18px;
+    padding: 20px 18px 12px;
+    box-shadow: 0 4px 4px 0 rgba(0, 0, 0, 0.25);
+}
+
+.chartState{
+    padding: 60px 0;
+    text-align: center;
+    color: var(--ink-soft);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.chartArea svg{
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.chart-grid-line{
+    stroke: var(--grid);
+    stroke-width: 1;
+}
+
+.chart-axis-label{
+    fill: var(--ink-soft);
+    font-family: 'Paperlogy', sans-serif;
+    font-size: 12px;
+}
+
+.chart-x-label{
+    fill: var(--ink);
+    font-family: 'Paperlogy', sans-serif;
+    font-size: 12px;
+}
+
+.chart-line{
+    fill: none;
+    stroke: var(--line);
+    stroke-width: 3;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.chart-point{
+    fill: #FFFFFF;
+    stroke: var(--line-dark);
+    stroke-width: 3;
+    cursor: pointer;
+}
+
+.chart-point.active-point{
+    fill: var(--line-dark);
+}
+
+.chart-tooltip{
+    position: absolute;
+    background: #705959;
+    color: #FFF9F9;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 6px 10px;
+    border-radius: 8px;
+    pointer-events: none;
+    transform: translate(-50%, -130%);
+    white-space: nowrap;
+    opacity: 0;
+    transition: opacity .12s ease;
+}
+
+.chart-tooltip::after{
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 100%;
+    transform: translateX(-50%);
+    border: 5px solid transparent;
+    border-top-color: #705959;
+}
+
+.chart-tooltip.visible{
+    opacity: 1;
+}
+
+.chartWrap{
+    position: relative;
+}
+
+.chartPager{
+    display: flex;
+    justify-content: center;
+    gap: 6px;
+    padding: 14px 0 4px;
+}
+
+.chartPager .dot{
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #E3A9B6;
+}
+
+@media (max-width: 480px){
+    .myPagePinTxt{
+        font-size: 16px;
+    }
+    .myPagePin{
+        padding: 20px;
+    }
+    .week{
+        font-size: 13px;
+        padding: 10px 0;
+    }
+}
