@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>마이핀데이</title>
+    <link rel="stylesheet" href="/static/css/daily.css">
+</head>
+<body>
+    <div class="frame">
+        <header class="myHeader">
+            <div class="myHeaderContainer">
+                <img src="../img/01a9f1a53c1fffd67329c95949f7294261923b46.png" class="myLogo" width="200">
+                <div class="myPagePin">
+                    <div class="myPagePinTxt">마이페이지 | 핀마크</div>
+                </div>
+            </div>
+        </header>
+    </div>
+    <section class="bigBox" id="bigBox">
+
+        <!-- 공통: 오늘의 마음 상태 -->
+        <div class="heartCondition1" data-order-period="1" data-order-exercise="1">
+            <span>오늘의 마음 상태</span>
+            <div class="threeImg" data-field="mood">
+                <button type="button" class="heartBtn" data-value="happy">
+                    <img src="../img/KakaoTalk_20260712_002139508_02.png" width="70" alt="행복">
+                </button>
+                <button type="button" class="heartBtn" data-value="upset">
+                    <img src="../img/KakaoTalk_20260712_002139508_01.png" width="70" alt="속상">
+                </button>
+                <button type="button" class="heartBtn" data-value="soso">
+                    <img src="../img/KakaoTalk_20260712_002139508.png" width="70" alt="그저그럼">
+                </button>
+            </div>
+        </div>
+
+        <!-- 공통: 열감(안면홍조) -->
+        <div class="heartCondition" data-order-period="2" data-order-exercise="2">
+            <span>열감(안면홍조) 발생횟수</span>
+            <div class="fiveBtns" data-field="hotFlashCount">
+                <button type="button" class="fiveBtn">없음</button>
+                <button type="button" class="fiveBtn">1회</button>
+                <button type="button" class="fiveBtn">2-3회</button>
+                <button type="button" class="fiveBtn">4-5회</button>
+                <button type="button" class="fiveBtn">수시로</button>
+            </div>
+        </div>
+
+        <!-- 공통: 식은땀(야간 발한) -->
+        <div class="heartCondition" data-order-period="3" data-order-exercise="3">
+            <span>식은땀(야간 발한) 발생으로 잠에서 깬 횟수</span>
+            <div class="fiveBtns" data-field="nightSweatCount">
+                <button type="button" class="fiveBtn">없음</button>
+                <button type="button" class="fiveBtn">1회</button>
+                <button type="button" class="fiveBtn">2-3회</button>
+                <button type="button" class="fiveBtn">4-5회</button>
+                <button type="button" class="fiveBtn">수시로</button>
+            </div>
+        </div>
+
+        <!-- 공통: 질 건조증 -->
+        <div class="heartCondition" data-order-period="4" data-order-exercise="4">
+            <span>질 건조증으로 인한 가려움,작열감</span>
+            <div class="fiveBtns" data-field="vaginalDryness">
+                <button type="button" class="fiveBtn">없음</button>
+                <button type="button" class="fiveBtn">1회</button>
+                <button type="button" class="fiveBtn">2-3회</button>
+                <button type="button" class="fiveBtn">4-5회</button>
+                <button type="button" class="fiveBtn">수시로</button>
+            </div>
+        </div>
+
+        <!-- 생리 모드 전용: 생리주기 변동성 -->
+        <div class="heartCondition" data-order-period="7">
+            <span>생리주기 변동성</span>
+            <div class="twoBtns" data-field="periodRegularity">
+                <button type="button" class="twoBtn">규칙적</button>
+                <button type="button" class="twoBtn">불규칙적</button>
+            </div>
+        </div>
+
+        <!-- 생리 모드 전용: 최근 생리 (캘린더) -->
+        <div class="heartCondition2" data-order-period="8">
+            <span>최근 생리</span>
+            <div class="dateInputWrap">
+                <input type="date" class="dateInput" id="lastPeriodInput" data-field="lastPeriodDate" aria-label="최근 생리 날짜 선택">
+                <svg class="dateIcon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="5" width="18" height="16" rx="3"></rect>
+                    <line x1="16" y1="3" x2="16" y2="7"></line>
+                    <line x1="8" y1="3" x2="8" y2="7"></line>
+                    <line x1="3" y1="10" x2="21" y2="10"></line>
+                </svg>
+            </div>
+        </div>
+
+        <!-- 운동 모드 전용: 운동 여부 -->
+        <div class="heartCondition" data-order-exercise="5">
+            <span>운동 여부</span>
+            <div class="twoBtns" data-field="exerciseYn">
+                <button type="button" class="twoBtn">예</button>
+                <button type="button" class="twoBtn">아니오</button>
+            </div>
+        </div>
+
+        <!-- 운동 모드 전용: 운동 강도 -->
+        <div class="heartCondition" data-order-exercise="6">
+            <span>운동 강도</span>
+            <div class="threeBtns" data-field="exerciseIntensity">
+                <button type="button" class="threeBtn">격한 운동</button>
+                <button type="button" class="threeBtn">가벼운 운동</button>
+                <button type="button" class="threeBtn">해당없음</button>
+            </div>
+        </div>
+
+        <!-- 공통: 수면의 질 (모드별 위치가 다름: 생리모드=9번째, 운동모드=7번째) -->
+        <div class="heartCondition" data-order-period="9" data-order-exercise="7">
+            <span>수면의 질</span>
+            <div class="fourBtns" data-field="sleepQuality">
+                <button type="button" class="fourBtn">숙면</button>
+                <button type="button" class="fourBtn">수면 방해</button>
+                <button type="button" class="fourBtn">초기 불면증</button>
+                <button type="button" class="fourBtn">불면증</button>
+            </div>
+        </div>
+
+        <!-- 공통: 관절 및 근육통 (모드별 위치가 다름: 생리모드=5번째, 운동모드=8번째) -->
+        <div class="heartCondition" data-order-period="5" data-order-exercise="8">
+            <span>관절 및 근육통 정도</span>
+            <div class="ratingScale">
+                <span class="scaleLabel">증상이 매우 심하다</span>
+                <div class="scaleOptions" data-field="jointPain">
+                    <input type="radio" name="joint" value="5">
+                    <input type="radio" name="joint" value="4">
+                    <input type="radio" name="joint" value="3">
+                    <input type="radio" name="joint" value="2">
+                    <input type="radio" name="joint" value="1">
+                </div>
+                <span class="scaleLabel">증상이 없거나 거의 없다</span>
+            </div>
+        </div>
+
+        <!-- 공통: 건망증/집중력 저하 (모드별 위치가 다름: 생리모드=6번째, 운동모드=9번째) -->
+        <div class="heartCondition" data-order-period="6" data-order-exercise="9">
+            <span>건망증/집중력 저하</span>
+            <div class="ratingScale">
+                <span class="scaleLabel">증상이 매우 심하다</span>
+                <div class="scaleOptions" data-field="memory">
+                    <input type="radio" name="memory" value="5">
+                    <input type="radio" name="memory" value="4">
+                    <input type="radio" name="memory" value="3">
+                    <input type="radio" name="memory" value="2">
+                    <input type="radio" name="memory" value="1">
+                </div>
+                <span class="scaleLabel">증상이 없거나 거의 없다</span>
+            </div>
+        </div>
+
+    </section>
+    <div class="btnContainer">
+        <button class="saveBtn" type="button" id="saveBtn">저장</button>
+    </div>
+    <script src="daily.js"></script>
+</body>
+</html>
