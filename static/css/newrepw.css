@@ -1,0 +1,202 @@
+*{
+    box-sizing: border-box;
+}
+body{
+    margin: 0;
+    background: #FFE4EA;
+    min-height: 100vh;
+}
+.myHeaderContainer{
+    display: flex;
+    align-items: center;
+}
+.myLogo{
+    padding: 20px;
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* ===== Container ===== */
+.Container{
+    background: rgba(255, 255, 255, 0.60);
+    box-shadow: 0 4px 4px 0 rgba(0, 0, 0, 0.25);
+    width: 90%;
+    max-width: 540px;
+    padding: 50px 45px 40px;
+    margin: 60px auto;
+    position: relative;
+}
+.Container::before{
+    content: "";
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    background: #F7B8C4;
+}
+
+.welcomeBox{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+.welcomeTxt{
+    color: #AC676E;
+    text-align: left;
+    /* align-self: flex-start; */
+    font-family: Recipekorea;
+    font-size: clamp(24px, 5.5vw, 32px);
+    font-style: normal;
+    font-weight: 800;
+    line-height: normal;
+    margin-bottom: 10px;
+    text-shadow: 2px 4px 0px #fff;
+}
+.subTxt{
+    color: #7B4141;
+    text-align: center;
+    font-family: Paperlogy;
+    font-size: 15px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 1.6;
+    margin-bottom: 10px;
+    width: 100%;
+}
+
+/* ===== Inputs ===== */
+.pwContainer{
+    width: 100%;
+    margin-top: 20px;
+}
+.pwTxt{
+    color: #7B4141;
+    font-family: Paperlogy;
+    font-size: 15px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: normal;
+    margin-bottom: 6px;
+}
+
+.inputWrap{
+    position: relative;
+    width: 100%;
+}
+
+.pwBox{
+    border: none;
+    border-radius: 10px;
+    padding: 10px 44px 10px 10px;
+    box-shadow: 0 4px 4px 0 rgba(0, 0, 0, 0.25);
+    width: 100%;
+    box-sizing: border-box;
+    font-family: Paperlogy;
+    font-size: 15px;
+    color: #7B4141;
+}
+
+/* 비밀번호 보기/숨기기 아이콘 */
+.togglePwBtn{
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: #7B4141;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding-bottom: 5px;
+}
+.togglePwBtn .eyeSlash{
+    display: block;
+}
+.togglePwBtn.showing .eyeSlash{
+    display: none;
+}
+.pwBox::-ms-reveal,
+.pwBox::-ms-clear{
+    display: none;
+}
+.pwBox::-webkit-credentials-auto-fill-button,
+.pwBox::-webkit-strong-password-auto-fill-button{
+    display: none !important;
+    visibility: hidden;
+    pointer-events: none;
+    position: absolute;
+    right: 0;
+}
+
+/* ===== 에러 박스: 비밀번호가 서로 다를 때만 표시 ===== */
+.errorBox{
+    display: none;
+    width: 100%;
+    margin-top: 20px;
+    background: #4E3B36;
+    color: #fff;
+    border-radius: 23px;
+    padding: 14px 16px;
+    text-align: center;
+    font-family: Paperlogy;
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 1.5;
+}
+.errorBox p{
+    margin: 0;
+}
+.errorBox.show{
+    display: block;
+}
+
+/* ===== 비밀번호 변경 완료 버튼 ===== */
+.Btn{
+    border: none;
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: 0 4px 4px 0 rgba(0, 0, 0, 0.25);
+    color: #E8AFAF;
+    text-align: center;
+    font-family: KOTRA_BOLD;
+    font-size: 25px;
+    font-style: normal;
+    font-weight: 800;
+    line-height: normal;
+    padding: 10px 100px;
+    cursor: pointer;
+    align-self: center;
+    margin-top: 30px;
+}
+.Btn:hover{
+    background: #FFF6F7;
+}
+
+/* ===== 반응형 ===== */
+@media (max-width: 600px){
+    .Container{
+        width: 92%;
+        padding: 40px 28px 30px;
+        margin: 40px auto;
+    }
+    .Btn{
+        width: 100%;
+        padding: 10px 0;
+        font-size: 18px;
+    }
+}
+
+@media (max-width: 380px){
+    .Container{
+        padding: 32px 20px 24px;
+        margin: 24px auto;
+    }
+    .welcomeTxt{
+        margin-bottom: 6px;
+    }
+}
