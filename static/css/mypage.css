@@ -1,0 +1,149 @@
+*{
+    box-sizing: border-box;
+}
+body{
+    background: #FFE4EA;
+    margin: 0;
+}
+.myHeaderContainer{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.myNav{
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding-right: 40px;
+}
+.navLink{
+    color: #705959;
+    font-weight: 500;
+    font-size: 18px;
+    text-decoration: none;
+}
+.navDivider{
+    color: #705959;
+    opacity: 0.5;
+}
+.myLogo{
+    padding: 20px;
+}
+.myPageContent{
+    max-width: 960px;
+    margin: 30px auto 60px;
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+.myPagePin{
+    padding: 50px;
+}
+.myPagePinTxt{
+    color: #705959;
+    font-family: Paperlogy;
+    font-weight: 500;
+    font-size: 25px;
+}
+.idBox, .emailBox, .pwBox, .userBox{
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    
+}
+.id, .email, .pw, .userType, .userChange{
+    border-radius: 6px;
+    border: 1px solid #656565;
+    box-shadow: 0 4px 4px 0 rgba(0, 0, 0, 0.25);
+    padding: 12px 14px;
+    font-size: 16px;
+}
+.id, .email{
+    max-width: 400px;
+    background: #fff;
+}
+.id:focus, .email:focus{
+    outline: 2px solid #705959;
+}
+.pw, .userType, .userChange{
+    background: #fff;
+    max-width: 250px;
+    color: #705959;
+    cursor: pointer;
+    text-align: center;
+}
+.userType, .userChange{
+    padding: 10px 70px;
+}
+.pw:hover, .userType:hover, .userChange:hover{
+    background: #f7f0f0;
+}
+.idtxt, .emailtxt, .pwtxt, .usertxt{
+    color: #705959;
+    font-weight: 600;
+    font-size: 22px;
+}
+.userTypeRow{
+    display: flex;
+    gap: 16px;
+}
+.changeSave{
+    align-self: center;
+    width: 100%;
+    max-width: 400px;
+    border-radius: 8px;
+    box-shadow: 0 4px 4px 0 rgba(0, 0, 0, 0.25);
+    padding: 16px;
+    border: none;
+    background: #705959;
+    color: #fff;
+    font-weight: 700;
+    font-size: 18px;
+    cursor: pointer;
+    margin-top: 60px;
+}
+.changeSave:hover{
+    background: #5c4949;
+}
+footer{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-bottom: 40px;
+}
+.line{
+    width: 80%;
+    /* max-width: 900px; */
+    border-top: 2px dotted #705959;
+    margin-bottom: 40px;
+}
+.footerBox{
+    display: flex;
+    gap: 220px;
+    align-items: flex-start;
+    
+}
+.logoutTxt{
+    color: #000;
+    font-weight: 500;
+    font-size: 16px;
+    cursor: pointer;
+}
+.deleteTxt{
+    color: #F00;
+    font-weight: 700;
+    font-size: 16px;
+    cursor: pointer;
+}
+.deleteAlert{
+    color: #000;
+    font-weight: 400;
+    font-size: 13px;
+    line-height: 1.4;
+}
+.delete{
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    max-width: 420px;
+}

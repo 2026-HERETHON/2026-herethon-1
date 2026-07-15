@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>마이핀데이</title>
+    <link rel="stylesheet" href="/static/css/mypage.css">
+</head>
+<body>
+    <div class="frame">
+        <header class="myHeader">
+            <div class="myHeaderContainer">
+                <img src="../img/01a9f1a53c1fffd67329c95949f7294261923b46.png" class="myLogo" width="200">
+                <nav class="myNav">
+                    <a href="#" class="navLink">마이페이지</a>
+                    <span class="navDivider">|</span>
+                    <a href="#" class="navLink">핀마크</a>
+                </nav>
+            </div>
+        </header>
+        
+    </div>
+    <main class="myPageContent">
+        <div class="idBox">
+            <span class="idtxt">아이디</span>
+            <input class="id" type="text">
+        </div>
+        <div class="emailBox">
+            <span class="emailtxt">이메일</span>
+            <input class="email" type="email">
+        </div>
+        <div class="pwBox">
+            <span class="pwtxt">비밀번호</span>
+            <button class="pw">비밀번호 재설정</button>
+        </div>
+        <div class="userBox">
+            <span class="usertxt">사용자 유형</span>
+            <div class="userTypeRow">
+                <button class="userType">완경 이후</button>
+                <button class="userChange">변경하러 가기</button>
+            </div>
+        </div>
+        <button class="changeSave">변경사항 저장</button>
+    </main>
+    <footer>
+        <div class="line"></div>
+        <div class="footerBox">
+            <div class="logout">
+                <span class="logoutTxt">로그아웃</span>
+            </div>
+            <div class="delete">
+                <span class="deleteTxt">계정 삭제</span>
+                <span class="deleteAlert">계정 삭제시 기록한 건강 데이터는 서버에서 완전히 삭제되며 복구할 수 없습니다. </span>
+            </div>
+        </div>
+    </footer>
+    <script src="mypage.js"></script>
+</body>
+</html>
