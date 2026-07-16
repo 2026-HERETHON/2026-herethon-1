@@ -1,0 +1,85 @@
+*{
+    box-sizing: border-box;
+}
+body{
+    margin: 0;
+    background: #FFE4EA;
+    min-height: 100vh;
+}
+.myHeaderContainer{
+    display: flex;
+    align-items: center;
+}
+.myLogo{
+    padding: 20px;
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* ===== Container ===== */
+.Container{
+    background: rgba(255, 255, 255, 0.60);
+    box-shadow: 0 4px 4px 0 rgba(0, 0, 0, 0.25);
+    width: 90%;
+    max-width: 540px;
+    padding: 80px 45px;
+    margin: 60px auto;
+    position: relative;
+}
+.Container::before{
+    content: "";
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    background: #F7B8C4;
+}
+
+.welcomeBox{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+.welcomeTxt{
+    color: #AC676E;
+    text-align: center;
+    font-family: Recipekorea;
+    font-size: clamp(24px, 5.5vw, 32px);
+    font-style: normal;
+    font-weight: 600;
+    line-height: normal;
+    margin-bottom: 20px;
+    text-shadow: 2px 4px 0px #fff;
+}
+.subTxt{
+    color: #7B4141;
+    text-align: center;
+    font-family: Paperlogy;
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: 1.6;
+    width: 100%;
+}
+
+/* ===== 반응형 ===== */
+@media (max-width: 600px){
+    .Container{
+        width: 92%;
+        padding: 60px 28px;
+        margin: 40px auto;
+    }
+}
+
+@media (max-width: 380px){
+    .Container{
+        padding: 48px 20px;
+        margin: 24px auto;
+    }
+    .welcomeTxt{
+        margin-bottom: 14px;
+    }
+}
