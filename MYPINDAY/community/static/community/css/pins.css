@@ -541,14 +541,17 @@ body {
 }
 
 .pins__input {
+  /* 카테고리 선택 칸(21.51%까지)과 완료 버튼(86.26%부터) 사이 공간을 그대로 채워야
+     text-align: center로 정렬했을 때 실제로 보이는 가운데와 일치함 */
   position: absolute;
-  left: 45.48%;
+  left: 21.51%;
   top: 0;
-  width: 40%;
+  width: 64.75%;
   height: 100%;
   border: none;
   background: none;
   outline: none;
+  text-align: center;
   color: var(--color-placeholder);
   font-family: var(--font-body);
   font-size: var(--fs-30);
