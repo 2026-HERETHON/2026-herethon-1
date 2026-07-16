@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+{% comment %} <!DOCTYPE html>
 <html lang="ko">
 <head>
     <meta charset="UTF-8">
@@ -55,5 +55,79 @@
 
 </pre>
 
+</body>
+</html> {% endcomment %}
+
+
+
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>마이핀데이</title>
+    <link rel="stylesheet" href="{% static 'home/css/graph.css' %}">
+</head>
+<body>
+    <div class="frame">
+        <header class="myHeader">
+            <div class="myHeaderContainer">
+                <img src="{% static 'home/img/01a9f1a53c1fffd67329c95949f7294261923b46.png' %}" class="myLogo" width="200">
+                <div class="myPagePin">
+                    <div class="myPagePinTxt">
+                        <a href="../mypage/mypage.html" class="myPagePinLink">마이페이지</a>
+                        <span class="myPagePinDivider">|</span>
+                        <a href="../pinmark/pinmark.html" class="myPagePinLink">핀마크</a>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <main class="myMain">
+            <!--
+                data-range 값은 views.py가 기대하는 period 값과 정확히 동일해야 함
+                (week / month / 6months / year) -> "6month"였던 오타 수정
+            -->
+            <div class="dateContainer">
+                <button type="button" class="week {% if period == 'week' %}active{% endif %}" data-range="week">1주</button>
+                <button type="button" class="week {% if period == 'month' %}active{% endif %}" data-range="month">1개월</button>
+                <button type="button" class="week {% if period == '6months' %}active{% endif %}" data-range="6months">6개월</button>
+                <button type="button" class="week {% if period == 'year' %}active{% endif %}" data-range="year">1년</button>
+            </div>
+
+            <div class="chartCard">
+                <div class="chartCardHeader">
+                    <!-- period_text는 백엔드가 이미 계산해서 내려줌. JS에서 다시 만들 필요 없음 -->
+                    <div class="detailDate" id="detailDate">{{ period_text }}</div>
+
+                    <div class="mySelectWrap">
+                        <!-- option value도 views.py의 symptom 키(hot_flash/night_sweat/dryness)와 동일하게 맞춤 -->
+                        <select id="metricSelect">
+                            <option value="hot_flash" {% if symptom == "hot_flash" %}selected{% endif %}>열감발생횟수</option>
+                            <option value="night_sweat" {% if symptom == "night_sweat" %}selected{% endif %}>식은땀 발생으로 잠에서 깬 횟수</option>
+                            <option value="dryness" {% if symptom == "dryness" %}selected{% endif %}>질 건조증으로 인한 가려움, 작열감</option>
+                        </select>
+                        <img src="{% static 'home/img/formkit_down.svg' %}" class="mySelectArrow" width="15">
+                    </div>
+                </div>
+
+                <div class="chartArea" id="chartArea"></div>
+            </div>
+        </main>
+    </div>
+
+    <!--
+        graph_data / period / start_date / end_date를 JSON으로 심어둠 (json_script는 자동 이스케이프)
+        전부 views.py가 이미 context로 내려주던 값들 — 백엔드 코드는 그대로, 템플릿에서 더 꺼내 쓰는 것뿐
+        graph.js가 이 값들을 읽어서 기간에 맞게(일/주/월 단위) 묶어서 그래프를 그림
+    -->
+    {{ graph_data|json_script:"graph-data" }}
+    {{ period|json_script:"period-value" }}
+    {{ start_date|json_script:"start-date" }}
+    {{ end_date|json_script:"end-date" }}
+
+    <script src="{% static 'home/js/graph.js' %}"></script>
 </body>
 </html>
