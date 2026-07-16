@@ -30,13 +30,18 @@
   </div>
 
   <div class="pins__zoom">
-    <button type="button" class="pins__zoom-btn" aria-label="확대">
+    <button type="button" class="pins__zoom-btn" data-zoom-in aria-label="확대">
       <img class="pins__zoom-icon" src="{% static 'images/pin-zoom-icon-body.svg' %}" alt="">
       <img class="pins__zoom-plus" src="{% static 'images/pin-zoom-plus.svg' %}" alt="">
     </button>
-    <button type="button" class="pins__zoom-btn pins__zoom-btn--out" aria-label="축소">
+    <button type="button" class="pins__zoom-btn pins__zoom-btn--out" data-zoom-out aria-label="축소">
       <img class="pins__zoom-icon" src="{% static 'images/pin-zoom-minus.svg' %}" alt="">
     </button>
+  </div>
+
+  <div class="pins__pan" data-pan-group hidden>
+    <button type="button" class="pins__pan-btn" data-pan-prev aria-label="이전 구간">‹</button>
+    <button type="button" class="pins__pan-btn" data-pan-next aria-label="다음 구간">›</button>
   </div>
 
   <img class="pins__timeline-line" src="{% static 'images/pin-timeline-line.svg' %}" alt="" data-timeline>
@@ -46,65 +51,50 @@
     <span class="pins__add-pin-connector" aria-hidden="true"></span>
   </div>
 
-  <!-- 클러스터 1: 변화시작 -->
-  <button type="button" class="pins__marker-btn pins__marker--large-1" data-marker aria-label="핀 보기">
-    <img class="pins__marker-img" src="{% static 'images/pin-marker-small.svg' %}" alt="">
-  </button>
-  <button type="button" class="pins__marker-btn pins__marker--1" data-marker aria-label="핀 보기">
-    <img class="pins__marker-img" src="{% static 'images/pin-marker-small.svg' %}" alt="">
-  </button>
-  <button type="button" class="pins__marker-btn pins__marker--2" data-marker aria-label="핀 보기">
-    <img class="pins__marker-img" src="{% static 'images/pin-marker-small.svg' %}" alt="">
-  </button>
-  <button type="button" class="pins__marker-btn pins__marker--3" data-marker aria-label="핀 보기">
-    <img class="pins__marker-img" src="{% static 'images/pin-marker-small.svg' %}" alt="">
-  </button>
-  <button type="button" class="pins__marker-btn pins__marker--4" data-marker aria-label="핀 보기">
-    <img class="pins__marker-img" src="{% static 'images/pin-marker-small.svg' %}" alt="">
-  </button>
+  <!-- 실제 핀: 작성 시 클릭한 위치(timeline_position)에 배치 -->
+  {% for item in timeline_pins %}
+    <button type="button" class="pins__marker-btn" data-marker
+            style="left: {{ item.left_percent }}%;"
+            data-position="{{ item.pin.timeline_position }}"
+            data-pin-id="{{ item.pin.pin_id }}"
+            data-content="{{ item.pin.content }}"
+            data-likes="{{ item.pin.like_count }}"
+            data-scraps="{{ item.pin.scrap_count }}"
+            data-liked="{% if item.pin.pin_id in liked_ids %}true{% else %}false{% endif %}"
+            data-scraped="{% if item.pin.pin_id in scraped_ids %}true{% else %}false{% endif %}"
+            aria-label="핀 보기">
+      <img class="pins__marker-img" src="{% static 'images/pin-marker-small.svg' %}" alt="">
+    </button>
+  {% endfor %}
+
+  <!-- 시기 구분은 장식용으로 고정 -->
   <img class="pins__glow pins__glow--1" src="{% static 'images/pin-glow-red.svg' %}" alt="">
   <img class="pins__dot pins__dot--1" src="{% static 'images/pin-dot-gray.svg' %}" alt="">
   <p class="pins__label pins__label--1">변화시작</p>
-
-  <!-- 클러스터 2: 완경 진행중 -->
-  <button type="button" class="pins__marker-btn pins__marker--5" data-marker aria-label="핀 보기">
-    <img class="pins__marker-img" src="{% static 'images/pin-marker-small.svg' %}" alt="">
-  </button>
-  <button type="button" class="pins__marker-btn pins__marker--6" data-marker aria-label="핀 보기">
-    <img class="pins__marker-img" src="{% static 'images/pin-marker-small.svg' %}" alt="">
-  </button>
-  <button type="button" class="pins__marker-btn pins__marker--7" data-marker aria-label="핀 보기">
-    <img class="pins__marker-img" src="{% static 'images/pin-marker-small.svg' %}" alt="">
-  </button>
-  <button type="button" class="pins__marker-btn pins__marker--8" data-marker aria-label="핀 보기">
-    <img class="pins__marker-img" src="{% static 'images/pin-marker-small.svg' %}" alt="">
-  </button>
   <img class="pins__glow pins__glow--2" src="{% static 'images/pin-glow-pink.svg' %}" alt="">
   <img class="pins__dot pins__dot--2" src="{% static 'images/pin-dot-red.svg' %}" alt="">
   <p class="pins__label pins__label--2">완경 진행중</p>
-
-  <!-- 클러스터 3: 완경 이후 -->
-  <button type="button" class="pins__marker-btn pins__marker--large-2" data-marker aria-label="핀 보기">
-    <img class="pins__marker-img" src="{% static 'images/pin-marker-small.svg' %}" alt="">
-  </button>
-  <button type="button" class="pins__marker-btn pins__marker--9" data-marker aria-label="핀 보기">
-    <img class="pins__marker-img" src="{% static 'images/pin-marker-small.svg' %}" alt="">
-  </button>
   <img class="pins__glow pins__glow--3" src="{% static 'images/pin-glow-pink.svg' %}" alt="">
   <img class="pins__dot pins__dot--3" src="{% static 'images/pin-dot-gray.svg' %}" alt="">
   <p class="pins__label pins__label--3">완경 이후</p>
 
-  <div class="pins__bubble" data-bubble hidden>
-    <p class="pins__bubble-text">변화는 늘 준비 없이 찾아오지만, 그래서 멋지죠.</p>
+  <div class="pins__bubble" data-bubble hidden
+       data-like-url-template="{% url 'community:pin_like_toggle' pin_id=0 %}"
+       data-scrap-url-template="{% url 'community:pin_scrap_toggle' pin_id=0 %}"
+       data-heart-outline="{% static 'images/pin-bubble-heart.svg' %}"
+       data-heart-filled="{% static 'images/pin-bubble-heart-filled.svg' %}"
+       data-bookmark-outline="{% static 'images/pin-bubble-bookmark.svg' %}"
+       data-bookmark-filled="{% static 'images/pin-bubble-bookmark-filled.svg' %}">
+    <p class="pins__bubble-text" data-bubble-text></p>
     <div class="pins__bubble-meta">
-      <span class="pins__bubble-stat">
-        <img src="{% static 'images/pin-bubble-heart.svg' %}" alt="좋아요">
-        <span>500</span>
-      </span>
-      <span class="pins__bubble-stat">
-        <img src="{% static 'images/pin-bubble-bookmark.svg' %}" alt="북마크">
-        <span>64</span>
-      </span>
+      <a href="#" class="pins__bubble-stat" data-bubble-like>
+        <img src="{% static 'images/pin-bubble-heart.svg' %}" alt="좋아요" data-bubble-like-icon>
+        <span data-bubble-likes>0</span>
+      </a>
+      <a href="#" class="pins__bubble-stat" data-bubble-scrap>
+        <img src="{% static 'images/pin-bubble-bookmark.svg' %}" alt="북마크" data-bubble-scrap-icon>
+        <span data-bubble-scraps>0</span>
+      </a>
     </div>
     <img class="pins__bubble-tail" src="{% static 'images/pin-bubble-tail.svg' %}" alt="">
   </div>
@@ -120,6 +110,7 @@
 
   <form class="pins__input-bar" method="post" action="{% url 'community:pin_create' %}">
     {% csrf_token %}
+    <input type="hidden" name="timeline_position" value="0.5" data-position-input>
     <div class="pins__select" data-dropdown>
       <span class="pins__select-stepper" aria-hidden="true">
         <img class="pins__select-arrow pins__select-arrow--up" src="{% static 'images/pin-input-stepper-arrow.svg' %}" alt="">

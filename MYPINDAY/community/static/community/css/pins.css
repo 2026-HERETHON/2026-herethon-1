@@ -156,6 +156,11 @@ body {
   cursor: pointer;
 }
 
+.pins__zoom-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
 .pins__zoom-icon {
   position: absolute;
   left: 12.26%;
@@ -177,6 +182,38 @@ body {
   top: 26.47%;
   width: 35.29%;
   height: 35.29%;
+}
+
+/* ---------- 확대 상태에서 보이는 구간을 좌우로 옮기는 버튼 ---------- */
+.pins__pan {
+  position: absolute;
+  left: 87.96%;
+  top: 39.5%;
+  width: 6.42%;
+  display: flex;
+  gap: clamp(4px, 0.5vw, 8px);
+}
+
+.pins__pan[hidden] {
+  display: none;
+}
+
+.pins__pan-btn {
+  flex: 1;
+  height: clamp(28px, 3.2vw, 50px);
+  border: none;
+  border-radius: 16px;
+  background: #e4dcdc;
+  color: var(--color-brown);
+  font-family: var(--font-body);
+  font-size: var(--fs-25);
+  line-height: 1;
+  cursor: pointer;
+}
+
+.pins__pan-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
 }
 
 /* ---------- 타임라인 ---------- */
@@ -224,7 +261,11 @@ body {
 }
 
 .pins__marker-btn {
+  /* left는 실제 핀 개수/순서에 따라 뷰에서 계산돼 인라인 style로 들어옴 */
   position: absolute;
+  top: 53.82%;
+  width: 2.26%;
+  height: 4.25%;
   border: none;
   background: none;
   padding: 0;
@@ -248,21 +289,6 @@ body {
   height: 100%;
   pointer-events: none;
 }
-
-/* large-1/large-2: 디자인상 기본으로 크게 그려져 있었지만, 그 큰 크기는 "선택된 핀"의
-   크기이므로 기본 상태는 다른 핀과 같은 작은 크기로 두고(핀 끝 위치는 그대로 유지),
-   선택 시에만 .pins__marker--active로 커짐 */
-.pins__marker--large-1 { left: 25.84%; top: 53.82%; width: 2.26%; height: 4.25%; }
-.pins__marker--1       { left: 18.00%; top: 53.82%; width: 2.26%; height: 4.25%; }
-.pins__marker--2       { left: 21.53%; top: 53.82%; width: 2.26%; height: 4.25%; }
-.pins__marker--3       { left: 30.67%; top: 53.82%; width: 2.26%; height: 4.25%; }
-.pins__marker--4       { left: 32.93%; top: 53.82%; width: 2.26%; height: 4.25%; }
-.pins__marker--5       { left: 46.76%; top: 53.82%; width: 2.26%; height: 4.25%; }
-.pins__marker--6       { left: 53.41%; top: 53.82%; width: 2.26%; height: 4.25%; }
-.pins__marker--7       { left: 55.67%; top: 53.82%; width: 2.26%; height: 4.25%; }
-.pins__marker--8       { left: 59.43%; top: 53.82%; width: 2.26%; height: 4.25%; }
-.pins__marker--9       { left: 78.36%; top: 53.82%; width: 2.26%; height: 4.25%; }
-.pins__marker--large-2 { left: 74.59%; top: 53.82%; width: 2.26%; height: 4.25%; }
 
 /* ---------- 핀 클릭 시 나타나는 말풍선 ---------- */
 .pins__bubble {
@@ -308,6 +334,8 @@ body {
   color: #000;
   font-family: var(--font-body);
   font-size: var(--fs-20);
+  text-decoration: none;
+  cursor: pointer;
 }
 
 .pins__bubble-stat img {
@@ -315,11 +343,20 @@ body {
   height: 22px;
 }
 
+.pins__bubble-stat--active {
+  color: #ac676e;
+  font-weight: 700;
+}
+
 /* 내 타임라인 말풍선: 좋아요/북마크 대신 수정 | 삭제 */
 .pins__bubble-actions {
   display: flex;
   align-items: center;
   gap: clamp(12px, 1.2vw, 20px);
+}
+
+.pins__bubble-actions[hidden] {
+  display: none;
 }
 
 .pins__bubble-action {
@@ -337,6 +374,30 @@ body {
   height: 1em;
   background: #4d3030;
   opacity: 0.4;
+}
+
+.pins__bubble-edit-form[hidden] {
+  display: none;
+}
+
+.pins__bubble-edit-textarea {
+  display: block;
+  width: 100%;
+  min-height: 4em;
+  margin: 0 0 10px;
+  padding: 8px;
+  border: 1px solid #968c8c;
+  border-radius: 12px;
+  resize: vertical;
+  color: #4d3030;
+  font-family: var(--font-body);
+  font-size: var(--fs-20);
+}
+
+.pins__bubble-edit-actions {
+  display: flex;
+  align-items: center;
+  gap: clamp(12px, 1.2vw, 20px);
 }
 
 .pins__glow {
