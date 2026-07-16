@@ -1,4 +1,4 @@
-{# 관절/근육통, 건망증 - 1~5점 스케일 라디오. 모든 상태 공통 #}
+{% comment %} {# 관절/근육통, 건망증 - 1~5점 스케일 라디오. 모든 상태 공통 #}
 
 <div class="field-group" id="field-joint-muscle-pain">
     <label>관절 및 근육통 정도</label>
@@ -18,6 +18,45 @@
         <span class="scale-label-left">증상이 매우 심하다</span>
         {{ form.forgetfulness }}
         <span class="scale-label-right">증상이 없거나 거의 없다</span>
+    </div>
+    {% if form.forgetfulness.errors %}
+        <div class="field-error">{{ form.forgetfulness.errors }}</div>
+    {% endif %}
+</div> {% endcomment %}
+
+
+{% comment %}
+관절/근육통, 건망증 - 1~5점 스케일 라디오. 모든 상태 공통
+models.py 주석 기준: 1 = 매우 심하다, 5 = 없거나 거의 없다
+(기존 목업은 반대 순서였어서, 실제 저장값 의미에 맞춰 라벨 위치를 맞춤)
+{% endcomment %}
+
+<div class="heartCondition" id="field-joint-muscle-pain">
+    <span>관절 및 근육통 정도</span>
+    <div class="ratingScale">
+        <span class="scaleLabel">증상이 매우 심하다</span>
+        <div class="scaleOptions">
+            {% for radio in form.joint_muscle_pain %}
+                {% if radio.data.value %}{{ radio.tag }}{% endif %}
+            {% endfor %}
+        </div>
+        <span class="scaleLabel">증상이 없거나 거의 없다</span>
+    </div>
+    {% if form.joint_muscle_pain.errors %}
+        <div class="field-error">{{ form.joint_muscle_pain.errors }}</div>
+    {% endif %}
+</div>
+
+<div class="heartCondition" id="field-forgetfulness">
+    <span>건망증/집중력 저하</span>
+    <div class="ratingScale">
+        <span class="scaleLabel">증상이 매우 심하다</span>
+        <div class="scaleOptions">
+            {% for radio in form.forgetfulness %}
+                {% if radio.data.value %}{{ radio.tag }}{% endif %}
+            {% endfor %}
+        </div>
+        <span class="scaleLabel">증상이 없거나 거의 없다</span>
     </div>
     {% if form.forgetfulness.errors %}
         <div class="field-error">{{ form.forgetfulness.errors }}</div>
