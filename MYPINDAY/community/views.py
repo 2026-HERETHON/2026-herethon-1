@@ -6,6 +6,12 @@ from .forms import PinForm
 from .models import Category, Pin, PinLike, PinScrap
 
 
+def _category_tab_context(category_id):
+    categories = list(Category.objects.all())
+    selected_category = int(category_id) if category_id else None
+    return categories, selected_category
+
+
 def pin_list(request):
     """탐색 타임라인: 전체 공개 핀 조회, 카테고리별 필터링"""
     category_id = request.GET.get('category')
@@ -23,10 +29,12 @@ def pin_list(request):
             PinScrap.objects.filter(user=request.user).values_list('pin_id', flat=True)
         )
 
+    categories, selected_category = _category_tab_context(category_id)
+
     context = {
         'pins': pins,
-        'categories': Category.objects.all(),
-        'selected_category': int(category_id) if category_id else None,
+        'categories': categories,
+        'selected_category': selected_category,
         'liked_ids': liked_ids,
         'scraped_ids': scraped_ids,
     }
@@ -35,9 +43,19 @@ def pin_list(request):
 
 @login_required
 def my_timeline(request):
-    """내 타임라인: 내가 작성한 핀만 조회"""
+    """내 타임라인: 내가 작성한 핀만 조회, 카테고리별 필터링"""
+    category_id = request.GET.get('category')
+
+    my_pins = Pin.objects.filter(user=request.user)
+    if category_id:
+        my_pins = my_pins.filter(category_id=category_id)
+
+    categories, selected_category = _category_tab_context(category_id)
+
     context = {
-        'my_pins': Pin.objects.filter(user=request.user),
+        'my_pins': my_pins,
+        'categories': categories,
+        'selected_category': selected_category,
     }
     return render(request, 'community/my_timeline.html', context)
 
