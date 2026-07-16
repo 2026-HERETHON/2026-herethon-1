@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>Summary</title>
+</head>
+<body>
+
+<h2>{{ record_date }}</h2>
+
+<a href="{% url 'home:record_detail' record_date %}">
+    내 기록 보기
+</a>
+
+<br><br>
+
+<a href="{% url 'home:graph' %}">
+    기록 요약 보기
+</a>
+
+</body>
+</html>

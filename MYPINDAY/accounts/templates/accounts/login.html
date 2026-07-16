@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>백엔드 로그인 검증</title>
+</head>
+<body>
+    <h2>로그인 테스트</h2>
+    <form method="POST">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">로그인</button>
+        {% if form.errors %}
+            <div class="error-popup-box" style="background-color: #382c2a; color: white; padding: 12px; border-radius: 12px; text-align: center;">
+        아이디 또는 비밀번호가 올바르지 않습니다.<br>입력한 정보를 다시 확인해 주세요.
+            </div>
+        {% endif %}
+    </form>
+    <br>
+    <a href="{% url 'signup' %}">회원가입 하러가기</a> | 
+    <a href="{% url 'password_reset' %}">비밀번호 찾기</a>
+</body>
+</html>

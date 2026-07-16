@@ -1,0 +1,25 @@
+{# 관절/근육통, 건망증 - 1~5점 스케일 라디오. 모든 상태 공통 #}
+
+<div class="field-group" id="field-joint-muscle-pain">
+    <label>관절 및 근육통 정도</label>
+    <div class="scale-row">
+        <span class="scale-label-left">증상이 매우 심하다</span>
+        {{ form.joint_muscle_pain }}
+        <span class="scale-label-right">증상이 없거나 거의 없다</span>
+    </div>
+    {% if form.joint_muscle_pain.errors %}
+        <div class="field-error">{{ form.joint_muscle_pain.errors }}</div>
+    {% endif %}
+</div>
+
+<div class="field-group" id="field-forgetfulness">
+    <label>건망증/집중력 저하</label>
+    <div class="scale-row">
+        <span class="scale-label-left">증상이 매우 심하다</span>
+        {{ form.forgetfulness }}
+        <span class="scale-label-right">증상이 없거나 거의 없다</span>
+    </div>
+    {% if form.forgetfulness.errors %}
+        <div class="field-error">{{ form.forgetfulness.errors }}</div>
+    {% endif %}
+</div>

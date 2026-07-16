@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>MY PIN DAY - 오늘의 기록</title>
+</head>
+<body>
+
+<div class="daily-record-page daily-record-start">
+
+    {% if messages %}
+        <ul class="messages">
+            {% for message in messages %}
+                <li class="message {{ message.tags }}">{{ message }}</li>
+            {% endfor %}
+        </ul>
+    {% endif %}
+
+    <form method="post" class="daily-record-form" novalidate>
+        {% csrf_token %}
+
+        {% if form.non_field_errors %}
+            <div class="form-errors">{{ form.non_field_errors }}</div>
+        {% endif %}
+
+        {% include "tracking/_common_top_fields.html" %}
+
+        {% include "tracking/_scale_fields.html" %}
+
+        <div class="field-group" id="field-period-regularity">
+            <label>생리주기 변동성</label>
+            {{ form.period_regularity }}
+            {% if form.period_regularity.errors %}
+                <div class="field-error">{{ form.period_regularity.errors }}</div>
+            {% endif %}
+        </div>
+
+        {# 생리중 여부에 따라 아래 두 항목 중 하나만 입력합니다.
+           JS 토글은 프론트에서 처리 예정 (data-menstruating-toggle 참고) #}
+        <div class="field-group" id="field-is-menstruating" data-menstruating-toggle>
+            <label>현재 생리중이신가요?</label>
+            {{ form.is_menstruating }}
+            {% if form.is_menstruating.errors %}
+                <div class="field-error">{{ form.is_menstruating.errors }}</div>
+            {% endif %}
+        </div>
+
+        <div class="field-group" id="field-period-cycle" data-show-when="is_menstruating=Y">
+            <label>생리주기</label>
+            {{ form.period_cycle_days }}
+            {% if form.period_cycle_days.errors %}
+                <div class="field-error">{{ form.period_cycle_days.errors }}</div>
+            {% endif %}
+        </div>
+
+        <div class="field-group" id="field-last-period-date" data-show-when="is_menstruating=N">
+            <label>최근 생리</label>
+            {{ form.last_period_date }}
+            {% if form.last_period_date.errors %}
+                <div class="field-error">{{ form.last_period_date.errors }}</div>
+            {% endif %}
+        </div>
+
+        <div class="field-group" id="field-sleep-quality">
+            <label>수면의 질</label>
+            {{ form.sleep_quality }}
+            {% if form.sleep_quality.errors %}
+                <div class="field-error">{{ form.sleep_quality.errors }}</div>
+            {% endif %}
+        </div>
+
+        <button type="submit" class="btn-primary btn-save">저장</button>
+
+    </form>
+</div>
+
+</body>
+</html>
