@@ -24,25 +24,39 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    // 이메일 중복확인 (추후 실제 API로 교체)
+    // 이메일 중복확인 (Django check_email API 호출)
     emailDupCheckBtn.addEventListener('click', () => {
-        checkDuplicate('email', emailInput.value).then((isDuplicate) => {
+        const email = emailInput.value.trim();
+        if (!email) {
+            showError('이메일을 입력해 주세요.');
+            return;
+        }
+        checkDuplicate('email', email).then((isDuplicate) => {
             if (isDuplicate) {
                 showError('중복된 아이디 또는 이메일입니다.');
             } else {
                 alert('사용 가능한 이메일입니다.');
             }
+        }).catch(() => {
+            showError('중복 확인 중 오류가 발생했습니다. 잠시 후 다시 시도해 주세요.');
         });
     });
 
-    // 아이디 중복확인 (추후 실제 API로 교체)
+    // 아이디 중복확인 (Django check_username API 호출)
     idDupCheckBtn.addEventListener('click', () => {
-        checkDuplicate('id', idInput.value).then((isDuplicate) => {
+        const username = idInput.value.trim();
+        if (!username) {
+            showError('아이디를 입력해 주세요.');
+            return;
+        }
+        checkDuplicate('id', username).then((isDuplicate) => {
             if (isDuplicate) {
                 showError('중복된 아이디 또는 이메일입니다.');
             } else {
                 alert('사용 가능한 아이디입니다.');
             }
+        }).catch(() => {
+            showError('중복 확인 중 오류가 발생했습니다. 잠시 후 다시 시도해 주세요.');
         });
     });
 
@@ -81,8 +95,27 @@ document.addEventListener('DOMContentLoaded', () => {
         errorBox.classList.add('show');
     }
 
-    // 데모용 검증 로직 자리 - 실제 인증 로직으로 교체 필요
+    // Django API로 실제 중복 여부를 확인
+    // type: 'email' -> /accounts/check-email/?email=...
+    // type: 'id'    -> /accounts/check-username/?username=...
     function checkDuplicate(type, value) {
-        return Promise.resolve(false);
+        let url;
+        if (type === 'email') {
+            url = `/accounts/check-email/?email=${encodeURIComponent(value)}`;
+        } else {
+            url = `/accounts/check-username/?username=${encodeURIComponent(value)}`;
+        }
+
+        return fetch(url, {
+            method: 'GET',
+            headers: { 'X-Requested-With': 'XMLHttpRequest' },
+        })
+            .then((response) => {
+                if (!response.ok) {
+                    throw new Error('중복 확인 요청 실패');
+                }
+                return response.json();
+            })
+            .then((data) => Boolean(data.is_taken));
     }
 });

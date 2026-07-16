@@ -1,42 +1,18 @@
 document.addEventListener('DOMContentLoaded', () => {
     const form = document.getElementById('loginForm');
-    const errorBox = document.getElementById('errorBox');
-    const emailInput = document.getElementById('emailInput');
-    const pwInput = document.getElementById('pwInput');
     const toggleBtn = document.querySelector('.togglePwBtn');
-    const dupCheckBtn = document.querySelector('.dupCheckBtn');
+    const pwInput = document.getElementById('pwInput');
 
-    // 비밀번호 보기/숨기기...
+    // 비밀번호 보기/숨기기
     toggleBtn.addEventListener('click', () => {
         const isHidden = pwInput.type === 'password';
         pwInput.type = isHidden ? 'text' : 'password';
         toggleBtn.classList.toggle('showing', isHidden);
     });
 
-    // 이메일 중복확인 (추후 실제 API로 교체)
-    dupCheckBtn.addEventListener('click', () => {
-        alert('이메일 중복 확인 기능은 추후 연결 예정입니다.');
-    });
-
-    // 로그인 시도
-    form.addEventListener('submit', (e) => {
-        e.preventDefault();
-        errorBox.classList.remove('show');
-
-        // TODO: 실제 로그인 API 호출로 교체
-        checkLogin(emailInput.value, pwInput.value)
-            .then((isValid) => {
-                if (!isValid) {
-                    errorBox.classList.add('show');
-                } else {
-                    // 로그인 성공 시 처리 (예: 페이지 이동)
-                    console.log('로그인 성공');
-                }
-            });
-    });
-
-    // 데모용 검증 로직 자리 - 실제 인증 로직으로 교체 필요
-    function checkLogin(email, password) {
-        return Promise.resolve(false);
-    }
+    // 로그인 자체는 서버(Django AuthenticationForm)에서 검증....
+    // 여기서는 preventDefault를 호출하지 않으므로,
+    // 폼이 그대로 method="POST"로 Django에 제출되고
+    // 성공하면 리다이렉트, 실패하면 같은 페이지가
+    // {% if form.errors %}와 함께 다시 렌더링되어 errorBox가 표시딤
 });

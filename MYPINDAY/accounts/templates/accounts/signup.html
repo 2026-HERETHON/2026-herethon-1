@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+{% comment %} <!DOCTYPE html>
 <html>
 <head>
     <title>회원가입 테스트</title>
@@ -13,7 +13,7 @@
     <br>
     <a href="{% url 'login' %}">이미 계정이 있나요? 로그인하러 가기</a>
 </body>
-</html>
+</html> {% endcomment %}
 
 
 {% load static %}
@@ -62,7 +62,7 @@
             <div class="pwContainer">
                 <div class="pwTxt">비밀번호</div>
                 <div class="inputWrap">
-                    <input class="pwBox" type="password" id="pwInput" name="password" autocomplete="new-password">
+                    <input class="pwBox" type="password" id="pwInput" name="password1" autocomplete="new-password">
                     {% comment %} <input class="pwBox" type="password" id="pwInput" autocomplete="new-password"> {% endcomment %}
                     <button type="button" class="togglePwBtn" aria-label="비밀번호 보기">
                         <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -78,7 +78,7 @@
                 <div class="repwTxt">비밀번호 확인</div>
                 <div class="inputWrap">
                     {% comment %} <input class="repwBox" type="password" id="repwInput" autocomplete="new-password"> {% endcomment %}
-                    <input class="repwBox" type="password" id="repwInput" name="password_confirm" autocomplete="new-password">
+                    <input class="repwBox" type="password" id="repwInput" name="password2" autocomplete="new-password">
                     <button type="button" class="togglePwBtn" aria-label="비밀번호 보기">
                         <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                             <path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"></path>
@@ -89,7 +89,7 @@
                 </div>
             </div>
 
-            <!-- forms.py의 current_status(라디오 버튼, 필수) 필드와 매핑 -->
+            
             <div class="statusContainer">
                 <div class="statusTxt">현재 상태:</div>
                 <div class="statusOptions">

@@ -230,6 +230,81 @@ body{
     line-height: 1;
 }
 
+/* ===== 현재 상태 선택 ===== */
+.statusContainer{
+    width: 100%;
+    margin-top: 20px;
+}
+.statusTxt{
+    color: #7B4141;
+    font-family: Paperlogy;
+    font-size: 15px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: normal;
+    margin-bottom: 6px;
+}
+.statusOptions{
+    display: flex;
+    gap: 10px;
+    width: 100%;
+}
+.statusOptions label{
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    background: #fff;
+    border-radius: 10px;
+    padding: 10px 8px;
+    box-shadow: 0 4px 4px 0 rgba(0, 0, 0, 0.25);
+    font-family: Paperlogy;
+    font-size: 14px;
+    color: #7B4141;
+    cursor: pointer;
+    text-align: center;
+    white-space: nowrap;
+    transition: background 0.15s ease, color 0.15s ease;
+}
+.statusOptions label:hover{
+    background: #FFF6F7;
+}
+.statusOptions label:has(input:checked){
+    background: #E8AFAF;
+    color: #fff;
+}
+.statusOptions input[type="radio"]{
+    appearance: none;
+    -webkit-appearance: none;
+    width: 15px;
+    height: 15px;
+    margin: 0;
+    border: 2px solid #AC676E;
+    border-radius: 50%;
+    background: #fff;
+    cursor: pointer;
+    position: relative;
+    flex-shrink: 0;
+}
+.statusOptions label:has(input:checked) input[type="radio"]{
+    border-color: #fff;
+}
+.statusOptions input[type="radio"]:checked::after{
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 7px;
+    height: 7px;
+    background: #C98A93;
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+}
+.statusOptions label:has(input:checked) input[type="radio"]:checked::after{
+    background: #fff;
+}
+
 /* ===== 에러 박스: 아이디/이메일 중복, 비밀번호 불일치 등 ===== */
 .errorBox{
     display: none;
@@ -274,13 +349,13 @@ body{
     background: #FFF6F7;
 }
 
-/* 기본 상태: 사선이 보임 */
+
 .togglePwBtn .eyeSlash {
     opacity: 1 !important;
     display: inline !important;
 }
 
-/* 눈을 떴을 때(showing 클래스가 붙었을 때): 사선을 완전히 투명하게 만듦 */
+
 .togglePwBtn.showing .eyeSlash {
     opacity: 0 !important;
     display: none !important;
@@ -299,6 +374,14 @@ body{
     .dupCheckBtn{
         font-size: 12px;
         padding: 0px 12px;
+    }
+    .statusOptions{
+        flex-wrap: wrap;
+    }
+    .statusOptions label{
+        flex: 1 1 45%;
+        font-size: 13px;
+        padding: 8px 6px;
     }
     .signupBtn{
         width: 100%;

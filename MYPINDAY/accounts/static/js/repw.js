@@ -17,27 +17,18 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // 비밀번호 변경 시도
     form.addEventListener('submit', (e) => {
-        e.preventDefault();
         errorBox.classList.remove('show');
 
+        // 클라이언트에서 먼저 일치 여부만 확인 (불필요한 서버 왕복 방지)
         if (pwInput.value !== repwInput.value) {
+            e.preventDefault();
             errorBox.classList.add('show');
             return;
         }
 
-        // TODO: 실제 비밀번호 변경 API 호출로 교체
-        changePassword(pwInput.value).then((result) => {
-            if (!result.ok) {
-                errorBox.classList.add('show');
-            } else {
-                console.log('비밀번호 변경 성공');
-                // 변경 성공 시 처리 (예: 로그인 페이지로 이동)
-            }
-        });
+        // 여기까지 통과하면 preventDefault를 호출하지 않으므로
+        // 폼이 그대로 Django(PasswordResetConfirmView + SetPasswordForm)로 제출됨.
+        // 서버 쪽에서 비밀번호 정책(길이, 숫자 전용 여부 등)을 최종 검증하고,
+        // 실패하면 같은 페이지가 {% if form.errors %}와 함께 다시 렌더링.
     });
-
-    // 데모용 검증 로직 자리 - 실제 인증 로직으로 교체 필요
-    function changePassword(newPassword) {
-        return Promise.resolve({ ok: true });
-    }
 });
