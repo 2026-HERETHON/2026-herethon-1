@@ -23,4 +23,5 @@ urlpatterns = [
     path("accounts/", include("accounts.urls")),
     path("tracking/", include("tracking.urls")),
     path("community/", include("community.urls")),
+    path("mypage/", include("mypage.urls")),
 ]
