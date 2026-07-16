@@ -6,11 +6,31 @@ from .forms import PinForm
 from .models import Category, Pin, PinLike, PinScrap
 
 
+def _category_tab_context(category_id):
+    categories = list(Category.objects.all())
+    selected_category = int(category_id) if category_id else None
+    return categories, selected_category
+
+
+# 타임라인 점선이 차지하는 가로 구간(.pins__timeline-line의 left/width, pins.css 기준)
+TIMELINE_START_PERCENT = 17.13
+TIMELINE_WIDTH_PERCENT = 65.39
+
+
+def _timeline_positions(pins):
+    """핀 작성 시 사용자가 타임라인에서 클릭한 위치(timeline_position, 0.0~1.0)를 그대로 사용"""
+    items = []
+    for pin in pins:
+        left_percent = TIMELINE_START_PERCENT + pin.timeline_position * TIMELINE_WIDTH_PERCENT
+        items.append({'pin': pin, 'left_percent': round(left_percent, 2)})
+    return items
+
+
 def pin_list(request):
     """탐색 타임라인: 전체 공개 핀 조회, 카테고리별 필터링"""
     category_id = request.GET.get('category')
 
-    pins = Pin.objects.select_related('category', 'user').all()
+    pins = Pin.objects.select_related('category', 'user').order_by('created_at')
     if category_id:
         pins = pins.filter(category_id=category_id)
 
@@ -23,10 +43,13 @@ def pin_list(request):
             PinScrap.objects.filter(user=request.user).values_list('pin_id', flat=True)
         )
 
+    categories, selected_category = _category_tab_context(category_id)
+
     context = {
         'pins': pins,
-        'categories': Category.objects.all(),
-        'selected_category': int(category_id) if category_id else None,
+        'timeline_pins': _timeline_positions(pins),
+        'categories': categories,
+        'selected_category': selected_category,
         'liked_ids': liked_ids,
         'scraped_ids': scraped_ids,
     }
@@ -35,9 +58,20 @@ def pin_list(request):
 
 @login_required
 def my_timeline(request):
-    """내 타임라인: 내가 작성한 핀만 조회"""
+    """내 타임라인: 내가 작성한 핀만 조회, 카테고리별 필터링"""
+    category_id = request.GET.get('category')
+
+    my_pins = Pin.objects.filter(user=request.user).order_by('created_at')
+    if category_id:
+        my_pins = my_pins.filter(category_id=category_id)
+
+    categories, selected_category = _category_tab_context(category_id)
+
     context = {
-        'my_pins': Pin.objects.filter(user=request.user),
+        'my_pins': my_pins,
+        'timeline_pins': _timeline_positions(my_pins),
+        'categories': categories,
+        'selected_category': selected_category,
     }
     return render(request, 'community/my_timeline.html', context)
 
@@ -57,6 +91,14 @@ def pin_create(request):
         if form.is_valid():
             pin = form.save(commit=False)
             pin.user = request.user
+
+            position = request.POST.get('timeline_position')
+            if position:
+                try:
+                    pin.timeline_position = max(0.0, min(1.0, float(position)))
+                except ValueError:
+                    pass
+
             pin.save()
             return redirect('community:pin_list')
     else:
@@ -74,7 +116,9 @@ def pin_update(request, pin_id):
         form = PinForm(request.POST, instance=pin)
         if form.is_valid():
             form.save()
-            return redirect('community:pin_detail', pin_id=pin.pin_id)
+            # 타임라인 화면에서 그 자리(말풍선)에서 바로 수정하는 흐름이라
+            # 저장 후에는 상세 페이지가 아니라 원래 있던 화면으로 되돌아감
+            return redirect(request.META.get('HTTP_REFERER') or 'community:pin_detail', pin_id=pin.pin_id)
     else:
         form = PinForm(instance=pin)
     return render(request, 'community/pin_form.html', {'form': form})

@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>핀 작성/수정</title>
+</head>
+<body>
+    <h2>핀 작성/수정</h2>
+    <form method="POST">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">저장하기</button>
+    </form>
+    <br>
+    <a href="{% url 'community:pin_list' %}">핀 목록으로 돌아가기</a>
+</body>
+</html>

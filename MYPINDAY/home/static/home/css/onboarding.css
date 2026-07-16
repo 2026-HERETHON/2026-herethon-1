@@ -1,18 +1,18 @@
 @font-face {
   font-family: "Paperlogy";
-  src: url("../fonts/Paperlogy-4Regular.ttf") format("truetype");
+  src: url("../../fonts/Paperlogy-4Regular.ttf") format("truetype");
   font-weight: 400;
   font-display: swap;
 }
 @font-face {
   font-family: "KOTRA BOLD";
-  src: url("../fonts/KOTRA_BOLD.ttf") format("truetype");
+  src: url("../../fonts/KOTRA_BOLD.ttf") format("truetype");
   font-weight: 700;
   font-display: swap;
 }
 @font-face {
   font-family: "RecipeKorea";
-  src: url("../fonts/RecipeKorea-Medium.ttf") format("truetype");
+  src: url("../../fonts/RecipeKorea-Medium.ttf") format("truetype");
   font-weight: 500;
   font-display: swap;
 }

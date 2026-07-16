@@ -1,0 +1,136 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>다른 사람들이 작성한 핀 한번에 보기 | MY PIN DAY</title>
+<link rel="stylesheet" href="{% static 'community/css/pins.css' %}">
+</head>
+<body>
+<main class="frame pins">
+
+  <img class="pins__bg-decoration" src="{% static 'images/logo.svg' %}" alt="">
+
+  <nav class="pins__nav">
+    <a href="#" class="pins__nav-link">마이페이지</a>
+    <span class="pins__nav-divider" aria-hidden="true"></span>
+    <a href="{% url 'community:pin_list' %}" class="pins__nav-link">핀마크</a>
+  </nav>
+
+  <div class="pins__card"></div>
+
+  <div class="pins__tabs">
+    <div class="pins__tab-row">
+      <a href="{% url 'community:pin_list' %}" class="pins__tab{% if not selected_category %} pins__tab--active{% endif %}">전체</a>
+      {% for category in categories %}
+        <a href="{% url 'community:pin_list' %}?category={{ category.category_id }}" class="pins__tab{% if selected_category == category.category_id %} pins__tab--active{% endif %}">{{ category.category_name }}</a>
+      {% endfor %}
+    </div>
+  </div>
+
+  <div class="pins__zoom">
+    <button type="button" class="pins__zoom-btn" data-zoom-in aria-label="확대">
+      <img class="pins__zoom-icon" src="{% static 'images/pin-zoom-icon-body.svg' %}" alt="">
+      <img class="pins__zoom-plus" src="{% static 'images/pin-zoom-plus.svg' %}" alt="">
+    </button>
+    <button type="button" class="pins__zoom-btn pins__zoom-btn--out" data-zoom-out aria-label="축소">
+      <img class="pins__zoom-icon" src="{% static 'images/pin-zoom-minus.svg' %}" alt="">
+    </button>
+  </div>
+
+  <div class="pins__pan" data-pan-group hidden>
+    <button type="button" class="pins__pan-btn" data-pan-prev aria-label="이전 구간">‹</button>
+    <button type="button" class="pins__pan-btn" data-pan-next aria-label="다음 구간">›</button>
+  </div>
+
+  <img class="pins__timeline-line" src="{% static 'images/pin-timeline-line.svg' %}" alt="" data-timeline>
+
+  <div class="pins__add-pin" data-add-pin hidden>
+    <button type="button" class="pins__add-pin-btn" data-add-pin-btn>핀 추가하기</button>
+    <span class="pins__add-pin-connector" aria-hidden="true"></span>
+  </div>
+
+  <!-- 실제 핀: 작성 시 클릭한 위치(timeline_position)에 배치 -->
+  {% for item in timeline_pins %}
+    <button type="button" class="pins__marker-btn" data-marker
+            style="left: {{ item.left_percent }}%;"
+            data-position="{{ item.pin.timeline_position }}"
+            data-pin-id="{{ item.pin.pin_id }}"
+            data-content="{{ item.pin.content }}"
+            data-likes="{{ item.pin.like_count }}"
+            data-scraps="{{ item.pin.scrap_count }}"
+            data-liked="{% if item.pin.pin_id in liked_ids %}true{% else %}false{% endif %}"
+            data-scraped="{% if item.pin.pin_id in scraped_ids %}true{% else %}false{% endif %}"
+            aria-label="핀 보기">
+      <img class="pins__marker-img" src="{% static 'images/pin-marker-small.svg' %}" alt="">
+    </button>
+  {% endfor %}
+
+  <!-- 시기 구분은 장식용으로 고정 -->
+  <img class="pins__glow pins__glow--1" src="{% static 'images/pin-glow-red.svg' %}" alt="">
+  <img class="pins__dot pins__dot--1" src="{% static 'images/pin-dot-gray.svg' %}" alt="">
+  <p class="pins__label pins__label--1">변화시작</p>
+  <img class="pins__glow pins__glow--2" src="{% static 'images/pin-glow-pink.svg' %}" alt="">
+  <img class="pins__dot pins__dot--2" src="{% static 'images/pin-dot-red.svg' %}" alt="">
+  <p class="pins__label pins__label--2">완경 진행중</p>
+  <img class="pins__glow pins__glow--3" src="{% static 'images/pin-glow-pink.svg' %}" alt="">
+  <img class="pins__dot pins__dot--3" src="{% static 'images/pin-dot-gray.svg' %}" alt="">
+  <p class="pins__label pins__label--3">완경 이후</p>
+
+  <div class="pins__bubble" data-bubble hidden
+       data-like-url-template="{% url 'community:pin_like_toggle' pin_id=0 %}"
+       data-scrap-url-template="{% url 'community:pin_scrap_toggle' pin_id=0 %}"
+       data-heart-outline="{% static 'images/pin-bubble-heart.svg' %}"
+       data-heart-filled="{% static 'images/pin-bubble-heart-filled.svg' %}"
+       data-bookmark-outline="{% static 'images/pin-bubble-bookmark.svg' %}"
+       data-bookmark-filled="{% static 'images/pin-bubble-bookmark-filled.svg' %}">
+    <p class="pins__bubble-text" data-bubble-text></p>
+    <div class="pins__bubble-meta">
+      <a href="#" class="pins__bubble-stat" data-bubble-like>
+        <img src="{% static 'images/pin-bubble-heart.svg' %}" alt="좋아요" data-bubble-like-icon>
+        <span data-bubble-likes>0</span>
+      </a>
+      <a href="#" class="pins__bubble-stat" data-bubble-scrap>
+        <img src="{% static 'images/pin-bubble-bookmark.svg' %}" alt="북마크" data-bubble-scrap-icon>
+        <span data-bubble-scraps>0</span>
+      </a>
+    </div>
+    <img class="pins__bubble-tail" src="{% static 'images/pin-bubble-tail.svg' %}" alt="">
+  </div>
+
+  <div class="pins__pagination">
+    <span class="pins__page-dot" aria-current="page">
+      <img src="{% static 'images/pin-pagination-dot-active.svg' %}" alt="다른 사용자와 함께 보는 핀 (현재 화면)">
+    </span>
+    <a href="{% url 'community:my_timeline' %}" class="pins__page-dot" aria-label="내가 작성한 핀 보기">
+      <img src="{% static 'images/pin-pagination-dot-inactive.svg' %}" alt="">
+    </a>
+  </div>
+
+  <form class="pins__input-bar" method="post" action="{% url 'community:pin_create' %}">
+    {% csrf_token %}
+    <input type="hidden" name="timeline_position" value="0.5" data-position-input>
+    <div class="pins__select" data-dropdown>
+      <span class="pins__select-stepper" aria-hidden="true">
+        <img class="pins__select-arrow pins__select-arrow--up" src="{% static 'images/pin-input-stepper-arrow.svg' %}" alt="">
+        <img class="pins__select-arrow pins__select-arrow--down" src="{% static 'images/pin-input-stepper-arrow.svg' %}" alt="">
+      </span>
+      <button type="button" class="pins__select-label" data-dropdown-trigger aria-haspopup="listbox" aria-expanded="false">
+        {{ categories.0.category_name }}
+      </button>
+      <input type="hidden" name="category" value="{{ categories.0.category_id }}" data-dropdown-value>
+      <ul class="pins__select-dropdown" data-dropdown-menu role="listbox" hidden>
+        {% for category in categories %}
+          <li class="pins__select-option{% if forloop.first %} pins__select-option--active{% endif %}" data-value="{{ category.category_id }}" role="option" aria-selected="{% if forloop.first %}true{% else %}false{% endif %}">{{ category.category_name }}</li>
+        {% endfor %}
+      </ul>
+    </div>
+    <input type="text" name="content" class="pins__input" placeholder="입력해 주세요" data-pin-input required disabled>
+    <button type="submit" class="pins__submit" data-pin-submit disabled>완료</button>
+  </form>
+
+</main>
+<script src="{% static 'community/js/pins.js' %}" defer></script>
+</body>
+</html>
