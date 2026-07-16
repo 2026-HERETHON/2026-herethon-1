@@ -1,0 +1,401 @@
+*{
+    box-sizing: border-box;
+}
+body{
+    margin: 0;
+    background: #FFE4EA;
+}
+
+
+.myHeaderContainer{
+    display: flex;
+    justify-content: space-between;
+}
+.myLogo{
+    padding: 20px;
+}
+.myPagePin{
+    padding: 50px;
+}
+.myPagePinTxt{
+    color: #705959;
+    font-family: Paperlogy;
+    font-weight: 500;
+    font-size: 25px;
+    letter-spacing: 1px;
+}
+
+
+.bigBox{
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 20px clamp(16px, 4vw, 40px) 60px;
+}
+
+/* section(.bigBox)의 flex gap이 <form> 하나에는 안 먹으니
+   form 자체를 flex column으로 만들어 항목 사이 간격을 줌... */
+.daily-record-form{
+    display: flex;
+    flex-direction: column;
+    gap: clamp(24px, 4vw, 34px);
+}
+.heartCondition, .heartCondition1, .heartCondition2{
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+.heartCondition span, .heartCondition1 span, .heartCondition2 span{
+    color: #995656;
+    font-family: Recipekorea;
+    font-size: 20px;
+    font-style: normal;
+    font-weight: 800;
+    line-height: normal;
+}
+.heartCondition1{
+    display: flex;
+    flex-direction: column;
+}
+
+/* ===== 오늘의 마음 상태 (선택 가능한 하트 버튼) ===== */
+.threeImg{
+    display: flex;
+    gap: 18px;
+}
+.heartBtn{
+    border: none;
+    background: transparent;
+    padding: 4px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: inline-flex;
+    line-height: 0;
+    transition: transform .15s ease, box-shadow .15s ease;
+}
+.heartBtn img{
+    display: block;
+    pointer-events: none;
+}
+.heartBtn:hover{
+    transform: translateY(-2px);
+}
+.heartBtn.active{
+    box-shadow: 0 0 0 3px #fff, 0 0 0 6px #B16E75;
+    transform: translateY(-2px);
+}
+
+/* Django 폼이 렌더링하는 실제 <input type="radio">를 라벨 안에 숨기고
+   라벨 자체를 버튼처럼 보이게 함 (접근성/제출 기능은 그대로 유지) */
+.heartBtn{
+    position: relative;
+}
+.heartBtn input[type="radio"]{
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    margin: 0;
+    cursor: pointer;
+}
+.heartBtn:has(input:checked){
+    box-shadow: 0 0 0 3px #fff, 0 0 0 6px #B16E75, 0 3px 8px rgba(177, 110, 117, 0.35);
+    transform: translateY(-2px);
+    border-radius: 50%;
+}
+
+.fiveBtns, .twoBtns, .fourBtns, .threeBtns{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+.fiveBtn, .twoBtn, .fourBtn, .threeBtn, .saveBtn{
+    border: none;
+    background: #fff;
+    border-radius: 10px;
+    padding: 8px 12px;
+    color: #B16E75;
+    text-align: center;
+    font-family: Paperlogy;
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: normal;
+    box-shadow: 0 4px 4px 0 rgba(0, 0, 0, 0.25);
+    cursor: pointer;
+    position: relative;
+    display: inline-block;
+    white-space: nowrap;
+}
+.fiveBtn input[type="radio"], .twoBtn input[type="radio"],
+.fourBtn input[type="radio"], .threeBtn input[type="radio"]{
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    margin: 0;
+    cursor: pointer;
+}
+.fiveBtn:hover, .twoBtn:hover, .fourBtn:hover, .threeBtn:hover{
+    background: #B16E75;
+    color: #fff;
+}
+.fiveBtn:has(input:checked), .twoBtn:has(input:checked),
+.fourBtn:has(input:checked), .threeBtn:has(input:checked){
+    background: #B16E75;
+    color: #fff;
+}
+/* 버튼 안 텍스트가 <span>으로 감싸져 있어서, .heartCondition span 규칙(아래)이
+   더 우선 적용되며 흰색이 안 먹던 문제 수정... */
+.fiveBtn:hover span, .twoBtn:hover span, .fourBtn:hover span, .threeBtn:hover span,
+.fiveBtn:has(input:checked) span, .twoBtn:has(input:checked) span,
+.fourBtn:has(input:checked) span, .threeBtn:has(input:checked) span{
+    color: #fff;
+}
+
+/* 조건부 노출 필드 (data-show-when) JS가 이 클래스로 숨김/표시 */
+.is-hidden{
+    display: none !important;
+}
+
+.field-error{
+    color: #C0435A;
+    font-size: 12px;
+    font-family: Paperlogy;
+    margin-top: 4px;
+}
+
+.field-group{
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+.field-group > label{
+    color: #995656;
+    font-family: Recipekorea;
+    font-size: 20px;
+    font-weight: 800;
+}
+
+.numberInput{
+    border: none;
+    border-radius: 7px;
+    padding: 10px 14px;
+    box-shadow: 0 4px 4px 0 rgba(0, 0, 0, 0.25);
+    width: 100%;
+    max-width: 200px;
+    box-sizing: border-box;
+    background: #fff;
+    color: #B16E75;
+    font-family: Paperlogy;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.messages{
+    list-style: none;
+    padding: 16px 20px 0;
+    margin: 0;
+    max-width: 900px;
+    margin: 0 auto;
+}
+.messages .message{
+    background: #fff;
+    color: #B16E75;
+    border-radius: 8px;
+    padding: 10px 16px;
+    font-family: Paperlogy;
+    font-size: 13px;
+    margin-bottom: 8px;
+}
+
+/* ===== 라디오 스케일 (관절/근육통, 건망증) ===== */
+.ratingScale{
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+.ratingScale .scaleLabel{
+    color: #B16E75;
+    font-family: 'Paperlogy', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    white-space: nowrap;
+}
+.ratingScale .scaleOptions{
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+.ratingScale input[type="radio"]{
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    width: 22px;
+    height: 22px;
+    min-width: 22px;
+    min-height: 22px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    border: 2px solid #C98E93;
+    background: #fff;
+    background-clip: padding-box;
+    outline: none;
+    cursor: pointer;
+    margin: 0;
+    padding: 0;
+}
+.ratingScale input[type="radio"]:checked{
+    background: #B16E75;
+    border-color: #B16E75;
+}
+.ratingScale input[type="radio"]:focus-visible{
+    outline: 2px solid #B16E75;
+    outline-offset: 2px;
+}
+/* 양쪽 끝(1번, 5번)이 가장 크고 가운데(3번)로 갈수록 작아지는 대칭 형태 */
+.ratingScale .scaleOptions input[type="radio"]:nth-child(1){
+    width: 26px;
+    height: 26px;
+    min-width: 26px;
+    min-height: 26px;
+}
+.ratingScale .scaleOptions input[type="radio"]:nth-child(2){
+    width: 21px;
+    height: 21px;
+    min-width: 21px;
+    min-height: 21px;
+}
+.ratingScale .scaleOptions input[type="radio"]:nth-child(3){
+    width: 16px;
+    height: 16px;
+    min-width: 16px;
+    min-height: 16px;
+}
+.ratingScale .scaleOptions input[type="radio"]:nth-child(4){
+    width: 21px;
+    height: 21px;
+    min-width: 21px;
+    min-height: 21px;
+}
+.ratingScale .scaleOptions input[type="radio"]:nth-child(5){
+    width: 26px;
+    height: 26px;
+    min-width: 26px;
+    min-height: 26px;
+}
+
+
+/* ===== 최근 생리 (캘린더) ===== */
+.dateInputWrap{
+    position: relative;
+    width: 100%;
+}
+.dateInput{
+    border: none;
+    border-radius: 7px;
+    padding: 10px 38px 10px 14px;
+    box-shadow: 0 4px 4px 0 rgba(0, 0, 0, 0.25);
+    width: 100%;
+    box-sizing: border-box;
+    background: #fff;
+    color: #B16E75;
+    font-family: Paperlogy;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+}
+.dateInput::-webkit-calendar-picker-indicator{
+    position: absolute;
+    right: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+}
+.dateIcon{
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #B16E75;
+    pointer-events: none;
+}
+
+
+.btnContainer{
+    display: flex;
+    justify-content: center;
+    padding: 20px 0 60px;
+}
+.saveBtn{
+    border: none;
+    font-weight: 900;
+    font-size: 20px;
+    color: #B16E75;
+    padding: 20px 90px;
+    box-shadow: 0 4px 4px 0 rgba(0, 0, 0, 0.25);
+    cursor: pointer;
+}
+.saveBtn:hover{
+    transform: translateY(-2px);
+}
+.heartCondition2{
+    display: flex;
+    flex-direction: column;
+    width: 150px;
+}
+@media (max-width: 600px){
+    .myHeaderContainer{
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+    .myLogo{
+        padding: 16px;
+        width: 150px;
+    }
+    .myPagePin{
+        padding: 16px;
+    }
+    .myPagePinTxt{
+        font-size: 18px;
+    }
+    .bigBox{
+        padding: 16px 16px 48px;
+    }
+    .heartCondition span, .heartCondition1 span, .heartCondition2 span{
+        font-size: 17px;
+    }
+    .threeImg{
+        gap: 12px;
+    }
+    .heartBtn img{
+        width: 56px;
+    }
+    .fiveBtn, .twoBtn, .fourBtn, .threeBtn{
+        font-size: 11px;
+        padding: 7px 10px;
+    }
+    .saveBtn{
+        padding: 16px 40px;
+        font-size: 17px;
+        width: 100%;
+    }
+    .ratingScale{
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+    .ratingScale .scaleLabel{
+        white-space: normal;
+        font-size: 12px;
+    }
+}
+
+@media (max-width: 380px){
+    .fiveBtns{
+        gap: 6px;
+    }
+    .fiveBtn, .twoBtn, .fourBtn, .threeBtn{
+        flex: 1 1 calc(33.333% - 6px);
+        text-align: center;
+    }
+}

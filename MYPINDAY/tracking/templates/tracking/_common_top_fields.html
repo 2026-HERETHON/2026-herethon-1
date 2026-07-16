@@ -1,4 +1,4 @@
-{# 모든 상태(START/PROGRESS/POST)에 공통으로 표시되는 상단 4개 항목 #}
+{% comment %} {# 모든 상태(START/PROGRESS/POST)에 공통으로 표시되는 상단 4개 항목 #}
 
 <div class="field-group" id="field-mood">
     <label>오늘의 마음 상태</label>
@@ -27,6 +27,82 @@
 <div class="field-group" id="field-vaginal-dryness">
     <label>질 건조증으로 인한 가려움, 작열감</label>
     {{ form.vaginal_dryness_count }}
+    {% if form.vaginal_dryness_count.errors %}
+        <div class="field-error">{{ form.vaginal_dryness_count.errors }}</div>
+    {% endif %}
+</div> {% endcomment %}
+
+
+{% load static %}
+{# 모든 상태(START/PROGRESS/POST)에 공통으로 표시되는 상단 4개 항목 #}
+
+<div class="heartCondition1" id="field-mood">
+    <span>오늘의 마음 상태</span>
+    <div class="threeImg">
+        {% for radio in form.mood %}
+        {% if radio.data.value %}
+        <label class="heartBtn" for="{{ radio.id_for_label }}">
+            {{ radio.tag }}
+            {% if radio.data.value == "HAPPY" %}
+                <img src="{% static 'tracking/img/KakaoTalk_20260712_002139508_02.png' %}" width="70" alt="좋음">
+            {% elif radio.data.value == "UPSET" %}
+                <img src="{% static 'tracking/img/KakaoTalk_20260712_002139508_01.png' %}" width="70" alt="나쁨">
+            {% else %}
+                {# ANXIOUS(불안/걱정): 기존 '그저그럼' 이미지를 재사용, 라벨만 실제 의미에 맞게 표시 #}
+                <img src="{% static 'tracking/img/KakaoTalk_20260712_002139508.png' %}" width="70" alt="불안/걱정">
+            {% endif %}
+        </label>
+        {% endif %}
+        {% endfor %}
+    </div>
+    {% if form.mood.errors %}
+        <div class="field-error">{{ form.mood.errors }}</div>
+    {% endif %}
+</div>
+
+<div class="heartCondition" id="field-hot-flash">
+    <span>열감(안면홍조) 발생횟수</span>
+    <div class="fiveBtns">
+        {% for radio in form.hot_flash_count %}
+        {% if radio.data.value %}
+        <label class="fiveBtn" for="{{ radio.id_for_label }}">
+            {{ radio.tag }}<span>{{ radio.choice_label }}</span>
+        </label>
+        {% endif %}
+        {% endfor %}
+    </div>
+    {% if form.hot_flash_count.errors %}
+        <div class="field-error">{{ form.hot_flash_count.errors }}</div>
+    {% endif %}
+</div>
+
+<div class="heartCondition" id="field-night-sweat">
+    <span>식은땀(야간 발한) 발생으로 잠에서 깬 횟수</span>
+    <div class="fiveBtns">
+        {% for radio in form.night_sweat_count %}
+        {% if radio.data.value %}
+        <label class="fiveBtn" for="{{ radio.id_for_label }}">
+            {{ radio.tag }}<span>{{ radio.choice_label }}</span>
+        </label>
+        {% endif %}
+        {% endfor %}
+    </div>
+    {% if form.night_sweat_count.errors %}
+        <div class="field-error">{{ form.night_sweat_count.errors }}</div>
+    {% endif %}
+</div>
+
+<div class="heartCondition" id="field-vaginal-dryness">
+    <span>질 건조증으로 인한 가려움, 작열감</span>
+    <div class="fiveBtns">
+        {% for radio in form.vaginal_dryness_count %}
+        {% if radio.data.value %}
+        <label class="fiveBtn" for="{{ radio.id_for_label }}">
+            {{ radio.tag }}<span>{{ radio.choice_label }}</span>
+        </label>
+        {% endif %}
+        {% endfor %}
+    </div>
     {% if form.vaginal_dryness_count.errors %}
         <div class="field-error">{{ form.vaginal_dryness_count.errors }}</div>
     {% endif %}

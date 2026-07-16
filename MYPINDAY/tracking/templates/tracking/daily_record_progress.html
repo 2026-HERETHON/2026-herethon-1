@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+{% comment %} <!DOCTYPE html>
 <html lang="ko">
 <head>
     <meta charset="UTF-8">
@@ -32,5 +32,52 @@
     </form>
 </div>
 
+</body>
+</html> {% endcomment %}
+
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MY PIN DAY - 오늘의 기록</title>
+    <link rel="stylesheet" href="{% static 'tracking/css/daily.css' %}">
+</head>
+<body>
+    <div class="frame">
+        <header class="myHeader">
+            <div class="myHeaderContainer">
+                <img src="{% static 'tracking/img/01a9f1a53c1fffd67329c95949f7294261923b46.png' %}" class="myLogo" width="200">
+                <div class="myPagePin">
+                    <div class="myPagePinTxt">마이페이지 | 핀마크</div>
+                </div>
+            </div>
+        </header>
+    </div>
+
+
+    <section class="bigBox" id="bigBox">
+        <form method="post" class="daily-record-form" novalidate>
+            {% csrf_token %}
+
+            {% if form.non_field_errors %}
+                <div class="field-error">{{ form.non_field_errors }}</div>
+            {% endif %}
+
+            {% include "tracking/_common_top_fields.html" %}
+
+            {% include "tracking/_scale_fields.html" %}
+
+            <div class="btnContainer">
+                <button class="saveBtn" type="submit">
+                    {% if is_edit %}수정하기{% else %}저장{% endif %}
+                </button>
+            </div>
+        </form>
+    </section>
+
+    <script src="{% static 'tracking/js/daily.js' %}"></script>
 </body>
 </html>
