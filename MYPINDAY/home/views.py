@@ -7,6 +7,10 @@ from datetime import timedelta
 from tracking.models import DailyRecord
 
 
+def onboarding_view(request):
+    return render(request, "home/onboarding.html")
+
+
 @login_required
 def home_view(request):
     today = timezone.localdate()
