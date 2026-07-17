@@ -85,6 +85,9 @@ def my_timeline(request):
     if category_id:
         my_pins = my_pins.filter(category_id=category_id)
 
+    liked_ids = set(
+        PinLike.objects.filter(user=request.user).values_list('pin_id', flat=True)
+    )
     scraped_ids = set(
         PinScrap.objects.filter(user=request.user).values_list('pin_id', flat=True)
     )
@@ -96,6 +99,7 @@ def my_timeline(request):
         'timeline_pins': _timeline_positions(my_pins),
         'categories': categories,
         'selected_category': selected_category,
+        'liked_ids': liked_ids,
         'scraped_ids': scraped_ids,
     }
     return render(request, 'community/my_timeline.html', context)

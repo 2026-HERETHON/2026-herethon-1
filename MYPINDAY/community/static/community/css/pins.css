@@ -228,6 +228,15 @@ body {
   gap: clamp(16px, 1.8vw, 28px);
 }
 
+.pins__bubble-meta[hidden] {
+  display: none;
+}
+
+/* 내 타임라인 말풍선: 수정|삭제 바로 아래에 좋아요/북마크가 올 때 간격 확보 */
+.pins__bubble-actions + .pins__bubble-meta {
+  margin-top: 14px;
+}
+
 .pins__bubble-stat {
   display: flex;
   align-items: center;
