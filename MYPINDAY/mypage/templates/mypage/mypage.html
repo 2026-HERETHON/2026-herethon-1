@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+{% comment %} <!DOCTYPE html>
 <html lang="ko">
 <head>
     <meta charset="UTF-8">
@@ -76,5 +76,103 @@
 
 </div>
 
+</body>
+</html> {% endcomment %}
+
+
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MY PIN DAY - 마이페이지</title>
+    <link rel="stylesheet" href="{% static 'mypage/css/mypage.css' %}">
+</head>
+<body>
+    <div class="frame">
+        <header class="myHeader">
+            <div class="myHeaderContainer">
+                <img src="{% static 'mypage/img/01a9f1a53c1fffd67329c95949f7294261923b46.png' %}" class="myLogo" width="200">
+                <nav class="myNav">
+                    <a href="{% url 'mypage:mypage' %}" class="navLink">마이페이지</a>
+                    <span class="navDivider">|</span>
+                    <a href="{% url 'community:pin_list' %}" class="navLink">핀마크</a>
+                </nav>
+            </div>
+        </header>
+    </div>
+
+    {% if messages %}
+        <ul class="messages">
+            {% for message in messages %}
+                <li class="message {{ message.tags }}">{{ message }}</li>
+            {% endfor %}
+        </ul>
+    {% endif %}
+
+    <main class="myPageContent">
+
+        {% comment %} 아이디/이메일: 백엔드에 수정 기능이 없어서 읽기 전용으로 표시만 해놓음{% endcomment %}
+        <div class="idBox">
+            <span class="idtxt">아이디</span>
+            <input class="id" type="text" value="{{ request.user.username }}" readonly>
+        </div>
+        <div class="emailBox">
+            <span class="emailtxt">이메일</span>
+            <input class="email" type="email" value="{{ request.user.email }}" readonly>
+        </div>
+
+        <div class="pwBox">
+            <span class="pwtxt">비밀번호</span>
+            <a class="pw" href="{% url 'password_reset' %}">비밀번호 재설정</a>
+        </div>
+
+        <div class="userBox">
+            <span class="usertxt">사용자 유형</span>
+            <div class="userTypeRow">
+                <span class="userType">{{ request.user.get_current_status_display|default:"미선택" }}</span>
+                <button type="button" class="userChange" id="statusToggleBtn">변경하러 가기</button>
+            </div>
+
+            <form method="post" class="statusForm is-hidden" id="statusForm">
+                {% csrf_token %}
+                <div class="statusOptions">
+                    {% for value, label in status_choices %}
+                    <label class="statusOption">
+                        <input
+                            type="radio"
+                            name="current_status"
+                            value="{{ value }}"
+                            {% if request.user.current_status == value %}checked{% endif %}
+                        >
+                        <span>{{ label }}</span>
+                    </label>
+                    {% endfor %}
+                </div>
+                <button type="submit" class="changeSave">변경사항 저장</button>
+            </form>
+        </div>
+
+    </main>
+
+    <footer>
+        <div class="line"></div>
+        <div class="footerBox">
+            <form method="post" action="{% url 'logout' %}" class="logout">
+                {% csrf_token %}
+                <button type="submit" class="logoutTxt">로그아웃</button>
+            </form>
+
+            <form method="post" action="{% url 'delete_account' %}" class="delete" id="deleteAccountForm">
+                {% csrf_token %}
+                <button type="submit" class="deleteTxt">계정 삭제</button>
+                <span class="deleteAlert">계정 삭제시 기록한 건강 데이터는 서버에서 완전히 삭제되며 복구할 수 없습니다.</span>
+            </form>
+        </div>
+    </footer>
+
+    <script src="{% static 'mypage/js/mypage.js' %}"></script>
 </body>
 </html>
