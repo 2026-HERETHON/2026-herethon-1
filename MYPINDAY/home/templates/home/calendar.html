@@ -1,30 +1,71 @@
+{% load static %}
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-    <meta charset="UTF-8">
-    <title>Calendar</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>캘린더 | MY PIN DAY</title>
+<link rel="stylesheet" href="{% static 'home/css/calendar.css' %}">
 </head>
 <body>
+<main class="frame calendar">
 
-<h1>Calendar Page</h1>
+  <img class="calendar__logo" src="{% static 'images/logo.svg' %}" alt="MY PIN DAY 로고">
 
-<p>기록 개수 : {{ records|length }}</p>
+  <nav class="calendar__nav">
+    <a href="#" class="calendar__nav-link">마이페이지</a>
+    <span class="calendar__nav-divider" aria-hidden="true"></span>
+    <a href="{% url 'community:pin_list' %}" class="calendar__nav-link">핀마크</a>
+  </nav>
 
-{% if banner_message %}
-<div>{{ banner_message }}</div>
-{% endif %}
+  {% if banner_message %}
+    <div class="calendar__notice" data-notice>
+      <button type="button" class="calendar__notice-close" data-notice-close aria-label="닫기">X</button>
+      <p class="calendar__notice-text">{{ banner_message }}</p>
+    </div>
+  {% endif %}
 
-<hr>
+  <div class="calendar__grid{% if not show_banner %} calendar__grid--no-banner{% endif %}" data-calendar-grid>
 
-<h3>기록된 날짜</h3>
+    <div class="calendar__toolbar">
+      <p class="calendar__month"><strong>{{ month_label }}</strong> {{ year }}</p>
+      <div class="calendar__view-toggle">
+        <a href="{% url 'home:home' %}?view=week&date={{ current_date }}" class="calendar__view-btn{% if view_mode == 'week' %} calendar__view-btn--active{% endif %}">Week</a>
+        <a href="{% url 'home:home' %}?view=month&date={{ current_date }}" class="calendar__view-btn{% if view_mode == 'month' %} calendar__view-btn--active{% endif %}">Month</a>
+      </div>
+      <div class="calendar__nav-controls">
+        <a href="{% url 'home:home' %}?view={{ view_mode }}&date={{ prev_date }}" class="calendar__nav-arrow" aria-label="이전">&#8249;</a>
+        <a href="{% url 'home:home' %}?view={{ view_mode }}" class="calendar__today-btn">Today</a>
+        <a href="{% url 'home:home' %}?view={{ view_mode }}&date={{ next_date }}" class="calendar__nav-arrow" aria-label="다음">&#8250;</a>
+      </div>
+    </div>
 
-{% for record in records %}
-    <p>
-        <a href="{% url 'home:summary' record.record_date|date:'Y-m-d' %}">
-            {{ record.record_date }}
-        </a>
-    </p>
-{% endfor %}
+    <div class="calendar__weekdays">
+      <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
+    </div>
 
+    <div class="calendar__days{% if view_mode == 'week' %} calendar__days--week{% endif %}">
+      {% for week in weeks %}
+        {% for day in week %}
+          <button type="button" class="calendar__day{% if not day.is_current_month %} calendar__day--muted{% endif %}" data-day data-date="{{ day.date|date:'Y-m-d' }}" data-has-record="{% if day.status %}true{% else %}false{% endif %}" data-is-today="{% if day.is_today %}true{% else %}false{% endif %}">
+            <span class="calendar__day-num{% if day.is_today %} calendar__day-num--today{% endif %}">{% if day.day == 1 %}{{ day.date|date:"M j" }}{% else %}{{ day.day }}{% endif %}</span>
+            {% if day.status %}<span class="calendar__dot {{ day.dot_class }}"></span>{% endif %}
+          </button>
+        {% endfor %}
+      {% endfor %}
+    </div>
+
+  </div>
+
+  <div class="calendar__day-actions{% if not show_banner %} calendar__day-actions--no-banner{% endif %}" data-day-actions
+       data-record-detail-url-template="{% url 'home:record_detail' record_date='DATE_PLACEHOLDER' %}"
+       data-create-url="{% url 'tracking:daily_record_create' %}"
+       hidden>
+    <a href="#" class="calendar__day-action-btn" data-go-record-link>내 기록 바로 가기</a>
+    <a href="{% url 'home:graph' %}" class="calendar__day-action-btn">기록 요약 보기</a>
+  </div>
+
+</main>
+<script src="{% static 'home/js/calendar.js' %}" defer></script>
 </body>
 </html>

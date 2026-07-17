@@ -1,10 +1,24 @@
 from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib.auth.decorators import login_required
 from django.utils import timezone
+import calendar as cal_module
 import json
-from datetime import timedelta
+from datetime import date, timedelta
 from .utils import get_banner_message
 from tracking.models import DailyRecord
+
+
+MONTH_NAMES = [
+    "January", "February", "March", "April", "May", "June",
+    "July", "August", "September", "October", "November", "December",
+]
+
+# 기록 당시 상태(START/PROGRESS/POST)별 캘린더 점 색상
+STATUS_DOT_CLASS = {
+    "START": "calendar__dot--pink",
+    "PROGRESS": "calendar__dot--yellow",
+    "POST": "calendar__dot--blue",
+}
 
 
 def onboarding_view(request):
@@ -13,8 +27,6 @@ def onboarding_view(request):
 
 @login_required
 def home_view(request):
-    banner_message = get_banner_message(request.user)
-
     records = DailyRecord.objects.filter(
         user=request.user
     ).order_by("record_date")
@@ -24,22 +36,71 @@ def home_view(request):
     if not has_record:
         return render(request, "home/welcome.html")
 
-    events = [
-        {
-            "date": record.record_date.strftime("%Y-%m-%d"),
-            "status": record.status_at_record,
-        }
+    banner_message = get_banner_message(request.user)
+
+    today = timezone.localdate()
+
+    view_mode = request.GET.get("view", "month")
+    if view_mode not in ("month", "week"):
+        view_mode = "month"
+
+    try:
+        ref_date = date.fromisoformat(request.GET.get("date", ""))
+    except ValueError:
+        ref_date = today
+
+    status_by_date = {
+        record.record_date: record.status_at_record
         for record in records
-    ]
+    }
+
+    def build_day(day, is_current_month):
+        return {
+            "date": day,
+            "day": day.day,
+            "is_current_month": is_current_month,
+            "is_today": day == today,
+            "status": status_by_date.get(day),
+            "dot_class": STATUS_DOT_CLASS.get(status_by_date.get(day)),
+        }
+
+    if view_mode == "week":
+        # 파이썬 weekday()는 월요일=0 이라, 일요일을 0으로 맞춰서 일요일 시작 주로 계산
+        days_since_sunday = (ref_date.weekday() + 1) % 7
+        week_start = ref_date - timedelta(days=days_since_sunday)
+        weeks = [
+            [build_day(week_start + timedelta(days=i), True) for i in range(7)]
+        ]
+        month_label = MONTH_NAMES[ref_date.month - 1]
+        year = ref_date.year
+        prev_date = ref_date - timedelta(days=7)
+        next_date = ref_date + timedelta(days=7)
+    else:
+        month_calendar = cal_module.Calendar(firstweekday=6)  # 일요일 시작
+        weeks = [
+            [build_day(day, day.month == ref_date.month) for day in week]
+            for week in month_calendar.monthdatescalendar(ref_date.year, ref_date.month)
+        ]
+        month_label = MONTH_NAMES[ref_date.month - 1]
+        year = ref_date.year
+        first_of_month = ref_date.replace(day=1)
+        prev_date = first_of_month - timedelta(days=1)
+        next_date = (first_of_month + timedelta(days=32)).replace(day=1)
 
     context = {
         "records": records,
-        "events": events,
-        "events_json": json.dumps(events),
         "banner_message": banner_message,
+        "show_banner": bool(banner_message),
+        "weeks": weeks,
+        "month_label": month_label,
+        "year": year,
+        "view_mode": view_mode,
+        "current_date": ref_date.isoformat(),
+        "prev_date": prev_date.isoformat(),
+        "next_date": next_date.isoformat(),
     }
 
-    return render(request,"home/calendar.html",context)
+    return render(request, "home/calendar.html", context)
 
 
 @login_required
