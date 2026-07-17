@@ -8,7 +8,6 @@ document.addEventListener('DOMContentLoaded', () => {
     const pwInput = document.getElementById('pwInput');
     const repwInput = document.getElementById('repwInput');
     const agreeCheckbox = document.getElementById('agreeCheckbox');
-    const statusRadios = document.querySelectorAll('input[name="current_status"]');
 
     const emailDupCheckBtn = document.getElementById('emailDupCheckBtn');
     const idDupCheckBtn = document.getElementById('idDupCheckBtn');
@@ -76,16 +75,9 @@ document.addEventListener('DOMContentLoaded', () => {
             return;
         }
 
-        const isStatusSelected = Array.from(statusRadios).some((radio) => radio.checked);
-        if (!isStatusSelected) {
-            e.preventDefault();
-            showError('현재 상태를 선택해 주세요.');
-            return;
-        }
-
         // 여기까지 통과하면 preventDefault를 호출하지 않으므로
         // 폼이 그대로 Django 서버(method="POST")로 제출됩니다.
-        // 서버 쪽에서 이메일/아이디 중복, current_status 필수값 등을 최종 검증하고,
+        // 서버 쪽에서 이메일/아이디 중복 등을 최종 검증하고,
         // 실패하면 같은 페이지를 {% if form.errors %} 와 함께 다시 렌더링합니다.
     });
 

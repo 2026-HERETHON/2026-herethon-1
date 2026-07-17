@@ -1,0 +1,186 @@
+@font-face {
+    font-family: "Recipekorea";
+    src: url("../fonts/RecipeKorea-Medium.ttf") format("truetype");
+    font-weight: 500;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Paperlogy";
+    src: url("../fonts/Paperlogy-4Regular.ttf") format("truetype");
+    font-weight: 400;
+    font-display: swap;
+}
+
+*{
+    box-sizing: border-box;
+}
+body{
+    margin: 0;
+    background: #FFE4EA;
+    min-height: 100vh;
+}
+.myHeaderContainer{
+    display: flex;
+    align-items: center;
+}
+.myLogo{
+    padding: 20px;
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* ===== 상태 선택 콘텐츠 ===== */
+.statusWrap{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px 20px 60px;
+}
+
+.statusTitle{
+    color: #9c5b5e;
+    text-align: center;
+    font-family: Recipekorea;
+    font-size: clamp(24px, 2.89vw, 50px);
+    font-style: normal;
+    font-weight: 500;
+    margin: 20px 0 30px;
+}
+
+/* ---------- 선택 시 나오는 안내 카드 ---------- */
+.statusCard{
+    width: min(868px, 90%);
+    margin: 0 0 40px;
+    padding: clamp(20px, 4vw, 40px) clamp(20px, 3vw, 48px);
+    border-radius: 50px;
+    border: 5px solid #faa2b7;
+    background: #fff;
+    color: #705959;
+    font-family: Paperlogy;
+    font-size: clamp(15px, 1.62vw, 28px);
+    line-height: 1.6;
+    text-align: left;
+}
+
+.statusCard[hidden]{
+    display: none;
+}
+
+/* ---------- 타임라인 ---------- */
+.statusTimeline{
+    position: relative;
+    width: min(1050px, 90%);
+    margin-bottom: 40px;
+    --icon-stage-h: clamp(60px, 8.36vw, 145px);
+    --icon-gap: clamp(22px, 3.56vw, 62px);
+    --dot-size: clamp(16px, 2vw, 34px);
+}
+
+.statusTimelineLine{
+    position: absolute;
+    left: 0;
+    top: calc(var(--icon-stage-h) + var(--icon-gap) + (var(--dot-size) / 2));
+    transform: translateY(-50%);
+    width: 100%;
+    height: 4px;
+    border-radius: 2px;
+    background-image: repeating-linear-gradient(to right, #fff 0, #fff 10px, transparent 10px, transparent 20px);
+}
+
+.statusPinGroup{
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    z-index: 1;
+}
+
+.statusPin{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    border: none;
+    background: none;
+    cursor: pointer;
+    padding: 0;
+    width: clamp(90px, 20vw, 356px);
+}
+
+.statusPinIconStage{
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    height: var(--icon-stage-h);
+    margin-bottom: var(--icon-gap);
+}
+
+.statusPinIcon{
+    width: clamp(28px, 3.55vw, 61px);
+    height: auto;
+    display: block;
+    transition: width 0.15s ease;
+}
+
+.statusPin[data-active="true"] .statusPinIcon{
+    width: clamp(42px, 5.97vw, 103px);
+}
+
+.statusPinDotWrap{
+    position: relative;
+    width: var(--dot-size);
+    height: var(--dot-size);
+}
+
+.statusPinGlow{
+    position: absolute;
+    inset: -60%;
+    width: 220%;
+    height: 220%;
+}
+
+.statusPinDot{
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.statusPinLabel{
+    margin-top: clamp(24px, 4.4vw, 76px);
+    color: #705959;
+    font-family: Paperlogy;
+    font-size: clamp(16px, 2.31vw, 40px);
+    text-align: center;
+}
+
+/* ---------- 선택하기 버튼 ---------- */
+.statusForm[hidden]{
+    display: none;
+}
+
+.statusForm{
+    margin: 0;
+}
+
+.statusSubmitBtn{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+    appearance: none;
+    width: min(399px, 70vw);
+    border: none;
+    border-radius: 20px;
+    background: #705959;
+    color: #fff;
+    font-family: Recipekorea;
+    font-size: clamp(22px, 2.31vw, 40px);
+    font-weight: 500;
+    padding: 22px 0 14px;
+    cursor: pointer;
+    box-shadow: 0 4px 4px 0 rgba(0, 0, 0, 0.25);
+}
+.statusSubmitBtn:hover{
+    background: #5c4646;
+}
