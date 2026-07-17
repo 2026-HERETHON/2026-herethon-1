@@ -285,7 +285,7 @@ body{
 
 /* ===== 최근 생리 (캘린더) ===== */
 .dateInputWrap{
-    position: relative;
+    /* position: relative; */
     width: 100%;
 }
 .dateInput{
@@ -343,6 +343,24 @@ body{
     display: flex;
     flex-direction: column;
     width: 150px;
+}
+#id_period_cycle_days{
+    border: none;
+    border-radius: 10px;
+    box-shadow: 0 4px 4px 0 rgba(0, 0, 0, 0.25);
+    cursor: pointer;
+    padding: 10px;
+    width:fit-content;
+    white-space: nowrap;
+}
+#id_last_period_date{
+    border: none;
+    border-radius: 10px;
+    box-shadow: 0 4px 4px 0 rgba(0, 0, 0, 0.25);
+    cursor: pointer;
+    padding: 10px;
+    width:fit-content;
+    white-space: nowrap;
 }
 @media (max-width: 600px){
     .myHeaderContainer{
