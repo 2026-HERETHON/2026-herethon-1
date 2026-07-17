@@ -51,11 +51,12 @@ def _add_months(base_date, months):
 def _build_day_context(day_date, base_date, today, record_map):
     record = record_map.get(day_date)
     status = record.status_at_record if record else None
+    mood = record.mood if record else None
 
     dot_class_map = {
-        "START": "calendar__dot--start",
-        "PROGRESS": "calendar__dot--progress",
-        "POST": "calendar__dot--post",
+        "HAPPY": "calendar__dot--pink",
+        "ANXIOUS": "calendar__dot--yellow",
+        "UPSET": "calendar__dot--blue",
     }
 
     return {
@@ -64,7 +65,8 @@ def _build_day_context(day_date, base_date, today, record_map):
         "is_current_month": day_date.month == base_date.month,
         "is_today": day_date == today,
         "status": status,
-        "dot_class": dot_class_map.get(status, ""),
+        "mood": mood,
+        "dot_class": dot_class_map.get(mood, ""),
     }
 
 
@@ -129,6 +131,7 @@ def home_view(request):
         {
             "date": record.record_date.strftime("%Y-%m-%d"),
             "status": record.status_at_record,
+            "mood": record.mood,
         }
         for record in records
     ]
