@@ -61,4 +61,5 @@ def delete_account_view(request):
         user.delete()
         messages.success(request, "계정 탈퇴가 완료되었습니다.")
         return redirect('signup')
-    return redirect('signup')
+
+    return render(request, 'accounts/delete_account_confirm.html')

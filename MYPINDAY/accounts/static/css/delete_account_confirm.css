@@ -1,0 +1,105 @@
+@font-face {
+    font-family: "Recipekorea";
+    src: url("../fonts/RecipeKorea-Medium.ttf") format("truetype");
+    font-weight: 500;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Paperlogy";
+    src: url("../fonts/Paperlogy-4Regular.ttf") format("truetype");
+    font-weight: 400;
+    font-display: swap;
+}
+
+*{
+    box-sizing: border-box;
+}
+body{
+    margin: 0;
+    background: #FFE4EA;
+    min-height: 100vh;
+}
+.myHeaderContainer{
+    display: flex;
+    align-items: center;
+}
+.myLogo{
+    padding: 20px;
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* ===== 계정 삭제 확인 콘텐츠 ===== */
+.completeWrap{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 40px 20px 60px;
+}
+
+.mascot{
+    width: min(280px, 60vw);
+    height: auto;
+    margin-bottom: 24px;
+}
+
+.confirmTitle{
+    color: #705959;
+    text-align: center;
+    font-family: Recipekorea;
+    font-size: clamp(28px, 2.89vw, 50px);
+    font-style: normal;
+    font-weight: 500;
+    line-height: 1.4;
+    margin: 0 0 12px;
+}
+
+.confirmSubtitle{
+    color: #000;
+    text-align: center;
+    font-family: Paperlogy;
+    font-size: clamp(17px, 1.74vw, 30px);
+    font-style: normal;
+    font-weight: 400;
+    line-height: 1.5;
+    margin: 0 0 32px;
+}
+
+.confirmActions{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+}
+
+.confirmActions form{
+    margin: 0;
+}
+
+.confirmBtn{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+    appearance: none;
+    width: min(320px, 70vw);
+    border: none;
+    border-radius: 20px;
+    background: #705959;
+    color: #fff;
+    text-align: center;
+    text-decoration: none;
+    font-family: Recipekorea;
+    font-size: clamp(22px, 2.31vw, 40px);
+    font-style: normal;
+    font-weight: 500;
+    /* Recipekorea 폰트 자체 메트릭이 위로 치우쳐 있어서 살짝 아래로 보정 */
+    padding: 22px 0 14px;
+    cursor: pointer;
+    box-shadow: 0 4px 4px 0 rgba(0, 0, 0, 0.25);
+}
+.confirmBtn:hover{
+    background: #5c4646;
+}
