@@ -17,13 +17,11 @@
 
 # ✨ 주요 기능
 
-## 1️⃣ 온보딩 & 둘러보기
+## 1️⃣ 온보딩
 
 > 로그인 없이 서비스와 커뮤니티를 둘러볼 수 있으며, 기록 및 반응 기능은 로그인 후 이용 가능합니다.
 
-| 온보딩 | 둘러보기 |
-|:---:|:---:|
-| ![](images/onboarding.png) | ![](images/calendar_guest.png) |
+![](images/onboarding.png)
 
 ---
 
@@ -31,9 +29,7 @@
 
 > 오늘의 건강 상태와 증상을 기록하고 수정할 수 있습니다.
 
-| 기록 작성 | 기록 조회 |
-|:---:|:---:|
-| ![](images/record_create.png) | ![](images/record_detail.png) |
+![](images/record_create.png)
 
 ---
 
@@ -41,9 +37,7 @@
 
 > 날짜별 건강 기록과 감정 상태를 한눈에 확인할 수 있습니다.
 
-| 월간 캘린더 | 주간 캘린더 |
-|:---:|:---:|
-| ![](images/calendar_month.png) | ![](images/calendar_week.png) |
+![](images/calendar_month.png)
 
 ---
 
@@ -51,9 +45,7 @@
 
 > 기간별 증상 변화를 그래프로 확인하여 건강 패턴을 파악할 수 있습니다.
 
-| 증상 그래프 |
-|:---:|
-| ![](images/graph.png) |
+![](images/graph.png)
 
 ---
 
@@ -61,21 +53,12 @@
 
 > 나와 비슷한 경험을 가진 사용자들과 고민을 공유하고 공감할 수 있습니다.
 
-| PIN 목록 | PIN 작성 |
-|:---:|:---:|
-| ![](images/pin_list.png) | ![](images/pin_create.png) |
+![](images/pin_list.png)
 
 ---
 
-## 6️⃣ 마이페이지
-
-> 내 정보와 현재 상태를 관리하고 활동을 확인할 수 있습니다.
-
-| 마이페이지 |
-|:---:|
-| ![](images/mypage.png) |
-
 - **기술 스택**
+  
   <span>프론트엔드: </span> <img src="https://img.shields.io/badge/html-E34F26?style=for-the-badge&logo=html5&logoColor=white"> <img src="https://img.shields.io/badge/css-1572B6?style=for-the-badge&logo=css3&logoColor=white"> <img src="https://img.shields.io/badge/javascript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black">
 
   <span>백엔드: </span><img src="https://img.shields.io/badge/python-3776AB?style=for-the-badge&logo=python&logoColor=white"> <img src="https://img.shields.io/badge/django-092E20?style=for-the-badge&logo=Django&logoColor=white">
@@ -109,7 +92,7 @@
           <td  align="center"><p>서비스 기획 및 아이디어</p><p>ppt 제작</p><p>화면 ui/ux 디자인</p></td>
            <td  align="center"><p>온보딩 및 가입완료 페이지</p><p>로그아웃 및 탈퇴 페이지</p><p>캘린더 페이지</p></p></td>
             <td  align="center"><p>로그인 회원가입</p><p>데일리 기록</p><p>그래프 요약</p></td>
-              <td  align="center"><p>로그인 회원가입</p><p>홈 화면 구현</p><p>트래킹</p></td>
+              <td  align="center"><p>유저 기능</p><p>홈 및 캘린더</p><p>데일리 기록 기능</p></td>
                 <td  align="center"><p>핀 커뮤니티</p><p>마이페이지</p><p>오류 수정</p></td>
      </tr>
   </table>
