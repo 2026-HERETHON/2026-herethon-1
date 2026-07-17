@@ -54,7 +54,6 @@ document.addEventListener('DOMContentLoaded', function () {
   var bubble = document.querySelector('[data-bubble]');
 
   if (frame && bubble) {
-    // .pins__marker--active 의 transform: scale() 값과 반드시 같은 값으로 맞춰야 함
     var MARKER_ACTIVE_SCALE = 2.03;
     var activeMarker = null;
 
@@ -83,12 +82,13 @@ document.addEventListener('DOMContentLoaded', function () {
       }
 
       var pinId = marker.dataset.pinId;
+      var isOwner = marker.dataset.isOwner !== 'false';
 
-      // 수정은 다른 페이지로 이동하지 않고 말풍선 안에서 바로 처리 (인라인 편집)
       var editForm = bubble.querySelector('[data-bubble-edit-form]');
       var editTextarea = bubble.querySelector('[data-bubble-edit-textarea]');
       var editCategoryInput = bubble.querySelector('[data-bubble-edit-category]');
       var actionsGroup = bubble.querySelector('[data-bubble-actions]');
+      var scrapGroup = bubble.querySelector('[data-bubble-scrap-group]');
 
       if (editForm && bubble.dataset.editUrlTemplate && pinId) {
         editForm.action = bubble.dataset.editUrlTemplate.replace('/0/', '/' + pinId + '/');
@@ -99,12 +99,15 @@ document.addEventListener('DOMContentLoaded', function () {
       if (editCategoryInput) {
         editCategoryInput.value = marker.dataset.categoryId || '';
       }
-      // 다른 핀을 눌렀을 수도 있으니, 열 때마다 보기 모드로 초기화
+
       if (editForm) {
         editForm.hidden = true;
       }
       if (actionsGroup) {
-        actionsGroup.hidden = false;
+        actionsGroup.hidden = !isOwner;
+      }
+      if (scrapGroup) {
+        scrapGroup.hidden = isOwner;
       }
       if (textEl) {
         textEl.hidden = false;
@@ -121,6 +124,7 @@ document.addEventListener('DOMContentLoaded', function () {
         likeLink.href = bubble.dataset.likeUrlTemplate.replace('/0/', '/' + pinId + '/');
         likeLink.classList.toggle('pins__bubble-stat--active', liked);
       }
+
       var likeIcon = bubble.querySelector('[data-bubble-like-icon]');
       if (likeIcon) {
         likeIcon.src = liked ? bubble.dataset.heartFilled : bubble.dataset.heartOutline;
@@ -132,6 +136,7 @@ document.addEventListener('DOMContentLoaded', function () {
         scrapLink.href = bubble.dataset.scrapUrlTemplate.replace('/0/', '/' + pinId + '/');
         scrapLink.classList.toggle('pins__bubble-stat--active', scraped);
       }
+
       var scrapIcon = bubble.querySelector('[data-bubble-scrap-icon]');
       if (scrapIcon) {
         scrapIcon.src = scraped ? bubble.dataset.bookmarkFilled : bubble.dataset.bookmarkOutline;
@@ -141,9 +146,6 @@ document.addEventListener('DOMContentLoaded', function () {
     function openBubble(marker) {
       fillBubbleContent(marker);
 
-      // 커지는 transition이 끝나기 전에 좌표를 재는 걸 피하려고, active 클래스를
-      // 붙이기 전(원래 작은 크기)에 측정해서 커진 이후의 위치를 직접 계산한다.
-      // (transform-origin: 50% 100%라 아래쪽 끝은 고정된 채 위로만 커짐)
       var frameRect = frame.getBoundingClientRect();
       var markerRect = marker.getBoundingClientRect();
       var scaledHeight = markerRect.height * MARKER_ACTIVE_SCALE;
@@ -195,7 +197,7 @@ document.addEventListener('DOMContentLoaded', function () {
         event.stopPropagation();
         bubbleEditForm.hidden = true;
         if (bubbleActionsGroup) {
-          bubbleActionsGroup.hidden = false;
+          bubbleActionsGroup.hidden = activeMarker && activeMarker.dataset.isOwner === 'false';
         }
         if (bubbleTextEl) {
           bubbleTextEl.hidden = false;
@@ -239,7 +241,6 @@ document.addEventListener('DOMContentLoaded', function () {
   var positionInput = document.querySelector('[data-position-input]');
 
   if (frame && timeline && addPin && pinInput) {
-    // views.py의 TIMELINE_START_PERCENT / TIMELINE_WIDTH_PERCENT와 반드시 같은 값으로 맞춰야 함
     var TIMELINE_START_PERCENT = 17.13;
     var TIMELINE_WIDTH_PERCENT = 65.39;
 

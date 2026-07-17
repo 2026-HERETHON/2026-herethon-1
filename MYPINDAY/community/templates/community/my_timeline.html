@@ -31,20 +31,21 @@
     <span class="pins__add-pin-connector" aria-hidden="true"></span>
   </div>
 
-  <!-- 실제 내 핀: 작성 시 클릭한 위치(timeline_position)에 배치 -->
   {% for item in timeline_pins %}
     <button type="button" class="pins__marker-btn{% if item.is_popular %} pins__marker--popular{% endif %}" data-marker
             style="left: {{ item.left_percent }}%;"
             data-position="{{ item.pin.timeline_position }}"
-            data-content="{{ item.pin.content }}"
+            data-content="{{ item.pin.content|escape }}"
             data-pin-id="{{ item.pin.pin_id }}"
             data-category-id="{{ item.pin.category_id }}"
+            data-scraps="{{ item.pin.scrap_count }}"
+            data-scraped="{% if item.pin.pin_id in scraped_ids %}true{% else %}false{% endif %}"
+            data-is-owner="{% if item.pin.user_id == request.user.id %}true{% else %}false{% endif %}"
             aria-label="핀 보기">
       <img class="pins__marker-img" src="{% static 'images/pin-marker-small.svg' %}" alt="">
     </button>
   {% endfor %}
 
-  <!-- 시기 구분은 장식용으로 고정 -->
   <img class="pins__glow pins__glow--1" src="{% static 'images/pin-glow-red.svg' %}" alt="">
   <img class="pins__dot pins__dot--1" src="{% static 'images/pin-dot-gray.svg' %}" alt="">
   <p class="pins__label pins__label--1">변화시작</p>
@@ -57,8 +58,12 @@
 
   <div class="pins__bubble" data-bubble hidden
        data-edit-url-template="{% url 'community:pin_update' pin_id=0 %}"
-       data-delete-url-template="{% url 'community:pin_delete' pin_id=0 %}">
+       data-delete-url-template="{% url 'community:pin_delete' pin_id=0 %}"
+       data-scrap-url-template="{% url 'community:pin_scrap_toggle' pin_id=0 %}"
+       data-bookmark-outline="{% static 'images/pin-bubble-bookmark.svg' %}"
+       data-bookmark-filled="{% static 'images/pin-bubble-bookmark-filled.svg' %}">
     <p class="pins__bubble-text" data-bubble-text></p>
+
     <div class="pins__bubble-actions" data-bubble-actions>
       <button type="button" class="pins__bubble-action" data-bubble-edit-btn>수정</button>
       <span class="pins__bubble-divider" aria-hidden="true"></span>
@@ -66,6 +71,13 @@
         {% csrf_token %}
         <button type="submit" class="pins__bubble-action">삭제</button>
       </form>
+    </div>
+
+    <div class="pins__bubble-meta" data-bubble-scrap-group hidden>
+      <a href="#" class="pins__bubble-stat" data-bubble-scrap>
+        <img src="{% static 'images/pin-bubble-bookmark.svg' %}" alt="스크랩 취소" data-bubble-scrap-icon>
+        <span data-bubble-scraps>0</span>
+      </a>
     </div>
 
     <form method="post" class="pins__bubble-edit-form" data-bubble-edit-form hidden>
@@ -93,21 +105,26 @@
   <form class="pins__input-bar" method="post" action="{% url 'community:pin_create' %}">
     {% csrf_token %}
     <input type="hidden" name="timeline_position" value="0.5" data-position-input>
+
     <div class="pins__select" data-dropdown>
       <span class="pins__select-stepper" aria-hidden="true">
         <img class="pins__select-arrow pins__select-arrow--up" src="{% static 'images/pin-input-stepper-arrow.svg' %}" alt="">
         <img class="pins__select-arrow pins__select-arrow--down" src="{% static 'images/pin-input-stepper-arrow.svg' %}" alt="">
       </span>
+
       <button type="button" class="pins__select-label" data-dropdown-trigger aria-haspopup="listbox" aria-expanded="false">
         {{ categories.0.category_name }}
       </button>
+
       <input type="hidden" name="category" value="{{ categories.0.category_id }}" data-dropdown-value>
+
       <ul class="pins__select-dropdown" data-dropdown-menu role="listbox" hidden>
         {% for category in categories %}
           <li class="pins__select-option{% if forloop.first %} pins__select-option--active{% endif %}" data-value="{{ category.category_id }}" role="option" aria-selected="{% if forloop.first %}true{% else %}false{% endif %}">{{ category.category_name }}</li>
         {% endfor %}
       </ul>
     </div>
+
     <input type="text" name="content" class="pins__input" placeholder="입력해 주세요" data-pin-input required disabled>
     <button type="submit" class="pins__submit" data-pin-submit disabled>완료</button>
   </form>
