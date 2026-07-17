@@ -46,10 +46,13 @@ def check_username(request):
     exists = User.objects.filter(username=username).exists()
     return JsonResponse({'is_taken': exists})
 
+@login_required
 def logout_view(request):
     if request.method == 'POST':
         logout(request)
         return redirect('login')
+
+    return render(request, 'accounts/logout_confirm.html')
     
 @login_required
 def delete_account_view(request):
