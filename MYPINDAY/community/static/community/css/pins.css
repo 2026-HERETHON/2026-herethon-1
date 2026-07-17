@@ -49,6 +49,19 @@ body {
   font-family: var(--font-body);
 }
 
+/* ---------- 타임라인 타이틀 (전체/내 타임라인 구분 표시): 카드 안쪽, 카테고리 탭과 같은 줄 오른쪽 끝 ---------- */
+.pins__title {
+  position: absolute;
+  left: 78.30%;
+  top: 25.14%;
+  margin: 0;
+  color: var(--color-brown);
+  font-family: var(--font-body);
+  font-size: var(--fs-40);
+  text-align: left;
+  white-space: nowrap;
+}
+
 /* ---------- 흰색 카드 (배경 전용, 내용은 프레임 기준 flat 배치) ---------- */
 .pins__card {
   position: absolute;

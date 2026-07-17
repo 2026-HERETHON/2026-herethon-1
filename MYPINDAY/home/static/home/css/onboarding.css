@@ -85,6 +85,7 @@ body {
   font-family: var(--font-body);
   font-size: var(--fs-30);
   line-height: 1.5;
+  white-space: nowrap;
 }
 
 .tagline__dot {
@@ -122,8 +123,19 @@ body {
   top: 2.80%;
   width: 41.15%;
   height: auto;
+  animation: floating 3s ease-in-out infinite;
 }
-
+@keyframes floating {
+  0% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-15px) rotate(2deg);
+  }
+  100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+}
 /* ---------- 카드 바깥 장식 ---------- */
 .deco {
   position: absolute;
