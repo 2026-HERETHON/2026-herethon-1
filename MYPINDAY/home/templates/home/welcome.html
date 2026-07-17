@@ -1,16 +1,36 @@
+{% load static %}
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-    <meta charset="UTF-8">
-    <title>Welcome</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Welcome | MY PIN DAY</title>
+<link rel="stylesheet" href="{% static 'home/css/welcome.css' %}">
 </head>
 <body>
+<main class="frame">
 
-<h1>Welcome Page</h1>
+  <img class="welcome__logo" src="{% static 'images/logo.svg' %}" alt="MY PIN DAY 로고">
 
-<a href="{% url 'tracking:daily_record_create' %}">
-    건강 데이터 기록하러 가기
-</a>
+  <img class="deco deco-tulip-large" src="{% static 'images/tulip-large.svg' %}" alt="">
+  <img class="deco deco-tulip-small" src="{% static 'images/tulip-small.svg' %}" alt="">
+  <img class="deco deco-ribbon-large" src="{% static 'images/ribbon-large.svg' %}" alt="">
+  <img class="deco deco-ribbon-small" src="{% static 'images/ribbon-small.svg' %}" alt="">
 
+  <section class="welcome__card">
+    <img class="welcome__mascot" src="{% static 'images/heart-character.svg' %}" alt="">
+
+    <h1 class="welcome__title">{{ user.username }}님, 환영해요!</h1>
+    <p class="welcome__text">
+      아직 기록된 건강 데이터가 없어요.<br>
+      오늘부터 나만의 변화를 차근차근 기록해 보세요.
+    </p>
+
+    <a href="{% url 'tracking:daily_record_create' %}" class="welcome__btn">
+      건강 데이터 기록하러 가기
+    </a>
+  </section>
+
+</main>
 </body>
 </html>
