@@ -7,39 +7,6 @@ body{
     font-family: 'Paperlogy', 'Pretendard', 'Apple SD Gothic Neo', sans-serif;
 }
 
-/* ===== 헤더===== */
-.myHeaderContainer{
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 8px;
-}
-.myLogo{
-    padding: 20px;
-}
-.myPagePin{
-    padding: 20px 30px;
-}
-.myPagePinTxt{
-    color: #705959;
-    font-family: 'Paperlogy', sans-serif;
-    font-weight: 500;
-    font-size: 20px;
-    letter-spacing: 1px;
-    white-space: nowrap;
-}
-.myPagePinLink{
-    color: inherit;
-    font: inherit;
-    text-decoration: none;
-    cursor: pointer;
-}
-.myPagePinDivider{
-    margin: 0 10px;
-    color: #A98F8F;
-}
-
 /* ===== 본문===== */
 .detailMain{
     max-width: 420px;
@@ -136,16 +103,6 @@ body{
 
 /* ===== 반응형 ===== */
 @media (max-width: 480px){
-    .myLogo{
-        padding: 14px;
-        width: 130px;
-    }
-    .myPagePin{
-        padding: 14px 16px;
-    }
-    .myPagePinTxt{
-        font-size: 15px;
-    }
     .moodDisplay img{
         width: 72px;
     }

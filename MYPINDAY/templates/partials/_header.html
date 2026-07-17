@@ -1,0 +1,11 @@
+{% load static %}
+<div class="siteHeader{% if variant %} siteHeader--{{ variant }}{% endif %}">
+  <a href="{% url 'home:home' %}" class="siteHeader__logo-link">
+    <img class="siteHeader__logo" src="{% static 'images/logo.svg' %}" alt="MY PIN DAY">
+  </a>
+  <nav class="siteHeader__nav">
+    <a href="{% url 'mypage:mypage' %}" class="siteHeader__nav-link">마이페이지</a>
+    <span class="siteHeader__nav-divider" aria-hidden="true"></span>
+    <a href="{% url 'community:pin_list' %}" class="siteHeader__nav-link">핀마크</a>
+  </nav>
+</div>

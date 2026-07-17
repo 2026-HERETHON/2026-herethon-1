@@ -5,30 +5,6 @@ body{
     background: #FFE4EA;
     margin: 0;
 }
-.myHeaderContainer{
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-}
-.myNav{
-    display: flex;
-    align-items: center;
-    gap: 16px;
-    padding-right: 40px;
-}
-.navLink{
-    color: #705959;
-    font-weight: 500;
-    font-size: 18px;
-    text-decoration: none;
-}
-.navDivider{
-    color: #705959;
-    opacity: 0.5;
-}
-.myLogo{
-    padding: 20px;
-}
 .myPageContent{
     max-width: 960px;
     margin: 30px auto 60px;
@@ -240,21 +216,6 @@ footer{
 }
 
 @media (max-width: 600px){
-    .myHeaderContainer{
-        flex-wrap: wrap;
-        gap: 8px;
-    }
-    .myLogo{
-        padding: 14px;
-        width: 150px;
-    }
-    .myNav{
-        padding-right: 20px;
-        gap: 10px;
-    }
-    .navLink{
-        font-size: 15px;
-    }
     .myPageContent{
         margin: 20px auto 40px;
         padding: 0 20px;

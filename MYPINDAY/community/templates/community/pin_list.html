@@ -5,18 +5,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>다른 사람들이 작성한 핀 한번에 보기 | MY PIN DAY</title>
+<link rel="stylesheet" href="{% static 'css/header.css' %}">
 <link rel="stylesheet" href="{% static 'community/css/pins.css' %}">
 </head>
 <body>
 <main class="frame pins">
 
-  <img class="pins__bg-decoration" src="{% static 'images/logo.svg' %}" alt="">
-
-  <nav class="pins__nav">
-    <a href="#" class="pins__nav-link">마이페이지</a>
-    <span class="pins__nav-divider" aria-hidden="true"></span>
-    <a href="{% url 'community:pin_list' %}" class="pins__nav-link">핀마크</a>
-  </nav>
+  {% include 'partials/_header.html' with variant='overlay' %}
 
   <div class="pins__card"></div>
 

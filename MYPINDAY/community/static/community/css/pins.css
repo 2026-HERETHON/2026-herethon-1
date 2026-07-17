@@ -49,40 +49,6 @@ body {
   font-family: var(--font-body);
 }
 
-/* ---------- 배경 장식 ---------- */
-.pins__bg-decoration {
-  position: absolute;
-  left: 4.85%;
-  top: 2.93%;
-  width: 14.08%;
-  height: auto;
-  pointer-events: none;
-}
-
-/* ---------- 상단 내비게이션 ---------- */
-.pins__nav {
-  position: absolute;
-  left: 71.64%;
-  top: 7.08%;
-  display: flex;
-  align-items: center;
-  gap: clamp(16px, 1.85vw, 32px);
-  white-space: nowrap;
-}
-
-.pins__nav-link {
-  color: var(--color-brown);
-  font-family: var(--font-body);
-  font-size: var(--fs-40);
-  text-decoration: none;
-}
-
-.pins__nav-divider {
-  width: 1px;
-  height: 1.6em;
-  background: var(--color-brown);
-}
-
 /* ---------- 흰색 카드 (배경 전용, 내용은 프레임 기준 flat 배치) ---------- */
 .pins__card {
   position: absolute;

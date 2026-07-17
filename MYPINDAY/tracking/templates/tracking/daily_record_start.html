@@ -85,18 +85,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>MY PIN DAY - 오늘의 기록</title>
+    <link rel="stylesheet" href="{% static 'css/header.css' %}">
     <link rel="stylesheet" href="{% static 'tracking/css/daily.css' %}">
 </head>
 <body>
     <div class="frame">
-        <header class="myHeader">
-            <div class="myHeaderContainer">
-                <img src="{% static 'tracking/img/01a9f1a53c1fffd67329c95949f7294261923b46.png' %}" class="myLogo" width="200">
-                <div class="myPagePin">
-                    <div class="myPagePinTxt">마이페이지 | 핀마크</div>
-                </div>
-            </div>
-        </header>
+        {% include 'partials/_header.html' %}
     </div>
 
 
