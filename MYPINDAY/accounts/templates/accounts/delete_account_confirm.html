@@ -1,0 +1,37 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>마이핀데이</title>
+    <link rel="stylesheet" href="{% static 'css/delete_account_confirm.css' %}">
+</head>
+<body>
+    <div class="frame">
+        <header class="myHeader">
+            <div class="myHeaderContainer">
+                <img src="{% static 'img/01a9f1a53c1fffd67329c95949f7294261923b46.png' %}" class="myLogo" width="200">
+            </div>
+        </header>
+    </div>
+
+    <div class="completeWrap">
+        <img class="mascot" src="{% static 'images/heart-character.svg' %}" alt="">
+        <p class="confirmTitle">정말로 계정을 삭제할까요?</p>
+        <p class="confirmSubtitle">
+            계정 삭제시 기록한 건강 데이터는 서버에서 완전히 삭제되며<br>
+            복구할 수 없습니다.
+        </p>
+
+        <div class="confirmActions">
+            <a href="{% url 'logout' %}" class="confirmBtn">로그아웃</a>
+            <a href="{% url 'mypage:mypage' %}" class="confirmBtn">취소</a>
+            <form method="post" action="{% url 'delete_account' %}">
+                {% csrf_token %}
+                <button type="submit" class="confirmBtn">계정 삭제</button>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

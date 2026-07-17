@@ -67,10 +67,9 @@
             <a href="{% url 'logout' %}">로그아웃</a>
         </p>
 
-        <form method="post" action="{% url 'delete_account' %}">
-            {% csrf_token %}
-            <button type="submit">회원탈퇴</button>
-        </form>
+        <p>
+            <a href="{% url 'delete_account' %}">회원탈퇴</a>
+        </p>
     </section>
 
 </div>
