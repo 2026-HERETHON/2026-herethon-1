@@ -69,7 +69,13 @@
             {% include "tracking/_common_top_fields.html" %}
 
             {% include "tracking/_scale_fields.html" %}
-
+            <div class="field-group" id="field-memo">
+                <label>오늘의 메모 (선택)</label>
+                {{ form.memo }}
+                {% if form.memo.errors %}
+                    <div class="field-error">{{ form.memo.errors }}</div>
+                {% endif %}
+            </div>
             <div class="btnContainer">
                 <button class="saveBtn" type="submit">
                     {% if is_edit %}수정하기{% else %}저장{% endif %}
