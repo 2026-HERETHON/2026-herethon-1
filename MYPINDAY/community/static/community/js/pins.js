@@ -245,97 +245,6 @@ document.addEventListener('DOMContentLoaded', function () {
 
     var addPinBtn = addPin.querySelector('[data-add-pin-btn]');
 
-    // ---------- 확대/축소 + 구간 이동: 핀이 많아지면 겹쳐 보이니, 타임라인의 일부 구간만 확대해서 보여줌 ----------
-    var zoomInBtn = document.querySelector('[data-zoom-in]');
-    var zoomOutBtn = document.querySelector('[data-zoom-out]');
-    var panPrevBtn = document.querySelector('[data-pan-prev]');
-    var panNextBtn = document.querySelector('[data-pan-next]');
-    var panGroup = document.querySelector('[data-pan-group]');
-    var zoomMarkers = Array.prototype.slice.call(document.querySelectorAll('[data-marker][data-position]'));
-    var ZOOM_STEP = 1.5;
-    var PAN_STEP_RATIO = 0.75; // 구간 이동 시 겹치는 부분이 남도록 창 너비의 75%만큼 이동
-    var MIN_ZOOM = 1;
-    var MAX_ZOOM = 4;
-    var zoomLevel = MIN_ZOOM;
-    var windowCenter = 0.5;
-
-    function currentZoomWindow() {
-      var width = 1 / zoomLevel;
-      var start = Math.max(0, Math.min(windowCenter - width / 2, 1 - width));
-      return { start: start, width: width };
-    }
-
-    function applyZoom() {
-      var win = currentZoomWindow();
-      // 실제 클램프된 중심으로 맞춰둬야 다음 확대/이동 계산이 어긋나지 않음
-      windowCenter = win.start + win.width / 2;
-
-      zoomMarkers.forEach(function (marker) {
-        var position = parseFloat(marker.dataset.position);
-        if (isNaN(position)) {
-          return;
-        }
-        if (position < win.start || position > win.start + win.width) {
-          marker.style.display = 'none';
-        } else {
-          marker.style.display = '';
-          var visibleRatio = (position - win.start) / win.width;
-          marker.style.left = (TIMELINE_START_PERCENT + visibleRatio * TIMELINE_WIDTH_PERCENT) + '%';
-        }
-      });
-
-      if (zoomInBtn) {
-        zoomInBtn.disabled = zoomLevel >= MAX_ZOOM;
-      }
-      if (zoomOutBtn) {
-        zoomOutBtn.disabled = zoomLevel <= MIN_ZOOM;
-      }
-      if (panGroup) {
-        panGroup.hidden = zoomLevel <= MIN_ZOOM;
-      }
-      if (panPrevBtn) {
-        panPrevBtn.disabled = win.start <= 0;
-      }
-      if (panNextBtn) {
-        panNextBtn.disabled = win.start + win.width >= 1;
-      }
-      if (bubble) {
-        bubble.hidden = true;
-      }
-    }
-
-    if (zoomInBtn) {
-      zoomInBtn.addEventListener('click', function () {
-        zoomLevel = Math.min(zoomLevel * ZOOM_STEP, MAX_ZOOM);
-        applyZoom();
-      });
-    }
-
-    if (zoomOutBtn) {
-      zoomOutBtn.addEventListener('click', function () {
-        zoomLevel = Math.max(zoomLevel / ZOOM_STEP, MIN_ZOOM);
-        applyZoom();
-      });
-    }
-
-    if (panPrevBtn) {
-      panPrevBtn.addEventListener('click', function () {
-        var width = 1 / zoomLevel;
-        windowCenter -= width * PAN_STEP_RATIO;
-        applyZoom();
-      });
-    }
-
-    if (panNextBtn) {
-      panNextBtn.addEventListener('click', function () {
-        var width = 1 / zoomLevel;
-        windowCenter += width * PAN_STEP_RATIO;
-        applyZoom();
-      });
-    }
-
-    applyZoom();
-
     function closeAddPin() {
       addPin.hidden = true;
     }
@@ -349,9 +258,7 @@ document.addEventListener('DOMContentLoaded', function () {
       if (positionInput) {
         var visibleRatio = (clickPercent - TIMELINE_START_PERCENT) / TIMELINE_WIDTH_PERCENT;
         visibleRatio = Math.max(0, Math.min(1, visibleRatio));
-        var win = currentZoomWindow();
-        var realRatio = win.start + visibleRatio * win.width;
-        positionInput.value = realRatio.toFixed(4);
+        positionInput.value = visibleRatio.toFixed(4);
       }
 
       addPin.hidden = false;

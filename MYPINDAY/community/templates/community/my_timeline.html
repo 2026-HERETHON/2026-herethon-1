@@ -29,21 +29,6 @@
     </div>
   </div>
 
-  <div class="pins__zoom">
-    <button type="button" class="pins__zoom-btn" data-zoom-in aria-label="확대">
-      <img class="pins__zoom-icon" src="{% static 'images/pin-zoom-icon-body.svg' %}" alt="">
-      <img class="pins__zoom-plus" src="{% static 'images/pin-zoom-plus.svg' %}" alt="">
-    </button>
-    <button type="button" class="pins__zoom-btn pins__zoom-btn--out" data-zoom-out aria-label="축소">
-      <img class="pins__zoom-icon" src="{% static 'images/pin-zoom-minus.svg' %}" alt="">
-    </button>
-  </div>
-
-  <div class="pins__pan" data-pan-group hidden>
-    <button type="button" class="pins__pan-btn" data-pan-prev aria-label="이전 구간">‹</button>
-    <button type="button" class="pins__pan-btn" data-pan-next aria-label="다음 구간">›</button>
-  </div>
-
   <img class="pins__timeline-line" src="{% static 'images/pin-timeline-line.svg' %}" alt="" data-timeline>
 
   <div class="pins__add-pin" data-add-pin hidden>
@@ -53,7 +38,7 @@
 
   <!-- 실제 내 핀: 작성 시 클릭한 위치(timeline_position)에 배치 -->
   {% for item in timeline_pins %}
-    <button type="button" class="pins__marker-btn" data-marker
+    <button type="button" class="pins__marker-btn{% if item.is_popular %} pins__marker--popular{% endif %}" data-marker
             style="left: {{ item.left_percent }}%;"
             data-position="{{ item.pin.timeline_position }}"
             data-content="{{ item.pin.content }}"

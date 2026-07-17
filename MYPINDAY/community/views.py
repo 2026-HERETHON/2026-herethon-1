@@ -18,11 +18,27 @@ TIMELINE_WIDTH_PERCENT = 65.39
 
 
 def _timeline_positions(pins):
-    """핀 작성 시 사용자가 타임라인에서 클릭한 위치(timeline_position, 0.0~1.0)를 그대로 사용"""
+    """핀 작성 시 사용자가 타임라인에서 클릭한 위치(timeline_position, 0.0~1.0)를 그대로 사용.
+    카테고리별로 좋아요를 가장 많이 받은 핀 하나씩은 '인기 핀'으로 표시한다."""
+    pins = list(pins)
+
+    top_pin_by_category = {}
+    for pin in pins:
+        current_top = top_pin_by_category.get(pin.category_id)
+        if current_top is None or pin.like_count > current_top.like_count:
+            top_pin_by_category[pin.category_id] = pin
+    popular_pin_ids = {
+        pin.pin_id for pin in top_pin_by_category.values() if pin.like_count > 0
+    }
+
     items = []
     for pin in pins:
         left_percent = TIMELINE_START_PERCENT + pin.timeline_position * TIMELINE_WIDTH_PERCENT
-        items.append({'pin': pin, 'left_percent': round(left_percent, 2)})
+        items.append({
+            'pin': pin,
+            'left_percent': round(left_percent, 2),
+            'is_popular': pin.pin_id in popular_pin_ids,
+        })
     return items
 
 
