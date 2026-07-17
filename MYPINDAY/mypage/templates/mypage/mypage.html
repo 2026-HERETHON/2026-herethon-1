@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>MY PIN DAY - 마이페이지</title>
+</head>
+<body>
+
+<div class="mypage-page">
+
+    <h1>마이페이지</h1>
+
+    {% if messages %}
+        <ul class="messages">
+            {% for message in messages %}
+                <li class="message {{ message.tags }}">{{ message }}</li>
+            {% endfor %}
+        </ul>
+    {% endif %}
+
+    <section class="mypage-section profile-section">
+        <h2>내 정보</h2>
+
+        <dl>
+            <dt>아이디</dt>
+            <dd>{{ request.user.username }}</dd>
+
+            <dt>이메일</dt>
+            <dd>{{ request.user.email }}</dd>
+
+            <dt>현재 상태</dt>
+            <dd>{{ request.user.get_current_status_display|default:"미선택" }}</dd>
+        </dl>
+    </section>
+
+    <section class="mypage-section status-section">
+        <h2>현재 상태 변경</h2>
+
+        <form method="post">
+            {% csrf_token %}
+
+            {% for value, label in status_choices %}
+                <label>
+                    <input
+                        type="radio"
+                        name="current_status"
+                        value="{{ value }}"
+                        {% if request.user.current_status == value %}checked{% endif %}
+                    >
+                    {{ label }}
+                </label>
+                <br>
+            {% endfor %}
+
+            <button type="submit">상태 저장</button>
+        </form>
+    </section>
+
+    <section class="mypage-section account-section">
+        <h2>계정 관리</h2>
+
+        <p>
+            <a href="{% url 'password_reset' %}">비밀번호 변경</a>
+        </p>
+
+        <form method="post" action="{% url 'logout' %}">
+            {% csrf_token %}
+            <button type="submit">로그아웃</button>
+        </form>
+
+        <form method="post" action="{% url 'delete_account' %}">
+            {% csrf_token %}
+            <button type="submit">회원탈퇴</button>
+        </form>
+    </section>
+
+</div>
+
+</body>
+</html>
