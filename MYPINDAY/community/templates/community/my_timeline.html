@@ -9,7 +9,9 @@
 <link rel="stylesheet" href="{% static 'community/css/pins.css' %}">
 </head>
 <body>
-<main class="frame pins">
+<main class="frame pins"
+      data-authenticated="{% if request.user.is_authenticated %}true{% else %}false{% endif %}"
+      data-login-required-url="{% url 'home:login_required' %}">
 
   {% include 'partials/_header.html' with variant='overlay' %}
 
@@ -40,6 +42,8 @@
             data-content="{{ item.pin.content|escape }}"
             data-pin-id="{{ item.pin.pin_id }}"
             data-category-id="{{ item.pin.category_id }}"
+            data-likes="{{ item.pin.like_count }}"
+            data-liked="{% if item.pin.pin_id in liked_ids %}true{% else %}false{% endif %}"
             data-scraps="{{ item.pin.scrap_count }}"
             data-scraped="{% if item.pin.pin_id in scraped_ids %}true{% else %}false{% endif %}"
             data-is-owner="{% if item.pin.user_id == request.user.id %}true{% else %}false{% endif %}"
@@ -61,7 +65,10 @@
   <div class="pins__bubble" data-bubble hidden
        data-edit-url-template="{% url 'community:pin_update' pin_id=0 %}"
        data-delete-url-template="{% url 'community:pin_delete' pin_id=0 %}"
+       data-like-url-template="{% url 'community:pin_like_toggle' pin_id=0 %}"
        data-scrap-url-template="{% url 'community:pin_scrap_toggle' pin_id=0 %}"
+       data-heart-outline="{% static 'images/pin-bubble-heart.svg' %}"
+       data-heart-filled="{% static 'images/pin-bubble-heart-filled.svg' %}"
        data-bookmark-outline="{% static 'images/pin-bubble-bookmark.svg' %}"
        data-bookmark-filled="{% static 'images/pin-bubble-bookmark-filled.svg' %}">
     <p class="pins__bubble-text" data-bubble-text></p>
@@ -76,8 +83,12 @@
     </div>
 
     <div class="pins__bubble-meta" data-bubble-scrap-group hidden>
+      <a href="#" class="pins__bubble-stat" data-bubble-like>
+        <img src="{% static 'images/pin-bubble-heart.svg' %}" alt="좋아요" data-bubble-like-icon>
+        <span data-bubble-likes>0</span>
+      </a>
       <a href="#" class="pins__bubble-stat" data-bubble-scrap>
-        <img src="{% static 'images/pin-bubble-bookmark.svg' %}" alt="스크랩 취소" data-bubble-scrap-icon>
+        <img src="{% static 'images/pin-bubble-bookmark.svg' %}" alt="북마크" data-bubble-scrap-icon>
         <span data-bubble-scraps>0</span>
       </a>
     </div>
