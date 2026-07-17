@@ -1,32 +1,97 @@
-from django.shortcuts import render, redirect, get_object_or_404
-from django.contrib.auth.decorators import login_required
-from django.utils import timezone
-import calendar as cal_module
-import json
+from calendar import Calendar
 from datetime import date, timedelta
-from .utils import get_banner_message
+import json
+
+from django.contrib.auth.decorators import login_required
+from django.shortcuts import get_object_or_404, redirect, render
+from django.utils import timezone
+
 from tracking.models import DailyRecord
-
-
-MONTH_NAMES = [
-    "January", "February", "March", "April", "May", "June",
-    "July", "August", "September", "October", "November", "December",
-]
-
-# 기록 당시 상태(START/PROGRESS/POST)별 캘린더 점 색상
-STATUS_DOT_CLASS = {
-    "START": "calendar__dot--pink",
-    "PROGRESS": "calendar__dot--yellow",
-    "POST": "calendar__dot--blue",
-}
 
 
 def onboarding_view(request):
     return render(request, "home/onboarding.html")
 
 
+def _parse_base_date(raw_date, fallback):
+    if not raw_date:
+        return fallback
+
+    try:
+        return date.fromisoformat(raw_date)
+    except ValueError:
+        return fallback
+
+
+def _month_label(month):
+    labels = {
+        1: "January",
+        2: "February",
+        3: "March",
+        4: "April",
+        5: "May",
+        6: "June",
+        7: "July",
+        8: "August",
+        9: "September",
+        10: "October",
+        11: "November",
+        12: "December",
+    }
+    return labels[month]
+
+
+def _add_months(base_date, months):
+    month_index = base_date.month - 1 + months
+    year = base_date.year + month_index // 12
+    month = month_index % 12 + 1
+    return date(year, month, 1)
+
+
+def _build_day_context(day_date, base_date, today, record_map):
+    record = record_map.get(day_date)
+    status = record.status_at_record if record else None
+
+    dot_class_map = {
+        "START": "calendar__dot--start",
+        "PROGRESS": "calendar__dot--progress",
+        "POST": "calendar__dot--post",
+    }
+
+    return {
+        "date": day_date,
+        "day": day_date.day,
+        "is_current_month": day_date.month == base_date.month,
+        "is_today": day_date == today,
+        "status": status,
+        "dot_class": dot_class_map.get(status, ""),
+    }
+
+
+def _build_month_weeks(base_date, today, record_map):
+    calendar = Calendar(firstweekday=6)
+    return [
+        [
+            _build_day_context(day_date, base_date, today, record_map)
+            for day_date in week
+        ]
+        for week in calendar.monthdatescalendar(base_date.year, base_date.month)
+    ]
+
+
+def _build_week_weeks(base_date, today, record_map):
+    start_date = base_date - timedelta(days=(base_date.weekday() + 1) % 7)
+    week = [
+        _build_day_context(start_date + timedelta(days=index), base_date, today, record_map)
+        for index in range(7)
+    ]
+    return [week]
+
+
 @login_required
 def home_view(request):
+    today = timezone.localdate()
+
     records = DailyRecord.objects.filter(
         user=request.user
     ).order_by("record_date")
@@ -34,70 +99,55 @@ def home_view(request):
     has_record = records.exists()
 
     if not has_record:
-        return render(request, "home/welcome.html")
-
-    banner_message = get_banner_message(request.user)
-
-    today = timezone.localdate()
+        return render(request, "home/welcome.html", {"today": today})
 
     view_mode = request.GET.get("view", "month")
-    if view_mode not in ("month", "week"):
+    if view_mode not in ["week", "month"]:
         view_mode = "month"
 
-    try:
-        ref_date = date.fromisoformat(request.GET.get("date", ""))
-    except ValueError:
-        ref_date = today
+    base_date = _parse_base_date(request.GET.get("date"), today)
 
-    status_by_date = {
-        record.record_date: record.status_at_record
+    if view_mode == "week":
+        prev_date = base_date - timedelta(days=7)
+        next_date = base_date + timedelta(days=7)
+    else:
+        base_date = base_date.replace(day=1)
+        prev_date = _add_months(base_date, -1)
+        next_date = _add_months(base_date, 1)
+
+    record_map = {
+        record.record_date: record
         for record in records
     }
 
-    def build_day(day, is_current_month):
-        return {
-            "date": day,
-            "day": day.day,
-            "is_current_month": is_current_month,
-            "is_today": day == today,
-            "status": status_by_date.get(day),
-            "dot_class": STATUS_DOT_CLASS.get(status_by_date.get(day)),
-        }
-
     if view_mode == "week":
-        # 파이썬 weekday()는 월요일=0 이라, 일요일을 0으로 맞춰서 일요일 시작 주로 계산
-        days_since_sunday = (ref_date.weekday() + 1) % 7
-        week_start = ref_date - timedelta(days=days_since_sunday)
-        weeks = [
-            [build_day(week_start + timedelta(days=i), True) for i in range(7)]
-        ]
-        month_label = MONTH_NAMES[ref_date.month - 1]
-        year = ref_date.year
-        prev_date = ref_date - timedelta(days=7)
-        next_date = ref_date + timedelta(days=7)
+        weeks = _build_week_weeks(base_date, today, record_map)
     else:
-        month_calendar = cal_module.Calendar(firstweekday=6)  # 일요일 시작
-        weeks = [
-            [build_day(day, day.month == ref_date.month) for day in week]
-            for week in month_calendar.monthdatescalendar(ref_date.year, ref_date.month)
-        ]
-        month_label = MONTH_NAMES[ref_date.month - 1]
-        year = ref_date.year
-        first_of_month = ref_date.replace(day=1)
-        prev_date = first_of_month - timedelta(days=1)
-        next_date = (first_of_month + timedelta(days=32)).replace(day=1)
+        weeks = _build_month_weeks(base_date, today, record_map)
+
+    events = [
+        {
+            "date": record.record_date.strftime("%Y-%m-%d"),
+            "status": record.status_at_record,
+        }
+        for record in records
+    ]
+
+    banner_message = None
+    show_banner = bool(banner_message)
 
     context = {
         "records": records,
-        "banner_message": banner_message,
-        "show_banner": bool(banner_message),
+        "events": events,
         "weeks": weeks,
-        "month_label": month_label,
-        "year": year,
         "view_mode": view_mode,
-        "current_date": ref_date.isoformat(),
-        "prev_date": prev_date.isoformat(),
-        "next_date": next_date.isoformat(),
+        "current_date": base_date.strftime("%Y-%m-%d"),
+        "prev_date": prev_date.strftime("%Y-%m-%d"),
+        "next_date": next_date.strftime("%Y-%m-%d"),
+        "month_label": _month_label(base_date.month),
+        "year": base_date.year,
+        "banner_message": banner_message,
+        "show_banner": show_banner,
     }
 
     return render(request, "home/calendar.html", context)
@@ -122,6 +172,7 @@ def summary_view(request, record_date):
         context,
     )
 
+
 @login_required
 def go_record_view(request, record_date):
 
@@ -132,11 +183,15 @@ def go_record_view(request, record_date):
 
     if record:
         return redirect(
-            "tracking:daily_record_edit",
+            "home:record_detail",
             record_date=record_date,
         )
 
-    return redirect("tracking:daily_record_create")
+    return redirect(
+        "tracking:daily_record_create",
+        record_date=record_date,
+    )
+
 
 @login_required
 def graph_view(request):
@@ -243,6 +298,7 @@ def graph_view(request):
         "home/graph.html",
         context,
     )
+
 
 @login_required
 def record_detail_view(request, record_date):

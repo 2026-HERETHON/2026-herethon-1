@@ -1,84 +1,40 @@
-document.addEventListener('DOMContentLoaded', function () {
-  var notice = document.querySelector('[data-notice]');
-  var closeBtn = document.querySelector('[data-notice-close]');
+document.addEventListener("DOMContentLoaded", () => {
+  const calendarGrid = document.querySelector("[data-calendar-grid]");
+  const dayButtons = document.querySelectorAll("[data-day]");
+  const dayActions = document.querySelector("[data-day-actions]");
+  const goRecordLink = document.querySelector("[data-go-record-link]");
 
-  if (notice && closeBtn) {
-    closeBtn.addEventListener('click', function () {
-      notice.style.display = 'none';
-    });
+  if (!calendarGrid || !dayButtons.length || !dayActions || !goRecordLink) {
+    return;
   }
 
-  var grid = document.querySelector('[data-calendar-grid]');
-  var actions = document.querySelector('[data-day-actions]');
+  const recordDetailUrlTemplate = dayActions.dataset.recordDetailUrlTemplate;
+  const createUrlTemplate = dayActions.dataset.createUrlTemplate;
 
-  if (grid && actions) {
-    var goRecordLink = actions.querySelector('[data-go-record-link]');
-    var selectedDay = null;
+  const buildUrl = (template, date) => {
+    return template.replace("DATE_PLACEHOLDER", date);
+  };
 
-    function closeDayActions() {
-      if (selectedDay) {
-        selectedDay.classList.remove('calendar__day--selected');
-      }
-      selectedDay = null;
-      grid.classList.remove('calendar__grid--shrunk');
-      actions.hidden = true;
-    }
+  dayButtons.forEach((button) => {
+    button.addEventListener("click", () => {
+      const selectedDate = button.dataset.date;
+      const hasRecord = button.dataset.hasRecord === "true";
 
-    function openDayActions(dayEl) {
-      var dateStr = dayEl.dataset.date;
-      var hasRecord = dayEl.dataset.hasRecord === 'true';
-      var isToday = dayEl.dataset.isToday === 'true';
-
-      if (goRecordLink) {
-        if (hasRecord) {
-          // 기록이 있는 날은 그 기록 내용을 보여줌 (수정 화면 아님)
-          goRecordLink.href = actions.dataset.recordDetailUrlTemplate.replace('DATE_PLACEHOLDER', dateStr);
-          goRecordLink.classList.remove('calendar__day-action-btn--disabled');
-          goRecordLink.removeAttribute('aria-disabled');
-        } else if (isToday) {
-          // 기록이 없어도 오늘이면 오늘 기록을 새로 작성하러 감
-          // (daily_record_create가 항상 "오늘" 기준이라 기록 없는 과거/미래 날짜는 갈 곳이 없음)
-          goRecordLink.href = actions.dataset.createUrl;
-          goRecordLink.classList.remove('calendar__day-action-btn--disabled');
-          goRecordLink.removeAttribute('aria-disabled');
-        } else {
-          goRecordLink.removeAttribute('href');
-          goRecordLink.classList.add('calendar__day-action-btn--disabled');
-          goRecordLink.setAttribute('aria-disabled', 'true');
-        }
-      }
-
-      grid.classList.add('calendar__grid--shrunk');
-      actions.hidden = false;
-      dayEl.classList.add('calendar__day--selected');
-    }
-
-    document.querySelectorAll('[data-day]').forEach(function (dayEl) {
-      dayEl.addEventListener('click', function (event) {
-        event.stopPropagation();
-
-        if (selectedDay === dayEl) {
-          closeDayActions();
-          return;
-        }
-        if (selectedDay) {
-          selectedDay.classList.remove('calendar__day--selected');
-        }
-        selectedDay = dayEl;
-        openDayActions(dayEl);
+      dayButtons.forEach((dayButton) => {
+        dayButton.classList.remove("calendar__day--selected");
       });
-    });
 
-    document.addEventListener('click', function (event) {
-      if (selectedDay && !grid.contains(event.target) && !actions.contains(event.target)) {
-        closeDayActions();
-      }
-    });
+      button.classList.add("calendar__day--selected");
 
-    document.addEventListener('keydown', function (event) {
-      if (event.key === 'Escape') {
-        closeDayActions();
+      calendarGrid.classList.add("calendar__grid--shrunk");
+
+      if (hasRecord) {
+        goRecordLink.href = buildUrl(recordDetailUrlTemplate, selectedDate);
+      } else {
+        goRecordLink.href = buildUrl(createUrlTemplate, selectedDate);
       }
+
+      dayActions.hidden = false;
     });
-  }
+  });
 });
