@@ -1,0 +1,88 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>마이핀데이</title>
+    <link rel="stylesheet" href="{% static 'css/select_status.css' %}">
+</head>
+<body>
+    <div class="frame">
+        <header class="myHeader">
+            <div class="myHeaderContainer">
+                <img src="{% static 'img/01a9f1a53c1fffd67329c95949f7294261923b46.png' %}" class="myLogo" width="200">
+            </div>
+        </header>
+    </div>
+
+    <div class="statusWrap">
+        <h1 class="statusTitle">현재 {{ user.username }}님의 상태를 선택하세요.</h1>
+
+        <div class="statusCard" data-status-card hidden>
+            <p data-status-text></p>
+        </div>
+
+        <div class="statusTimeline">
+            <div class="statusTimelineLine"></div>
+            <div class="statusPinGroup">
+                <button type="button" class="statusPin" data-status-pin data-status="START" data-active="false"
+                        data-description="완경 시작 전, 몸에 작은 변화들이 찾아오는 시기입니다. 생리 주기 변화, 안면홍조, 수면 문제, 감정 기복, 질 건조증 등의 신체적, 정서적 변화를 포함하며, 보통 40대 중반부터 나타납니다.">
+                    <span class="statusPinIconStage">
+                        <img class="statusPinIcon" data-pin-icon
+                             src="{% static 'images/status-pin-default.svg' %}"
+                             data-default-src="{% static 'images/status-pin-default.svg' %}"
+                             data-selected-src="{% static 'images/status-pin-selected.svg' %}"
+                             alt="">
+                    </span>
+                    <span class="statusPinDotWrap">
+                        <img class="statusPinGlow" src="{% static 'images/pin-glow-red.svg' %}" alt="">
+                        <img class="statusPinDot" src="{% static 'images/pin-dot-red.svg' %}" alt="">
+                    </span>
+                    <span class="statusPinLabel">변화시작</span>
+                </button>
+
+                <button type="button" class="statusPin" data-status-pin data-status="PROGRESS" data-active="false"
+                        data-description="완경기는 여성의 몸이 생리적 전환을 완전히 마쳤음을 확인하는 '특별한 기점'입니다. 마지막 월경을 한 날로부터 정확히 12개월동안 월경이 없을 때, 의학적으로 '완경'에 도달했다고 확정합니다.">
+                    <span class="statusPinIconStage">
+                        <img class="statusPinIcon" data-pin-icon
+                             src="{% static 'images/status-pin-default.svg' %}"
+                             data-default-src="{% static 'images/status-pin-default.svg' %}"
+                             data-selected-src="{% static 'images/status-pin-selected.svg' %}"
+                             alt="">
+                    </span>
+                    <span class="statusPinDotWrap">
+                        <img class="statusPinGlow" src="{% static 'images/pin-glow-red.svg' %}" alt="">
+                        <img class="statusPinDot" src="{% static 'images/pin-dot-red.svg' %}" alt="">
+                    </span>
+                    <span class="statusPinLabel">완경 진행중</span>
+                </button>
+
+                <button type="button" class="statusPin" data-status-pin data-status="POST" data-active="false"
+                        data-description="완경 이후는 12개월의 무월경 기간을 지난 후부터 이어지는 '인생의 새로운 단계' 전체를 의미합니다. 이행기 시기 요동치던 증상들이 호르몬의 안정화와 함께 점차 잦아들고 편안해지는 경우가 많습니다.">
+                    <span class="statusPinIconStage">
+                        <img class="statusPinIcon" data-pin-icon
+                             src="{% static 'images/status-pin-default.svg' %}"
+                             data-default-src="{% static 'images/status-pin-default.svg' %}"
+                             data-selected-src="{% static 'images/status-pin-selected.svg' %}"
+                             alt="">
+                    </span>
+                    <span class="statusPinDotWrap">
+                        <img class="statusPinGlow" src="{% static 'images/pin-glow-red.svg' %}" alt="">
+                        <img class="statusPinDot" src="{% static 'images/pin-dot-red.svg' %}" alt="">
+                    </span>
+                    <span class="statusPinLabel">완경 이후</span>
+                </button>
+            </div>
+        </div>
+
+        <form method="post" class="statusForm" data-status-form hidden>
+            {% csrf_token %}
+            <input type="hidden" name="current_status" data-status-input>
+            <button type="submit" class="statusSubmitBtn">선택하기</button>
+        </form>
+    </div>
+
+    <script src="{% static 'js/select_status.js' %}"></script>
+</body>
+</html>

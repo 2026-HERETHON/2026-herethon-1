@@ -37,4 +37,5 @@ urlpatterns = [
     path('check-username/', views.check_username, name='check_username'),
     path('logout/', views.logout_view, name='logout'),
     path('delete-account/', views.delete_account_view, name='delete_account'),
+    path('select-status/', views.select_status_view, name='select_status'),
 ]

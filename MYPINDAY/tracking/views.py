@@ -25,8 +25,8 @@ def daily_record_create(request):
     today = timezone.localdate()
 
     if not user.current_status:
-        messages.warning(request, "먼저 마이페이지에서 현재 상태를 선택해주세요.")
-        return redirect("accounts:mypage")
+        messages.warning(request, "먼저 현재 상태를 선택해주세요.")
+        return redirect("select_status")
 
     # 이미 오늘 기록이 있으면 수정 페이지로 이동
     existing_record = DailyRecord.objects.filter(

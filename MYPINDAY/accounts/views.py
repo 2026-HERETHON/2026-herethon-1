@@ -29,11 +29,14 @@ def login(request):
     if request.method == 'POST':
         form = AuthenticationForm(request, data=request.POST)
         if form.is_valid():
-            auth_login(request, form.get_user())
+            user = form.get_user()
+            auth_login(request, user)
+            if not user.current_status:
+                return redirect('select_status')
             return redirect('home:home')
     else:
         form = AuthenticationForm()
-    
+
     return render(request, 'accounts/login.html', {'form': form})
 
 def check_email(request):
@@ -54,6 +57,22 @@ def logout_view(request):
 
     return render(request, 'accounts/logout_confirm.html')
     
+@login_required
+def select_status_view(request):
+    if request.method == 'POST':
+        status = request.POST.get('current_status')
+        valid_values = [value for value, _ in User.STATUS_CHOICES]
+
+        if status in valid_values:
+            request.user.current_status = status
+            request.user.save(update_fields=['current_status'])
+            return redirect('home:home')
+
+        messages.error(request, "상태를 선택해주세요.")
+
+    return render(request, 'accounts/select_status.html')
+
+
 @login_required
 def delete_account_view(request):
     if request.method == 'POST':
