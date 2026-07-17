@@ -79,9 +79,7 @@
   <div
     class="calendar__day-actions{% if not show_banner %} calendar__day-actions--no-banner{% endif %}"
     data-day-actions
-    data-record-detail-url-template="{% url 'home:record_detail' record_date='DATE_PLACEHOLDER' %}"
-    data-edit-url-template="{% url 'tracking:daily_record_edit' record_date='DATE_PLACEHOLDER' %}"
-    data-create-url-template="{% url 'tracking:daily_record_create' record_date='DATE_PLACEHOLDER' %}"
+    data-go-record-url-template="{% url 'home:go_record' record_date='DATE_PLACEHOLDER' %}"
     hidden
   >
     <a href="#" class="calendar__day-action-btn" data-go-record-link>내 기록 바로 가기</a>
