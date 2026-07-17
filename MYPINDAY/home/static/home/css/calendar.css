@@ -239,10 +239,11 @@ body {
   display: grid;
   grid-template-columns: repeat(7, 1fr);
   flex: 0 0 auto;
-  padding: 0 clamp(16px, 2vw, 36px) clamp(6px, 0.8vw, 12px);
+  padding: 0 0 clamp(6px, 0.8vw, 12px);
 }
 
 .calendar__weekdays span {
+  padding-left: clamp(6px, 0.9vw, 16px);
   color: var(--cal-text-weekday);
   font-family: var(--font-body);
   font-size: clamp(11px, 0.95vw, 16px);
