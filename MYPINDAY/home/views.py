@@ -8,6 +8,8 @@ from django.utils import timezone
 
 from tracking.models import DailyRecord
 
+from .utils import get_banner_message
+
 
 def onboarding_view(request):
     return render(request, "home/onboarding.html")
@@ -167,7 +169,7 @@ def home_view(request):
         for record in records
     ]
 
-    banner_message = None
+    banner_message = get_banner_message(request.user)
     show_banner = bool(banner_message)
 
     context = {
