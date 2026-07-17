@@ -1,11 +1,28 @@
+{% load static %}
 <!DOCTYPE html>
-<html>
+<html lang="ko">
 <head>
-    <title>가입 완료</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>마이핀데이</title>
+    <link rel="stylesheet" href="{% static 'css/signup_complete.css' %}">
 </head>
 <body>
-    <h2>회원가입을 축하합니다!</h2>
-    <p>상태 선택까지 완료되어 데이터베이스에 저장되었습니다.</p>
-    <a href="{% url 'login' %}"><button>로그인 하러 가기</button></a>
+    <div class="frame">
+        <header class="myHeader">
+            <div class="myHeaderContainer">
+                <img src="{% static 'img/01a9f1a53c1fffd67329c95949f7294261923b46.png' %}" class="myLogo" width="200">
+            </div>
+        </header>
+    </div>
+
+    <div class="completeWrap">
+        <img class="mascot" src="{% static 'images/heart-character.svg' %}" alt="">
+        <p class="completeTxt">
+            {% if user.is_authenticated %}{{ user.username }}님<br>{% endif %}
+            가입을 축하합니다!
+        </p>
+        <a href="{% url 'login' %}" class="LoginBtn">로그인 하러 가기</a>
+    </div>
 </body>
 </html>
