@@ -362,6 +362,17 @@ body{
     width:fit-content;
     white-space: nowrap;
 }
+textarea{
+    border: none;
+    padding: 28px;
+    border-radius: 20px;
+    width: 400px;
+    color: #B16E75;
+    font-weight:bold;
+    font-size: 15px;
+    box-shadow: 0 4px 4px rgba(0, 0, 0, 0.18);
+    resize: none;
+}
 @media (max-width: 600px){
     .myHeaderContainer{
         flex-wrap: wrap;
