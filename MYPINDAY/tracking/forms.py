@@ -37,6 +37,12 @@ class DailyRecordForm(forms.ModelForm):
             "sleep_quality": forms.RadioSelect,
             "exercise_yn": forms.RadioSelect,
             "exercise_intensity": forms.RadioSelect,
+            "memo": forms.Textarea(
+                attrs={
+                    "rows": 4,
+                    "placeholder": "오늘 느낀 점이나 메모를 자유롭게 작성해보세요. (선택)",
+                }
+            ),
         }
 
     def __init__(self, *args, user=None, **kwargs):

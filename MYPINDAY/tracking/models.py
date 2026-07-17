@@ -141,7 +141,11 @@ class DailyRecord(models.Model):
         null=True,
         verbose_name="운동 강도",
     )
-
+    memo = models.TextField(
+        blank=True,
+        default="",
+        verbose_name="오늘의 메모",
+    )
     created_at = models.DateTimeField(auto_now_add=True, verbose_name="생성일시")
     updated_at = models.DateTimeField(auto_now=True, verbose_name="수정일시")
 

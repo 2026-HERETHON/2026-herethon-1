@@ -26,7 +26,7 @@
       오늘부터 나만의 변화를 차근차근 기록해 보세요.
     </p>
 
-    <a href="{% url 'tracking:daily_record_create' %}" class="welcome__btn">
+    <a href="{% url 'tracking:daily_record_create' today|date:'Y-m-d' %}" class="welcome__btn">
       건강 데이터 기록하러 가기
     </a>
   </section>
