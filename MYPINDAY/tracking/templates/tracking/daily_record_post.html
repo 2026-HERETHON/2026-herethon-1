@@ -51,6 +51,14 @@
 
         {% include "tracking/_scale_fields.html" %}
         
+        <div class="field-group" id="field-memo">
+            <label>오늘의 메모 (선택)</label>
+            {{ form.memo }}
+            {% if form.memo.errors %}
+                <div class="field-error">{{ form.memo.errors }}</div>
+            {% endif %}
+        </div>
+        
         {% if is_edit %}
         <button type="submit">수정하기</button>
         {% else %}

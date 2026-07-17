@@ -1,3 +1,4 @@
+{% comment %} 
 <!DOCTYPE html>
 <html>
 <head>
@@ -18,5 +19,70 @@
     <br>
     <a href="{% url 'signup' %}">회원가입 하러가기</a> | 
     <a href="{% url 'password_reset' %}">비밀번호 찾기</a>
+</body>
+</html> {% endcomment %}
+
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>마이핀데이</title>
+    <link rel="stylesheet" href="{% static 'css/login.css' %}">
+</head>
+<body>
+    <div class="frame">
+        <header class="myHeader">
+            <div class="myHeaderContainer">
+                <img src="{% static 'img/01a9f1a53c1fffd67329c95949f7294261923b46.png' %}" class="myLogo" width="200">
+            </div>
+        </header>
+    </div>
+
+    <form class="Container" id="loginForm" method="POST" novalidate>
+        {% csrf_token %}
+        <div class="welcomeBox">
+            <div class="welcomeTxt">welcome back!</div>
+
+            <div class="emailContainer">
+                <div class="emailTxt">아이디</div>
+                <div class="inputWrap">
+                    <input class="emailBox" type="text" id="emailInput" name="username" autocomplete="username" value="{{ form.username.value|default_if_none:'' }}">
+                </div>
+            </div>
+
+            <div class="pwContainer">
+                <div class="pwTxt">비밀번호</div>
+                <div class="inputWrap">
+                    <input class="pwBox" type="password" id="pwInput" name="password" autocomplete="current-password">
+                    <button type="button" class="togglePwBtn" aria-label="비밀번호 보기">
+                        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"></path>
+                            <circle cx="12" cy="12" r="3"></circle>
+                            <line class="eyeSlash" x1="2" y1="2" x2="22" y2="22"></line>
+                        </svg>
+                    </button>
+                </div>
+                <div class="findPw">
+                    <a href="{% url 'password_reset' %}">비밀번호 찾기</a>
+                </div>
+            </div>
+
+            <!-- 로그인 실패 시에만 표시되는 에러 박스 -->
+            <div class="errorBox" id="errorBox" style="{% if form.errors %}display: block;{% else %}display: none;{% endif %}">
+                <p>아이디 또는 비밀번호가 올바르지 않습니다.</p>
+                <p>입력한 정보를 다시 확인해 주세요.</p>
+            </div>
+
+            <button class="loginBtn" type="submit">로그인</button>
+        </div>
+    </form>
+    <div style="text-align: center; margin-top: 15px;">
+        <a href="{% url 'signup' %}" style="text-decoration: none; color: #888; font-size: 14px;">아직 계정이 없나요? 회원가입 하러 가기</a>
+    </div>
+
+    <script src="{% static 'js/login.js' %}"></script>
 </body>
 </html>

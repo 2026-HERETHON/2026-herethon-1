@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>핀 상세</title>
+</head>
+<body>
+    <h2>{{ pin.category.category_name }}</h2>
+    <p>{{ pin.content }}</p>
+    <p>작성자: {{ pin.user }} / 작성일: {{ pin.created_at }}</p>
+    <p>좋아요 {{ pin.like_count }}{% if is_liked %} (좋아요함){% endif %} / 북마크 {{ pin.scrap_count }}{% if is_scraped %} (북마크함){% endif %}</p>
+
+    {% if pin.user == request.user %}
+        <a href="{% url 'community:pin_update' pin.pin_id %}">수정하기</a>
+        <form method="POST" action="{% url 'community:pin_delete' pin.pin_id %}" style="display:inline;">
+            {% csrf_token %}
+            <button type="submit">삭제하기</button>
+        </form>
+    {% endif %}
+
+    <br>
+    <a href="{% url 'community:pin_list' %}">핀 목록으로 돌아가기</a>
+</body>
+</html>

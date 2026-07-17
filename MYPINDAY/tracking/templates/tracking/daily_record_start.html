@@ -69,6 +69,14 @@
             {% endif %}
         </div>
 
+        <div class="field-group" id="field-memo">
+            <label>오늘의 메모 (선택)</label>
+            {{ form.memo }}
+            {% if form.memo.errors %}
+                <div class="field-error">{{ form.memo.errors }}</div>
+            {% endif %}
+        </div>
+
         <button type="submit" class="btn-primary btn-save">저장</button>
 
     </form>

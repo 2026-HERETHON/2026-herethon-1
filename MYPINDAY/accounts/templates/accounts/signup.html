@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+{% comment %} <!DOCTYPE html>
 <html>
 <head>
     <title>회원가입 테스트</title>
@@ -12,5 +12,130 @@
     </form>
     <br>
     <a href="{% url 'login' %}">이미 계정이 있나요? 로그인하러 가기</a>
+</body>
+</html> {% endcomment %}
+
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>마이핀데이</title>
+    <link rel="stylesheet" href="{% static 'css/signup.css' %}">
+</head>
+<body>
+    <div class="frame">
+        <header class="myHeader">
+            <div class="myHeaderContainer">
+                <img src="{% static 'img/01a9f1a53c1fffd67329c95949f7294261923b46.png' %}" class="myLogo" width="200">
+            </div>
+        </header>
+    </div>
+
+    <form class="Container" id="signupForm" method="POST" novalidate>
+        {% csrf_token %}
+        <div class="welcomeBox">
+            <div class="welcomeTxt">welcome to my pin day!</div>
+
+            <div class="emailContainer">
+                <div class="emailTxt">이메일</div>
+                <div class="inputWrap">
+                    <input class="emailBox" type="email" id="emailInput" name="email" autocomplete="email" value="{{ form.email.value|default_if_none:'' }}">
+                    {% comment %} <input class="emailBox" type="email" id="emailInput" autocomplete="email"> {% endcomment %}
+                    {% comment %} <button type="button" class="dupCheckBtn" id="check-email">중복확인</button> {% endcomment %}
+                    <button type="button" class="dupCheckBtn" id="emailDupCheckBtn">중복확인</button>
+                </div>
+            </div>
+
+            <div class="idContainer">
+                <div class="idTxt">아이디</div>
+                <div class="inputWrap">
+                    <input class="idBox" type="text" id="idInput" name="username" autocomplete="username" value="{{ form.username.value|default_if_none:'' }}">
+                    {% comment %} <input class="idBox" type="text" id="idInput" autocomplete="username"> {% endcomment %}
+                    {% comment %} <button type="button" class="dupCheckBtn" id="check-username">중복확인</button> {% endcomment %}
+                    <button type="button" class="dupCheckBtn" id="idDupCheckBtn">중복확인</button>
+                </div>
+            </div>
+
+            <div class="pwContainer">
+                <div class="pwTxt">비밀번호</div>
+                <div class="inputWrap">
+                    <input class="pwBox" type="password" id="pwInput" name="password1" autocomplete="new-password">
+                    {% comment %} <input class="pwBox" type="password" id="pwInput" autocomplete="new-password"> {% endcomment %}
+                    <button type="button" class="togglePwBtn" aria-label="비밀번호 보기">
+                        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"></path>
+                            <circle cx="12" cy="12" r="3"></circle>
+                            <line class="eyeSlash" x1="2" y1="2" x2="22" y2="22"></line>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <div class="repwContainer">
+                <div class="repwTxt">비밀번호 확인</div>
+                <div class="inputWrap">
+                    {% comment %} <input class="repwBox" type="password" id="repwInput" autocomplete="new-password"> {% endcomment %}
+                    <input class="repwBox" type="password" id="repwInput" name="password2" autocomplete="new-password">
+                    <button type="button" class="togglePwBtn" aria-label="비밀번호 보기">
+                        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"></path>
+                            <circle cx="12" cy="12" r="3"></circle>
+                            <line class="eyeSlash" x1="2" y1="2" x2="22" y2="22"></line>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            
+            <div class="statusContainer">
+                <div class="statusTxt">현재 상태:</div>
+                <div class="statusOptions">
+                    <label>
+                        <input type="radio" name="current_status" value="START" {% if form.current_status.value == "START" %}checked{% endif %}>
+                        변화시작
+                    </label>
+                    <label>
+                        <input type="radio" name="current_status" value="PROGRESS" {% if form.current_status.value == "PROGRESS" %}checked{% endif %}>
+                        완경 진행중
+                    </label>
+                    <label>
+                        <input type="radio" name="current_status" value="POST" {% if form.current_status.value == "POST" %}checked{% endif %}>
+                        완경 이후
+                    </label>
+                </div>
+            </div>
+
+            <div class="agreeContainer">
+                <input class="agree" type="checkbox" id="agreeCheckbox" name="agree">
+                <label for="agreeCheckbox">개인정보 동의 (필수)</label>
+            </div>
+
+            
+
+            <!-- 중복된 아이디/이메일, 비밀번호 불일치 등의 경우에만 표시되는 에러 박스 -->
+            <div class="errorBox" id="errorBox">
+                <p>중복된 아이디 또는 이메일입니다.</p>
+            </div>
+
+            {% comment %} {% if form.errors %}
+            <div class="errorBox" id="errorBox" style="display: block;">
+                {% for field, errors in form.errors.items %}
+                    {% for error in errors %}
+                        <p>{{ error }}</p>
+                    {% endfor %}
+                {% endfor %}
+            </div>
+            {% endif %} {% endcomment %}
+
+            <button class="signupBtn" type="submit">가입하기</button>
+        </div>
+    </form>
+    <div style="text-align: center; margin-top: 15px;">
+        <a href="{% url 'login' %}" style="text-decoration: none; color: #888; font-size: 14px;">이미 계정이 있나요? 로그인하러 가기</a>
+    </div>
+    <script src="{% static 'js/signup.js' %}"></script>
 </body>
 </html>

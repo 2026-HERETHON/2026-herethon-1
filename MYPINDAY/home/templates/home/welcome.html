@@ -8,7 +8,7 @@
 
 <h1>Welcome Page</h1>
 
-<a href="{% url 'tracking:daily_record_create' %}">
+<a href="{% url 'tracking:daily_record_create' today|date:'Y-m-d' %}">
     건강 데이터 기록하러 가기
 </a>
 

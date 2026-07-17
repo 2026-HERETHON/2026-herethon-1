@@ -1,0 +1,183 @@
+*{
+    box-sizing: border-box;
+}
+body{
+    margin: 0;
+    background: #FFE4EA;
+    font-family: 'Paperlogy', 'Pretendard', 'Apple SD Gothic Neo', sans-serif;
+}
+
+/* ===== 헤더===== */
+.myHeaderContainer{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+.myLogo{
+    padding: 20px;
+}
+.myPagePin{
+    padding: 20px 30px;
+}
+.myPagePinTxt{
+    color: #705959;
+    font-family: 'Paperlogy', sans-serif;
+    font-weight: 500;
+    font-size: 20px;
+    letter-spacing: 1px;
+    white-space: nowrap;
+}
+.myPagePinLink{
+    color: inherit;
+    font: inherit;
+    text-decoration: none;
+    cursor: pointer;
+}
+.myPagePinDivider{
+    margin: 0 10px;
+    color: #A98F8F;
+}
+
+/* ===== 본문===== */
+.detailMain{
+    max-width: 420px;
+    margin: 0 auto;
+    padding: 16px clamp(24px, 6vw, 36px) 60px;
+}
+
+.topBar{
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 0 4px;
+}
+.backBtn{
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #705959;
+    display: inline-flex;
+    text-decoration: none;
+}
+.dateTitle{
+    margin: 0;
+    color: #705959;
+    font-family: 'Paperlogy', sans-serif;
+    font-size: clamp(20px, 5vw, 24px);
+    font-weight: 800;
+}
+
+.moodDisplay{
+    display: flex;
+    justify-content: center;
+    padding: 18px 0 26px;
+}
+.moodDisplay img{
+    display: block;
+}
+
+.resultList{
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+.resultRow{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    text-align: center;
+}
+.resultLabel{
+    color: #995656;
+    font-family: 'Recipekorea', 'Paperlogy', sans-serif;
+    font-size: clamp(14px, 3.6vw, 16px);
+    font-weight: 800;
+}
+.resultPill{
+    display: inline-block;
+    background: #fff;
+    color: #B16E75;
+    font-family: 'Paperlogy', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 9px 22px;
+    border-radius: 10px;
+    box-shadow: 0 4px 4px rgba(0, 0, 0, 0.18);
+    white-space: nowrap;
+}
+
+.btnContainer{
+    display: flex;
+    justify-content: center;
+    padding-top: 44px;
+}
+.editBtn{
+    display: inline-block;
+    background: #fff;
+    color: #B16E75;
+    font-family: 'Paperlogy', sans-serif;
+    font-weight: 900;
+    font-size: 18px;
+    text-decoration: none;
+    padding: 16px 60px;
+    border-radius: 12px;
+    box-shadow: 0 4px 4px rgba(0, 0, 0, 0.2);
+    cursor: pointer;
+    transition: transform .15s ease;
+}
+.editBtn:hover{
+    transform: translateY(-2px);
+}
+
+/* ===== 반응형 ===== */
+@media (max-width: 480px){
+    .myLogo{
+        padding: 14px;
+        width: 130px;
+    }
+    .myPagePin{
+        padding: 14px 16px;
+    }
+    .myPagePinTxt{
+        font-size: 15px;
+    }
+    .moodDisplay img{
+        width: 72px;
+    }
+    .resultList{
+        gap: 18px;
+    }
+    .resultPill{
+        font-size: 12px;
+        padding: 8px 18px;
+    }
+    .editBtn{
+        padding: 14px 44px;
+        font-size: 16px;
+        width: 100%;
+        text-align: center;
+    }
+    .btnContainer{
+        padding-top: 32px;
+    }
+}
+
+@media (min-width: 900px){
+    .detailMain{
+        max-width: 480px;
+        margin-top: 32px;
+        padding-top: 24px;
+        padding-bottom: 72px;
+    }
+    .resultList{
+        gap: 28px;
+    }
+    .moodDisplay{
+        padding: 24px 0 32px;
+    }
+}

@@ -3,8 +3,6 @@ from django.contrib.auth import views as auth_views
 from .forms import CustomPasswordResetForm
 from . import views
 
-
-
 urlpatterns = [
     path('signup/', views.signup, name='signup'),
     path('signup/complete/', views.signup_complete, name='signup_complete'),

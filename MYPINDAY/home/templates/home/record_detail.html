@@ -23,6 +23,12 @@
 <p>수면 : {{ record.get_sleep_quality_display }}</p>
 {% endif %}
 
+{% if record.memo %}
+    <p>오늘의 메모 : {{ record.memo }}</p>
+{% else %}
+    <p>작성된 메모가 없습니다.</p>
+{% endif %}
+
 <a href="{% url 'tracking:daily_record_edit' record.record_date|date:'Y-m-d' %}">
     수정하기
 </a>

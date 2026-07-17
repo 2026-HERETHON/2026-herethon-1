@@ -1,0 +1,213 @@
+@font-face {
+  font-family: "Paperlogy";
+  src: url("../../fonts/Paperlogy-4Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "KOTRA BOLD";
+  src: url("../../fonts/KOTRA_BOLD.ttf") format("truetype");
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "RecipeKorea";
+  src: url("../../fonts/RecipeKorea-Medium.ttf") format("truetype");
+  font-weight: 500;
+  font-display: swap;
+}
+
+:root {
+  --color-bg: #ffe4ea;
+  --color-card-bg: rgba(255, 255, 255, 0.8);
+  --color-brown: #604949;
+  --color-heading: #ac676e;
+  --color-nav: #705959;
+
+  --font-body: "Paperlogy", "Pretendard", sans-serif;
+  --font-bold: "KOTRA BOLD", "Paperlogy", sans-serif;
+  --font-nav: "RecipeKorea", "Paperlogy", sans-serif;
+
+  /* 1728px 디자인 기준 폰트 크기를 뷰포트에 맞춰 유연하게 스케일 */
+  --fs-20: clamp(13px, 1.16vw, 20px);
+  --fs-25: clamp(15px, 1.45vw, 25px);
+  --fs-30: clamp(17px, 1.74vw, 30px);
+  --fs-40: clamp(22px, 2.31vw, 40px);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--color-bg);
+}
+
+.frame {
+  position: relative;
+  width: 100%;
+  max-width: 1728px;
+  aspect-ratio: 1728 / 1117;
+  margin: 0 auto;
+  overflow: hidden;
+  background: var(--color-bg);
+  font-family: var(--font-body);
+}
+
+/* ---------- 카드 ---------- */
+.card {
+  position: absolute;
+  left: 7.70%;
+  top: 11.64%;
+  width: 85.53%;
+  height: 76.72%;
+  border-radius: clamp(16px, 2.9vw, 50px);
+  background: var(--color-card-bg);
+}
+
+.card-logo {
+  position: absolute;
+  left: 6.22%;
+  top: 9.57%;
+  width: 36.2%;
+  height: auto;
+  transform-origin: top left;
+}
+
+.tagline {
+  position: absolute;
+  left: 5.75%;
+  top: 49.12%;
+  width: 49.19%;
+  margin: 0;
+  color: var(--color-heading);
+  font-family: var(--font-body);
+  font-size: var(--fs-30);
+  line-height: 1.5;
+}
+
+.tagline__dot {
+  font-size: var(--fs-40);
+}
+
+.cta-group {
+  position: absolute;
+  left: 5.75%;
+  top: 67.68%;
+  width: 41.88%;
+  height: 10.74%;
+  display: flex;
+  gap: 3.65%;
+}
+
+.btn {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 20px;
+  background: var(--color-brown);
+  color: #fff;
+  font-family: var(--font-bold);
+  font-weight: 700;
+  font-size: var(--fs-40);
+  text-decoration: none;
+  box-shadow: 0px 4px 4px 0px rgba(0, 0, 0, 0.25);
+}
+
+.mascot {
+  position: absolute;
+  left: 56.46%;
+  top: 2.80%;
+  width: 41.15%;
+  height: auto;
+}
+
+/* ---------- 카드 바깥 장식 ---------- */
+.deco {
+  position: absolute;
+  height: auto;
+  pointer-events: none;
+  user-select: none;
+}
+
+.deco-tulip-large {
+  left: 85.01%;
+  top: 56.46%;
+  width: 14.95%;
+}
+
+.deco-tulip-small {
+  left: 77.55%;
+  top: 63.53%;
+  width: 12.11%;
+}
+
+
+.deco-ribbon-small {
+  left: 14.93%;
+
+}
+
+.nav-link {
+  position: absolute;
+  left: 64.58%;
+  top: 7.97%;
+  width: 39.24%;
+  text-align: center;
+  color: var(--color-nav);
+  font-family: var(--font-nav);
+  font-weight: 500;
+  font-size: var(--fs-25);
+  text-decoration: none;
+}
+
+/* ---------- 푸터 ---------- */
+.site-footer {
+  position: absolute;
+  left: 0;
+  top: 82.90%;
+  width: 100%;
+  height: 17.10%;
+  background: var(--color-brown);
+  display: flex;
+  align-items: center;
+  gap: clamp(16px, 3.5vw, 60px);
+  padding: 0 clamp(20px, 4vw, 70px);
+}
+
+.footer-logo {
+  height: 114px;
+  width: auto;
+  flex-shrink: 0;
+}
+
+.footer-text {
+  color: #fff;
+  font-family: var(--font-body);
+}
+
+.footer-text p {
+  margin: 0 0 0.5em;
+}
+
+.footer-text p:last-child {
+  margin-bottom: 0;
+}
+
+.footer-links {
+  font-size: var(--fs-20);
+}
+
+.footer-links a {
+  color: #fff;
+  text-decoration: none;
+  margin-right: 1.5em;
+}
+
+.footer-contact,
+.footer-copyright {
+  font-size: var(--fs-20);
+  line-height: 1.4;
+}

@@ -3,13 +3,17 @@ from django.contrib.auth.decorators import login_required
 from django.utils import timezone
 import json
 from datetime import timedelta
-from .utils import get_banner_message
+
 from tracking.models import DailyRecord
+
+
+def onboarding_view(request):
+    return render(request, "home/onboarding.html")
 
 
 @login_required
 def home_view(request):
-    banner_message = get_banner_message(request.user)
+    today = timezone.localdate()
 
     records = DailyRecord.objects.filter(
         user=request.user
@@ -18,7 +22,7 @@ def home_view(request):
     has_record = records.exists()
 
     if not has_record:
-        return render(request, "home/welcome.html")
+        return render(request, "home/welcome.html", {"today": today})
 
     events = [
         {
@@ -31,11 +35,9 @@ def home_view(request):
     context = {
         "records": records,
         "events": events,
-        "events_json": json.dumps(events),
-        "banner_message": banner_message,
     }
 
-    return render(request,"home/calendar.html",context)
+    return render(request, "home/calendar.html", context)
 
 
 @login_required
@@ -67,11 +69,14 @@ def go_record_view(request, record_date):
 
     if record:
         return redirect(
-            "tracking:daily_record_edit",
+            "home:record_detail",
             record_date=record_date,
         )
 
-    return redirect("tracking:daily_record_create")
+    return redirect(
+        "tracking:daily_record_create",
+        record_date=record_date,
+    )
 
 @login_required
 def graph_view(request):

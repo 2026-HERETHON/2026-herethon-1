@@ -23,6 +23,10 @@ class Pin(models.Model):
     content = models.TextField()
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
+    timeline_position = models.FloatField(
+        default=0.5,
+        help_text='타임라인에서의 위치 (0.0~1.0 비율, 사용자가 클릭한 지점)',
+    )
 
     user = models.ForeignKey(
         settings.AUTH_USER_MODEL,

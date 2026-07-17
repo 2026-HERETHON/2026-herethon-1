@@ -1,0 +1,589 @@
+@font-face {
+  font-family: "Paperlogy";
+  src: url("../../fonts/Paperlogy-4Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "RecipeKorea";
+  src: url("../../fonts/RecipeKorea-Medium.ttf") format("truetype");
+  font-weight: 500;
+  font-display: swap;
+}
+
+:root {
+  --color-bg: #ffd8e0;
+  --color-card-bg: #ffffff;
+  --color-brown: #705959;
+  --color-tab-text: #5a3131;
+  --color-placeholder: #3f1e1e;
+  --color-border: #968c8c;
+
+  --font-body: "Paperlogy", "Pretendard", sans-serif;
+  --font-label: "RecipeKorea", "Paperlogy", sans-serif;
+
+  --fs-20: clamp(13px, 1.16vw, 20px);
+  --fs-25: clamp(15px, 1.45vw, 25px);
+  --fs-28: clamp(17px, 1.62vw, 28px);
+  --fs-30: clamp(17px, 1.74vw, 30px);
+  --fs-40: clamp(22px, 2.31vw, 40px);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--color-bg);
+}
+
+.frame {
+  position: relative;
+  width: 100%;
+  max-width: 1728px;
+  aspect-ratio: 1728 / 1412;
+  margin: 0 auto;
+  overflow: hidden;
+  background: var(--color-bg);
+  font-family: var(--font-body);
+}
+
+/* ---------- 배경 장식 ---------- */
+.pins__bg-decoration {
+  position: absolute;
+  left: 4.85%;
+  top: 2.93%;
+  width: 14.08%;
+  height: auto;
+  pointer-events: none;
+}
+
+/* ---------- 상단 내비게이션 ---------- */
+.pins__nav {
+  position: absolute;
+  left: 71.64%;
+  top: 7.08%;
+  display: flex;
+  align-items: center;
+  gap: clamp(16px, 1.85vw, 32px);
+  white-space: nowrap;
+}
+
+.pins__nav-link {
+  color: var(--color-brown);
+  font-family: var(--font-body);
+  font-size: var(--fs-40);
+  text-decoration: none;
+}
+
+.pins__nav-divider {
+  width: 1px;
+  height: 1.6em;
+  background: var(--color-brown);
+}
+
+/* ---------- 흰색 카드 (배경 전용, 내용은 프레임 기준 flat 배치) ---------- */
+.pins__card {
+  position: absolute;
+  left: 4.22%;
+  top: 22.24%;
+  width: 91.15%;
+  height: 58.22%;
+  border-radius: clamp(16px, 2.9vw, 50px);
+  background: var(--color-card-bg);
+  box-shadow: 0px 4px 4px 0px rgba(0, 0, 0, 0.25);
+}
+
+/* ---------- 필터 탭 ---------- */
+
+.pins__tab-row {
+  position: absolute;
+  left: 6.71%;
+  top: 24.93%;
+  width: fit-content;
+  display: flex;
+  align-items: center;
+  padding: clamp(5px, 0.5vw, 8px) clamp(10px, 1vw, 16px);
+  gap: clamp(4px, 0.6vw, 12px);
+  border-radius: 30px;
+  background: #e4dcdc;
+}
+
+.pins__tab {
+  flex: 0 0 auto;
+  width: clamp(90px, 8vw, 140px);
+  height: clamp(36px, 3.2vw, 55px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: 30px;
+  background: transparent;
+  cursor: pointer;
+  color: var(--color-tab-text);
+  font-family: var(--font-body);
+  font-size: var(--fs-28);
+  white-space: nowrap;
+  text-decoration: none;
+}
+
+.pins__tab--active {
+  background: #fff;
+}
+
+/* ---------- 확대/축소 버튼 ---------- */
+.pins__zoom {
+  position: absolute;
+  left: 87.96%;
+  top: 25.92%;
+  width: 6.42%;
+  height: 12.32%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-around;
+  border-radius: 30px;
+  background: #e4dcdc;
+}
+
+.pins__zoom-btn {
+  position: relative;
+  width: clamp(28px, 3.9vw, 68px);
+  height: clamp(28px, 3.9vw, 68px);
+  border: none;
+  background: none;
+  cursor: pointer;
+}
+
+.pins__zoom-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.pins__zoom-icon {
+  position: absolute;
+  left: 12.26%;
+  top: 12.74%;
+  width: 75.68%;
+  height: 75.21%;
+}
+
+.pins__zoom-btn--out .pins__zoom-icon {
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.pins__zoom-plus {
+  position: absolute;
+  left: 26.47%;
+  top: 26.47%;
+  width: 35.29%;
+  height: 35.29%;
+}
+
+/* ---------- 확대 상태에서 보이는 구간을 좌우로 옮기는 버튼 ---------- */
+.pins__pan {
+  position: absolute;
+  left: 87.96%;
+  top: 39.5%;
+  width: 6.42%;
+  display: flex;
+  gap: clamp(4px, 0.5vw, 8px);
+}
+
+.pins__pan[hidden] {
+  display: none;
+}
+
+.pins__pan-btn {
+  flex: 1;
+  height: clamp(28px, 3.2vw, 50px);
+  border: none;
+  border-radius: 16px;
+  background: #e4dcdc;
+  color: var(--color-brown);
+  font-family: var(--font-body);
+  font-size: var(--fs-25);
+  line-height: 1;
+  cursor: pointer;
+}
+
+.pins__pan-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* ---------- 타임라인 ---------- */
+.pins__timeline-line {
+  position: absolute;
+  left: 17.13%;
+  top: 58.17%;
+  width: 65.39%;
+  height: 2.20%;
+  cursor: pointer;
+}
+
+/* ---------- 타임라인 클릭 시 나타나는 "핀 추가하기" ---------- */
+.pins__add-pin {
+  position: absolute;
+  bottom: 41.83%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  z-index: 15;
+}
+
+.pins__add-pin[hidden] {
+  display: none;
+}
+
+.pins__add-pin-btn {
+  border: none;
+  border-radius: 20px;
+  background: #ac676e;
+  color: #fff;
+  font-family: var(--font-body);
+  font-size: var(--fs-20);
+  padding: 0.7em 1.4em;
+  white-space: nowrap;
+  cursor: pointer;
+  box-shadow: 0px 4px 4px 0px rgba(0, 0, 0, 0.25);
+}
+
+.pins__add-pin-connector {
+  width: 0;
+  height: 34px;
+  border-left: 2px dashed #ac676e;
+}
+
+.pins__marker-btn {
+  /* left는 실제 핀 개수/순서에 따라 뷰에서 계산돼 인라인 style로 들어옴 */
+  position: absolute;
+  top: 53.82%;
+  width: 2.26%;
+  height: 4.25%;
+  border: none;
+  background: none;
+  padding: 0;
+  cursor: pointer;
+  transform-origin: 50% 100%;
+  transition: transform 0.15s ease;
+}
+
+.pins__marker-btn:hover {
+  transform: scale(1.15);
+}
+
+.pins__marker-btn.pins__marker--active {
+  transform: scale(2.03);
+  z-index: 5;
+}
+
+.pins__marker-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* ---------- 핀 클릭 시 나타나는 말풍선 ---------- */
+.pins__bubble {
+  position: absolute;
+  width: clamp(160px, 34.09%, 420px);
+  max-width: 90%;
+  padding: 20px clamp(16px, 1.8vw, 32px);
+  border-radius: 30px;
+  background: #e4dcdc;
+  box-shadow: 0px 4px 4px 0px rgba(0, 0, 0, 0.25);
+  z-index: 20;
+}
+
+.pins__bubble[hidden] {
+  display: none;
+}
+
+.pins__bubble-tail {
+  position: absolute;
+  z-index: -1;
+  left: 50%;
+  bottom: -38px;
+  width: 56px;
+}
+
+.pins__bubble-text {
+  margin: 0 0 14px;
+  color: #4d3030;
+  font-family: var(--font-body);
+  font-size: var(--fs-25);
+  line-height: 1.4;
+}
+
+.pins__bubble-meta {
+  display: flex;
+  gap: clamp(16px, 1.8vw, 28px);
+}
+
+.pins__bubble-stat {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #000;
+  font-family: var(--font-body);
+  font-size: var(--fs-20);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.pins__bubble-stat img {
+  width: 22px;
+  height: 22px;
+}
+
+.pins__bubble-stat--active {
+  color: #ac676e;
+  font-weight: 700;
+}
+
+/* 내 타임라인 말풍선: 좋아요/북마크 대신 수정 | 삭제 */
+.pins__bubble-actions {
+  display: flex;
+  align-items: center;
+  gap: clamp(12px, 1.2vw, 20px);
+}
+
+.pins__bubble-actions[hidden] {
+  display: none;
+}
+
+.pins__bubble-action {
+  border: none;
+  background: none;
+  padding: 0;
+  cursor: pointer;
+  color: #4d3030;
+  font-family: var(--font-body);
+  font-size: var(--fs-20);
+}
+
+.pins__bubble-divider {
+  width: 1px;
+  height: 1em;
+  background: #4d3030;
+  opacity: 0.4;
+}
+
+.pins__bubble-edit-form[hidden] {
+  display: none;
+}
+
+.pins__bubble-edit-textarea {
+  display: block;
+  width: 100%;
+  min-height: 4em;
+  margin: 0 0 10px;
+  padding: 8px;
+  border: 1px solid #968c8c;
+  border-radius: 12px;
+  resize: vertical;
+  color: #4d3030;
+  font-family: var(--font-body);
+  font-size: var(--fs-20);
+}
+
+.pins__bubble-edit-actions {
+  display: flex;
+  align-items: center;
+  gap: clamp(12px, 1.2vw, 20px);
+}
+
+.pins__glow {
+  position: absolute;
+  pointer-events: none;
+}
+
+
+.pins__glow--1 { left: 13.72%; top: 55.24%; width: 6.89%; height: 8.00%; }
+.pins__glow--2 { left: 47.00%; top: 55.24%; width: 6.83%; height: 8.00%; }
+.pins__glow--3 { left: 79.05%; top: 55.24%; width: 6.83%; height: 8.00%; }
+
+.pins__dot {
+  position: absolute;
+  width: 1.79%;
+  height: 1.98%;
+  pointer-events: none;
+}
+
+.pins__dot--1 { left: 16.26%; top: 58.28%; }
+.pins__dot--2 { left: 49.48%; top: 58.07%; }
+.pins__dot--3 { left: 81.60%; top: 58.28%; }
+
+.pins__label {
+  position: absolute;
+  top: 66.86%;
+  width: 22.16%;
+  margin: 0;
+  text-align: center;
+  color: var(--color-brown);
+  font-family: var(--font-label);
+  font-weight: 500;
+  font-size: var(--fs-40);
+}
+
+.pins__label--1 { left: 7.12%; }
+.pins__label--2 { left: 39.53%; }
+.pins__label--3 { left: 71.41%; }
+
+.pins__pagination {
+  position: absolute;
+  left: 48.44%;
+  top: 76.56%;
+  display: flex;
+  gap: clamp(8px, 0.75vw, 13px);
+}
+
+.pins__pagination img {
+  width: clamp(14px, 1.27vw, 22px);
+  aspect-ratio: 1 / 1;
+}
+
+/* ---------- 하단 입력바 ---------- */
+.pins__input-bar {
+  position: absolute;
+  left: 10.30%;
+  top: 86.75%;
+  width: 77.49%;
+  height: 7.65%;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.5);
+  box-shadow: 0px 4px 4px 0px rgba(0, 0, 0, 0.25);
+}
+
+.pins__select {
+  position: absolute;
+  left: 1.79%;
+  top: 11.11%;
+  width: 19.72%;
+  height: 75.93%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 clamp(12px, 1.16vw, 20px);
+  border-radius: 20px;
+  border: 5px solid var(--color-border);
+  background: rgba(255, 255, 255, 0.5);
+}
+
+.pins__select-stepper {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.pins__select-arrow {
+  width: clamp(12px, 1.1vw, 19px);
+  aspect-ratio: 27.2682 / 26.1321;
+}
+
+.pins__select-arrow--down {
+  transform: scaleY(-1);
+}
+
+.pins__select-label {
+  flex: 1;
+  border: none;
+  background: none;
+  outline: none;
+  appearance: none;
+  cursor: pointer;
+  text-align: center;
+  color: var(--color-brown);
+  font-family: var(--font-body);
+  font-size: var(--fs-30);
+}
+
+/* ---------- 카테고리 드롭다운 ---------- */
+.pins__select-dropdown {
+  position: absolute;
+  left: 0;
+  bottom: calc(100% + 10px);
+  width: 100%;
+  margin: 0;
+  padding: clamp(6px, 0.6vw, 10px);
+  list-style: none;
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: 0px 4px 4px 0px rgba(0, 0, 0, 0.25);
+  z-index: 10;
+}
+
+.pins__select-dropdown[hidden] {
+  display: none;
+}
+
+.pins__select-option {
+  padding: 0.55em 0.8em;
+  border-radius: 14px;
+  text-align: center;
+  color: var(--color-brown);
+  font-family: var(--font-body);
+  font-size: var(--fs-25);
+  cursor: pointer;
+}
+
+.pins__select-option:hover,
+.pins__select-option--active {
+  background: var(--color-bg);
+}
+
+.pins__input {
+  /* 카테고리 선택 칸(21.51%까지)과 완료 버튼(86.26%부터) 사이 공간을 그대로 채워야
+     text-align: center로 정렬했을 때 실제로 보이는 가운데와 일치함 */
+  position: absolute;
+  left: 21.51%;
+  top: 0;
+  width: 64.75%;
+  height: 100%;
+  border: none;
+  background: none;
+  outline: none;
+  text-align: center;
+  color: var(--color-placeholder);
+  font-family: var(--font-body);
+  font-size: var(--fs-30);
+}
+
+.pins__input:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.pins__input::placeholder {
+  color: var(--color-placeholder);
+  opacity: 1;
+}
+
+.pins__submit {
+  position: absolute;
+  left: 86.26%;
+  top: 12.04%;
+  width: 11.87%;
+  height: 75.93%;
+  border: none;
+  border-radius: 20px;
+  background: rgba(232, 175, 175, 0.5);
+  box-shadow: 0px 4px 4px 0px rgba(0, 0, 0, 0.25);
+  color: #000;
+  font-family: var(--font-body);
+  font-size: var(--fs-30);
+  cursor: pointer;
+}
+
+.pins__submit:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
