@@ -70,8 +70,10 @@ def pin_list(request):
     return render(request, 'community/pin_list.html', context)
 
 
-@login_required
 def my_timeline(request):
+    if not request.user.is_authenticated:
+        return redirect('home:login_required')
+
     category_id = request.GET.get('category')
 
     my_pins = (
@@ -107,8 +109,10 @@ def pin_detail(request, pin_id):
     return render(request, 'community/pin_detail.html', context)
 
 
-@login_required
 def pin_create(request):
+    if not request.user.is_authenticated:
+        return redirect('home:login_required')
+
     if request.method == 'POST':
         form = PinForm(request.POST)
         if form.is_valid():
@@ -157,8 +161,10 @@ def pin_delete(request, pin_id):
     return render(request, 'community/pin_confirm_delete.html', {'pin': pin})
 
 
-@login_required
 def pin_like_toggle(request, pin_id):
+    if not request.user.is_authenticated:
+        return redirect('home:login_required')
+
     pin = get_object_or_404(Pin, pin_id=pin_id)
     like, created = PinLike.objects.get_or_create(pin=pin, user=request.user)
     if not created:
@@ -166,8 +172,10 @@ def pin_like_toggle(request, pin_id):
     return redirect(request.META.get('HTTP_REFERER') or 'community:pin_list')
 
 
-@login_required
 def pin_scrap_toggle(request, pin_id):
+    if not request.user.is_authenticated:
+        return redirect('home:login_required')
+
     pin = get_object_or_404(Pin, pin_id=pin_id)
     scrap, created = PinScrap.objects.get_or_create(pin=pin, user=request.user)
     if not created:
