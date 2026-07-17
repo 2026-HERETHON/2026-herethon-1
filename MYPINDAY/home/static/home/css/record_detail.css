@@ -133,7 +133,16 @@ body{
 .editBtn:hover{
     transform: translateY(-2px);
 }
-
+.memoBoxx{
+    background: #fff;
+    padding: 20px;
+    width: 200px;
+    border-radius: 10px;
+    color: #B16E75;
+    box-shadow: 0 4px 4px rgba(0, 0, 0, 0.18);
+    font-weight: 600;
+    font-size: 13px;
+}
 /* ===== 반응형 ===== */
 @media (max-width: 480px){
     .myLogo{
