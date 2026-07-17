@@ -36,6 +36,8 @@ def get_banner_message(user):
     days = None
     if latest.last_period_date:
         days = (today - latest.last_period_date).days
+    elif latest.record_date:
+        days=(today-latest.record_date).days
 
     if user.current_status == "PROGRESS":
         if days is not None and days >= 60:
