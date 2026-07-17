@@ -1,5 +1,6 @@
+from django.contrib import messages
 from django.contrib.auth.decorators import login_required
-from django.http import JsonResponse
+from django.shortcuts import redirect, render
 from django.views.decorators.http import require_http_methods
 
 
@@ -13,30 +14,18 @@ def mypage_view(request):
         status_values = [value for value, _ in user.STATUS_CHOICES]
 
         if current_status not in status_values:
-            return JsonResponse(
-                {
-                    "success": False,
-                    "message": "올바른 상태값을 선택해주세요.",
-                    "available_statuses": status_values,
-                },
-                status=400,
-            )
+            messages.error(request, "올바른 상태값을 선택해주세요.")
+            return redirect("mypage:mypage")
 
         user.current_status = current_status
         user.save(update_fields=["current_status"])
+        messages.success(request, "현재 상태가 변경되었습니다.")
+        return redirect("mypage:mypage")
 
-    return JsonResponse(
+    return render(
+        request,
+        "mypage/mypage.html",
         {
-            "success": True,
-            "user": {
-                "username": user.username,
-                "email": user.email,
-                "current_status": user.current_status,
-                "current_status_display": user.get_current_status_display(),
-            },
-            "status_choices": [
-                {"value": value, "label": label}
-                for value, label in user.STATUS_CHOICES
-            ],
-        }
+            "status_choices": user.STATUS_CHOICES,
+        },
     )
