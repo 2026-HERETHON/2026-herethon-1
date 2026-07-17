@@ -9,7 +9,9 @@
 <link rel="stylesheet" href="{% static 'community/css/pins.css' %}">
 </head>
 <body>
-<main class="frame pins">
+<main class="frame pins"
+      data-authenticated="{% if request.user.is_authenticated %}true{% else %}false{% endif %}"
+      data-login-required-url="{% url 'home:login_required' %}">
 
   {% include 'partials/_header.html' with variant='overlay' %}
 
@@ -33,13 +35,12 @@
     <span class="pins__add-pin-connector" aria-hidden="true"></span>
   </div>
 
-  <!-- 실제 핀: 작성 시 클릭한 위치(timeline_position)에 배치 -->
   {% for item in timeline_pins %}
     <button type="button" class="pins__marker-btn{% if item.is_popular %} pins__marker--popular{% endif %}" data-marker
             style="left: {{ item.left_percent }}%;"
             data-position="{{ item.pin.timeline_position }}"
             data-pin-id="{{ item.pin.pin_id }}"
-            data-content="{{ item.pin.content }}"
+            data-content="{{ item.pin.content|escape }}"
             data-likes="{{ item.pin.like_count }}"
             data-scraps="{{ item.pin.scrap_count }}"
             data-liked="{% if item.pin.pin_id in liked_ids %}true{% else %}false{% endif %}"
@@ -49,7 +50,6 @@
     </button>
   {% endfor %}
 
-  <!-- 시기 구분은 장식용으로 고정 -->
   <img class="pins__glow pins__glow--1" src="{% static 'images/pin-glow-red.svg' %}" alt="">
   <img class="pins__dot pins__dot--1" src="{% static 'images/pin-dot-gray.svg' %}" alt="">
   <p class="pins__label pins__label--1">변화시작</p>
@@ -85,12 +85,12 @@
     <span class="pins__page-dot" aria-current="page">
       <img src="{% static 'images/pin-pagination-dot-active.svg' %}" alt="다른 사용자와 함께 보는 핀 (현재 화면)">
     </span>
-    <a href="{% url 'community:my_timeline' %}" class="pins__page-dot" aria-label="내가 작성한 핀 보기">
+    <a href="{% if request.user.is_authenticated %}{% url 'community:my_timeline' %}{% else %}{% url 'home:login_required' %}{% endif %}" class="pins__page-dot" aria-label="내가 작성한 핀 보기">
       <img src="{% static 'images/pin-pagination-dot-inactive.svg' %}" alt="">
     </a>
   </div>
 
-  <form class="pins__input-bar" method="post" action="{% url 'community:pin_create' %}">
+  <form class="pins__input-bar" method="post" action="{% if request.user.is_authenticated %}{% url 'community:pin_create' %}{% else %}{% url 'home:login_required' %}{% endif %}">
     {% csrf_token %}
     <input type="hidden" name="timeline_position" value="0.5" data-position-input>
     <div class="pins__select" data-dropdown>

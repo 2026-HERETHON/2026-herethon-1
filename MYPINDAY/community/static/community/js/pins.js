@@ -52,6 +52,8 @@ document.addEventListener('DOMContentLoaded', function () {
 
   var frame = document.querySelector('.frame');
   var bubble = document.querySelector('[data-bubble]');
+  var isAuthenticated = frame && frame.dataset.authenticated === 'true';
+  var loginRequiredUrl = frame ? frame.dataset.loginRequiredUrl : '';
 
   if (frame && bubble) {
     var MARKER_ACTIVE_SCALE = 2.03;
@@ -120,8 +122,12 @@ document.addEventListener('DOMContentLoaded', function () {
 
       var liked = marker.dataset.liked === 'true';
       var likeLink = bubble.querySelector('[data-bubble-like]');
-      if (likeLink && bubble.dataset.likeUrlTemplate && pinId) {
-        likeLink.href = bubble.dataset.likeUrlTemplate.replace('/0/', '/' + pinId + '/');
+      if (likeLink && pinId) {
+        if (isAuthenticated && bubble.dataset.likeUrlTemplate) {
+          likeLink.href = bubble.dataset.likeUrlTemplate.replace('/0/', '/' + pinId + '/');
+        } else {
+          likeLink.href = loginRequiredUrl;
+        }
         likeLink.classList.toggle('pins__bubble-stat--active', liked);
       }
 
@@ -132,8 +138,12 @@ document.addEventListener('DOMContentLoaded', function () {
 
       var scraped = marker.dataset.scraped === 'true';
       var scrapLink = bubble.querySelector('[data-bubble-scrap]');
-      if (scrapLink && bubble.dataset.scrapUrlTemplate && pinId) {
-        scrapLink.href = bubble.dataset.scrapUrlTemplate.replace('/0/', '/' + pinId + '/');
+      if (scrapLink && pinId) {
+        if (isAuthenticated && bubble.dataset.scrapUrlTemplate) {
+          scrapLink.href = bubble.dataset.scrapUrlTemplate.replace('/0/', '/' + pinId + '/');
+        } else {
+          scrapLink.href = loginRequiredUrl;
+        }
         scrapLink.classList.toggle('pins__bubble-stat--active', scraped);
       }
 
@@ -272,6 +282,12 @@ document.addEventListener('DOMContentLoaded', function () {
 
     addPinBtn.addEventListener('click', function (event) {
       event.stopPropagation();
+
+      if (!isAuthenticated) {
+        window.location.href = loginRequiredUrl;
+        return;
+      }
+
       pinInput.disabled = false;
       if (pinSubmit) {
         pinSubmit.disabled = false;

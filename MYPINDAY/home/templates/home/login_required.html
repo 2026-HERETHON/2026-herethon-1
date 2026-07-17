@@ -1,20 +1,97 @@
+{% load static %}
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-    <meta charset="UTF-8">
-    <title>로그인 필요</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>로그인 필요 | MY PIN DAY</title>
+<link rel="stylesheet" href="{% static 'css/header.css' %}">
+<style>
+@font-face {
+  font-family: "RecipeKorea";
+  src: url("{% static 'fonts/RecipeKorea-Medium.ttf' %}") format("truetype");
+  font-weight: 500;
+  font-display: swap;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #ffe4ea;
+  min-height: 100vh;
+}
+
+.loginRequired {
+  position: relative;
+  min-height: 100vh;
+  padding: 24px;
+}
+
+.loginRequired__logo {
+  display: block;
+  width: min(220px, 34vw);
+}
+
+.loginRequired__content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: clamp(40px, 8vh, 90px);
+}
+
+.loginRequired__mascot {
+  width: min(230px, 42vw);
+  height: auto;
+  margin-bottom: 28px;
+}
+
+.loginRequired__text {
+  margin: 0 0 42px;
+  color: #705959;
+  text-align: center;
+  font-family: "RecipeKorea", "Pretendard", sans-serif;
+  font-size: clamp(24px, 4vw, 42px);
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+.loginRequired__button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: min(720px, 80vw);
+  min-height: 88px;
+  padding: 22px 24px 16px;
+  border-radius: 12px;
+  background: #705959;
+  box-shadow: 0 4px 4px rgba(0, 0, 0, 0.25);
+  color: #fff;
+  text-align: center;
+  text-decoration: none;
+  font-family: "RecipeKorea", "Pretendard", sans-serif;
+  font-size: clamp(22px, 3.2vw, 36px);
+  font-weight: 500;
+}
+
+.loginRequired__button:hover {
+  background: #5c4646;
+}
+</style>
 </head>
 <body>
+<main class="loginRequired">
+  <a href="{% url 'home:home' %}">
+    <img class="loginRequired__logo" src="{% static 'images/logo.svg' %}" alt="MY PIN DAY">
+  </a>
 
-<h2>로그인이 필요한 기능입니다.</h2>
-
-<p>
-기록 조회 및 요약 기능은 로그인 후 이용할 수 있습니다.
-</p>
-
-<a href="{% url 'login' %}">
-    로그인하러 가기
-</a>
-
+  <section class="loginRequired__content">
+    <img class="loginRequired__mascot" src="{% static 'images/heart-character.svg' %}" alt="">
+    <p class="loginRequired__text">로그인이 필요한 기능입니다.</p>
+    <a href="{% url 'login' %}" class="loginRequired__button">로그인 하러 가기</a>
+  </section>
+</main>
 </body>
 </html>
