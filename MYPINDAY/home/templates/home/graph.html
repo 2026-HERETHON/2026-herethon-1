@@ -68,22 +68,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>마이핀데이</title>
+    <link rel="stylesheet" href="{% static 'css/header.css' %}">
     <link rel="stylesheet" href="{% static 'home/css/graph.css' %}">
 </head>
 <body>
     <div class="frame">
-        <header class="myHeader">
-            <div class="myHeaderContainer">
-                <img src="{% static 'home/img/01a9f1a53c1fffd67329c95949f7294261923b46.png' %}" class="myLogo" width="200">
-                <div class="myPagePin">
-                    <div class="myPagePinTxt">
-                        <a href="../mypage/mypage.html" class="myPagePinLink">마이페이지</a>
-                        <span class="myPagePinDivider">|</span>
-                        <a href="../pinmark/pinmark.html" class="myPagePinLink">핀마크</a>
-                    </div>
-                </div>
-            </div>
-        </header>
+        {% include 'partials/_header.html' %}
 
         <main class="myMain">
             <!--

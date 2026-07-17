@@ -7,23 +7,6 @@ body{
 }
 
 
-.myHeaderContainer{
-    display: flex;
-    justify-content: space-between;
-}
-.myLogo{
-    padding: 20px;
-}
-.myPagePin{
-    padding: 50px;
-}
-.myPagePinTxt{
-    color: #705959;
-    font-family: Paperlogy;
-    font-weight: 500;
-    font-size: 25px;
-    letter-spacing: 1px;
-}
 
 
 .bigBox{
@@ -374,20 +357,6 @@ textarea{
     resize: none;
 }
 @media (max-width: 600px){
-    .myHeaderContainer{
-        flex-wrap: wrap;
-        gap: 8px;
-    }
-    .myLogo{
-        padding: 16px;
-        width: 150px;
-    }
-    .myPagePin{
-        padding: 16px;
-    }
-    .myPagePinTxt{
-        font-size: 18px;
-    }
     .bigBox{
         padding: 16px 16px 48px;
     }

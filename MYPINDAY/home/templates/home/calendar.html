@@ -5,18 +5,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>캘린더 | MY PIN DAY</title>
+<link rel="stylesheet" href="{% static 'css/header.css' %}">
 <link rel="stylesheet" href="{% static 'home/css/calendar.css' %}">
 </head>
 <body>
 <main class="frame calendar">
 
-  <img class="calendar__logo" src="{% static 'images/logo.svg' %}" alt="MY PIN DAY 로고">
-
-  <nav class="calendar__nav">
-    <a href="{% url 'mypage:mypage' %}" class="calendar__nav-link">마이페이지</a>
-    <span class="calendar__nav-divider" aria-hidden="true"></span>
-    <a href="{% url 'community:pin_list' %}" class="calendar__nav-link">핀마크</a>
-  </nav>
+  {% include 'partials/_header.html' with variant='overlay' %}
 
   {% if banner_message %}
     <div class="calendar__notice" data-notice>

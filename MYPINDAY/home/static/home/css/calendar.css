@@ -59,40 +59,6 @@ body {
   font-family: var(--font-body);
 }
 
-/* ---------- 로고 ---------- */
-.calendar__logo {
-  position: absolute;
-  left: 4.85%;
-  top: 3.06%;
-  width: 14.08%;
-  height: auto;
-  pointer-events: none;
-}
-
-/* ---------- 상단 내비게이션 ---------- */
-.calendar__nav {
-  position: absolute;
-  left: 71.64%;
-  top: 7.41%;
-  display: flex;
-  align-items: center;
-  gap: clamp(16px, 1.85vw, 32px);
-  white-space: nowrap;
-}
-
-.calendar__nav-link {
-  color: var(--color-brown);
-  font-family: var(--font-body);
-  font-size: var(--fs-40);
-  text-decoration: none;
-}
-
-.calendar__nav-divider {
-  width: 1px;
-  height: 1.6em;
-  background: var(--color-brown);
-}
-
 /* ---------- 안내 배너 ---------- */
 .calendar__notice {
   position: absolute;

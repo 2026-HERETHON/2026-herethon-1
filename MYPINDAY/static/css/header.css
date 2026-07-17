@@ -1,0 +1,69 @@
+@font-face {
+    font-family: 'Paperlogy';
+    src: url('../fonts/Paperlogy-4Regular.ttf') format('truetype');
+    font-weight: 400;
+    font-display: swap;
+}
+
+/* ---------- 사이트 공용 헤더: 로고 + 마이페이지/핀마크 내비게이션 ---------- */
+.siteHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px clamp(20px, 4vw, 64px);
+}
+
+.siteHeader__logo-link {
+    display: block;
+}
+
+.siteHeader__logo {
+    width: clamp(120px, 14vw, 240px);
+    height: auto;
+    cursor: pointer;
+}
+
+.siteHeader__nav {
+    display: flex;
+    align-items: center;
+    gap: clamp(16px, 1.85vw, 32px);
+    white-space: nowrap;
+}
+
+.siteHeader__nav-link {
+    color: #705959;
+    font-family: 'Paperlogy', 'Pretendard', sans-serif;
+    font-size: clamp(18px, 2.31vw, 40px);
+    text-decoration: none;
+}
+
+.siteHeader__nav-divider {
+    width: 1px;
+    height: 1.6em;
+    background: #705959;
+}
+
+/* calendar/핀마크 타임라인처럼 .frame이 1728 기준 비율로 고정된 캔버스 페이지에서
+   기존 피그마 좌표(오버레이)를 그대로 쓰기 위한 변형.
+   래퍼 자체는 박스를 만들지 않아야(display:contents) 안의 로고/네비가
+   이 래퍼가 아니라 .frame을 기준으로 top:%를 계산한다 */
+.siteHeader--overlay {
+    display: contents;
+}
+
+.siteHeader--overlay .siteHeader__logo-link {
+    position: absolute;
+    left: 4.85%;
+    top: 2.93%;
+    width: 14.08%;
+}
+
+.siteHeader--overlay .siteHeader__logo {
+    width: 100%;
+}
+
+.siteHeader--overlay .siteHeader__nav {
+    position: absolute;
+    left: 71.64%;
+    top: 7.08%;
+}

@@ -86,20 +86,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>MY PIN DAY - 마이페이지</title>
+    <link rel="stylesheet" href="{% static 'css/header.css' %}">
     <link rel="stylesheet" href="{% static 'mypage/css/mypage.css' %}">
 </head>
 <body>
     <div class="frame">
-        <header class="myHeader">
-            <div class="myHeaderContainer">
-                <img src="{% static 'mypage/img/01a9f1a53c1fffd67329c95949f7294261923b46.png' %}" class="myLogo" width="200">
-                <nav class="myNav">
-                    <a href="{% url 'mypage:mypage' %}" class="navLink">마이페이지</a>
-                    <span class="navDivider">|</span>
-                    <a href="{% url 'community:pin_list' %}" class="navLink">핀마크</a>
-                </nav>
-            </div>
-        </header>
+        {% include 'partials/_header.html' %}
     </div>
 
     {% if messages %}
