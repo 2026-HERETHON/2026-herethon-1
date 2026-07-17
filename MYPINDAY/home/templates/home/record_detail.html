@@ -1,4 +1,4 @@
-{% comment %} <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="ko">
 <head>
     <meta charset="UTF-8">
@@ -23,118 +23,15 @@
 <p>수면 : {{ record.get_sleep_quality_display }}</p>
 {% endif %}
 
+{% if record.memo %}
+    <p>오늘의 메모 : {{ record.memo }}</p>
+{% else %}
+    <p>작성된 메모가 없습니다.</p>
+{% endif %}
+
 <a href="{% url 'tracking:daily_record_edit' record.record_date|date:'Y-m-d' %}">
     수정하기
 </a>
 
-</body>
-</html> {% endcomment %}
-
-
-{% load static %}
-<!DOCTYPE html>
-<html lang="ko">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MY PIN DAY - 기록 상세</title>
-    <link rel="stylesheet" href="{% static 'home/css/record_detail.css' %}">
-</head>
-<body>
-    <header class="myHeader">
-        <div class="myHeaderContainer">
-            <img src="{% static 'home/img/01a9f1a53c1fffd67329c95949f7294261923b46.png' %}" class="myLogo" width="150">
-            <div class="myPagePin">
-                <div class="myPagePinTxt">
-                    <a href="../mypage/mypage.html" class="myPagePinLink">마이페이지</a>
-                    <span class="myPagePinDivider">|</span>
-                    <a href="../pinmark/pinmark.html" class="myPagePinLink">핀마크</a>
-                </div>
-            </div>
-        </div>
-    </header>
-
-    <main class="detailMain">
-        <div class="topBar">
-            <a href="{% url 'home:home' %}" class="backBtn" aria-label="뒤로가기">
-                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-                    <polyline points="15 18 9 12 15 6"></polyline>
-                </svg>
-            </a>
-            <h1 class="dateTitle">{{ record.record_date|date:"n/j" }}</h1>
-        </div>
-
-        <div class="moodDisplay">
-            {% if record.mood == "HAPPY" %}
-                <img src="{% static 'tracking/img/KakaoTalk_20260712_002139508_02.png' %}" width="90" alt="좋음">
-            {% elif record.mood == "UPSET" %}
-                <img src="{% static 'tracking/img/KakaoTalk_20260712_002139508_01.png' %}" width="90" alt="나쁨">
-            {% else %}
-                <img src="{% static 'tracking/img/KakaoTalk_20260712_002139508.png' %}" width="90" alt="불안/걱정">
-            {% endif %}
-        </div>
-
-        <section class="resultList">
-            <div class="resultRow">
-                <span class="resultLabel">열감(안면홍조) 발생횟수</span>
-                <span class="resultPill">{{ record.get_hot_flash_count_display }}</span>
-            </div>
-
-            <div class="resultRow">
-                <span class="resultLabel">식은땀(야간 발한) 발생으로 잠에서 깬 횟수</span>
-                <span class="resultPill">{{ record.get_night_sweat_count_display }}</span>
-            </div>
-
-            <div class="resultRow">
-                <span class="resultLabel">질 건조증으로 인한 가려움, 작열감</span>
-                <span class="resultPill">{{ record.get_vaginal_dryness_count_display }}</span>
-            </div>
-
-            {% comment %} joint_muscle_pain / forgetfulness는 DB엔 숫자(1~5)만 저장되어 있어서
-               화면에서만 문구로 매핑함 (models.py 주석 기준: 1=매우 심하다 ~ 5=없다) {% endcomment %}
-            <div class="resultRow">
-                <span class="resultLabel">관절 및 근육통 정도</span>
-                <span class="resultPill">
-                    {% if record.joint_muscle_pain == 1 %}매우 심함
-                    {% elif record.joint_muscle_pain == 2 %}심함
-                    {% elif record.joint_muscle_pain == 3 %}보통
-                    {% elif record.joint_muscle_pain == 4 %}약간 있음
-                    {% else %}없음
-                    {% endif %}
-                </span>
-            </div>
-
-            <div class="resultRow">
-                <span class="resultLabel">건망증/집중력 저하</span>
-                <span class="resultPill">
-                    {% if record.forgetfulness == 1 %}매우 심함
-                    {% elif record.forgetfulness == 2 %}심함
-                    {% elif record.forgetfulness == 3 %}보통
-                    {% elif record.forgetfulness == 4 %}약간 있음
-                    {% else %}없음
-                    {% endif %}
-                </span>
-            </div>
-
-            {% if record.sleep_quality %}
-            <div class="resultRow">
-                <span class="resultLabel">수면의 질</span>
-                <span class="resultPill">{{ record.get_sleep_quality_display }}</span>
-            </div>
-            {% endif %}
-        </section>
-
-        {% comment %} 오늘의 메모: DailyRecord 모델에 메모 저장 필드가 없어서 일단 제외..
-        백엔드에 note(TextField 등) 필드가 추가되면, 이 자리에
-        <section class="memoBox"><span class="resultLabel">오늘의 메모</span>
-        <p class="memoText">{{ record.note }}</p></section>
-        형태로 바로 이어붙이면 됨!. {% endcomment %}
-
-        <div class="btnContainer">
-            <a href="{% url 'tracking:daily_record_edit' record.record_date|date:'Y-m-d' %}" class="editBtn">
-                수정하기
-            </a>
-        </div>
-    </main>
 </body>
 </html>

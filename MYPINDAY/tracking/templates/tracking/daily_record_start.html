@@ -1,4 +1,4 @@
-{% comment %} <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="ko">
 <head>
     <meta charset="UTF-8">
@@ -69,130 +69,18 @@
             {% endif %}
         </div>
 
+        <div class="field-group" id="field-memo">
+            <label>오늘의 메모 (선택)</label>
+            {{ form.memo }}
+            {% if form.memo.errors %}
+                <div class="field-error">{{ form.memo.errors }}</div>
+            {% endif %}
+        </div>
+
         <button type="submit" class="btn-primary btn-save">저장</button>
 
     </form>
 </div>
 
-</body>
-</html> {% endcomment %}
-
-
-{% load static %}
-<!DOCTYPE html>
-<html lang="ko">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MY PIN DAY - 오늘의 기록</title>
-    <link rel="stylesheet" href="{% static 'tracking/css/daily.css' %}">
-</head>
-<body>
-    <div class="frame">
-        <header class="myHeader">
-            <div class="myHeaderContainer">
-                <img src="{% static 'tracking/img/01a9f1a53c1fffd67329c95949f7294261923b46.png' %}" class="myLogo" width="200">
-                <div class="myPagePin">
-                    <div class="myPagePinTxt">마이페이지 | 핀마크</div>
-                </div>
-            </div>
-        </header>
-    </div>
-
-
-    <section class="bigBox" id="bigBox">
-        <form method="post" class="daily-record-form" novalidate>
-            {% csrf_token %}
-
-            {% if form.non_field_errors %}
-                <div class="field-error">{{ form.non_field_errors }}</div>
-            {% endif %}
-
-            {% include "tracking/_common_top_fields.html" %}
-
-            {% include "tracking/_scale_fields.html" %}
-
-            <div class="heartCondition" id="field-period-regularity">
-                <span>생리주기 변동성</span>
-                <div class="twoBtns">
-                    {% for radio in form.period_regularity %}
-                    {% if radio.data.value %}
-                    <label class="twoBtn" for="{{ radio.id_for_label }}">
-                        {{ radio.tag }}<span>{{ radio.choice_label }}</span>
-                    </label>
-                    {% endif %}
-                    {% endfor %}
-                </div>
-                {% if form.period_regularity.errors %}
-                    <div class="field-error">{{ form.period_regularity.errors }}</div>
-                {% endif %}
-            </div>
-
-            {# 생리중 여부에 따라 아래 두 항목 중 하나만 입력 (daily.js가 토글 처리) #}
-            <div class="heartCondition" id="field-is-menstruating">
-                <span>현재 생리중이신가요?</span>
-                <div class="twoBtns">
-                    {% for radio in form.is_menstruating %}
-                    {% if radio.data.value %}
-                    <label class="twoBtn" for="{{ radio.id_for_label }}">
-                        {{ radio.tag }}<span>{{ radio.choice_label }}</span>
-                    </label>
-                    {% endif %}
-                    {% endfor %}
-                </div>
-                {% if form.is_menstruating.errors %}
-                    <div class="field-error">{{ form.is_menstruating.errors }}</div>
-                {% endif %}
-            </div>
-
-            <div class="heartCondition" id="field-period-cycle" data-show-when="is_menstruating=Y">
-                <span>생리주기(일)</span>
-                {{ form.period_cycle_days }}
-                {% if form.period_cycle_days.errors %}
-                    <div class="field-error">{{ form.period_cycle_days.errors }}</div>
-                {% endif %}
-            </div>
-
-            <div class="heartCondition2" id="field-last-period-date" data-show-when="is_menstruating=N">
-                <span>최근 생리</span>
-                <div class="dateInputWrap">
-                    {{ form.last_period_date }}
-                    <svg class="dateIcon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                        <rect x="3" y="5" width="18" height="16" rx="3"></rect>
-                        <line x1="16" y1="3" x2="16" y2="7"></line>
-                        <line x1="8" y1="3" x2="8" y2="7"></line>
-                        <line x1="3" y1="10" x2="21" y2="10"></line>
-                    </svg>
-                </div>
-                {% if form.last_period_date.errors %}
-                    <div class="field-error">{{ form.last_period_date.errors }}</div>
-                {% endif %}
-            </div>
-
-            <div class="heartCondition" id="field-sleep-quality">
-                <span>수면의 질</span>
-                <div class="fourBtns">
-                    {% for radio in form.sleep_quality %}
-                    {% if radio.data.value %}
-                    <label class="fourBtn" for="{{ radio.id_for_label }}">
-                        {{ radio.tag }}<span>{{ radio.choice_label }}</span>
-                    </label>
-                    {% endif %}
-                    {% endfor %}
-                </div>
-                {% if form.sleep_quality.errors %}
-                    <div class="field-error">{{ form.sleep_quality.errors }}</div>
-                {% endif %}
-            </div>
-
-            <div class="btnContainer">
-                <button class="saveBtn" type="submit">
-                    {% if is_edit %}수정하기{% else %}저장{% endif %}
-                </button>
-            </div>
-        </form>
-    </section>
-
-    <script src="{% static 'tracking/js/daily.js' %}"></script>
 </body>
 </html>
