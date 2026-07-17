@@ -90,17 +90,48 @@ def _build_week_weeks(base_date, today, record_map):
     return [week]
 
 
-@login_required
 def home_view(request):
     today = timezone.localdate()
+
+    if not request.user.is_authenticated:
+        view_mode = request.GET.get("view", "month")
+        if view_mode not in ["week", "month"]:
+            view_mode = "month"
+
+        base_date = _parse_base_date(request.GET.get("date"), today)
+
+        if view_mode == "week":
+            prev_date = base_date - timedelta(days=7)
+            next_date = base_date + timedelta(days=7)
+            weeks = _build_week_weeks(base_date, today, {})
+        else:
+            base_date = base_date.replace(day=1)
+            prev_date = _add_months(base_date, -1)
+            next_date = _add_months(base_date, 1)
+            weeks = _build_month_weeks(base_date, today, {})
+
+        context = {
+            "records": [],
+            "events": [],
+            "weeks": weeks,
+            "view_mode": view_mode,
+            "current_date": base_date.strftime("%Y-%m-%d"),
+            "prev_date": prev_date.strftime("%Y-%m-%d"),
+            "next_date": next_date.strftime("%Y-%m-%d"),
+            "month_label": _month_label(base_date.month),
+            "year": base_date.year,
+            "banner_message": None,
+            "show_banner": False,
+            "is_guest": True,
+        }
+
+        return render(request, "home/calendar.html", context)
 
     records = DailyRecord.objects.filter(
         user=request.user
     ).order_by("record_date")
 
-    has_record = records.exists()
-
-    if not has_record:
+    if not records.exists():
         return render(request, "home/welcome.html", {"today": today})
 
     view_mode = request.GET.get("view", "month")
@@ -156,13 +187,15 @@ def home_view(request):
     return render(request, "home/calendar.html", context)
 
 
-@login_required
 def summary_view(request, record_date):
 
-    record = DailyRecord.objects.filter(
-        user=request.user,
-        record_date=record_date
-    ).first()
+    record = None
+
+    if request.user.is_authenticated:
+        record = DailyRecord.objects.filter(
+            user=request.user,
+            record_date=record_date,
+        ).first()
 
     context = {
         "record": record,
@@ -176,8 +209,10 @@ def summary_view(request, record_date):
     )
 
 
-@login_required
 def go_record_view(request, record_date):
+
+    if not request.user.is_authenticated:
+        return redirect("home:login_required")
 
     record = DailyRecord.objects.filter(
         user=request.user,
@@ -196,8 +231,9 @@ def go_record_view(request, record_date):
     )
 
 
-@login_required
 def graph_view(request):
+    if not request.user.is_authenticated:
+        return redirect("home:login_required")
 
     period = request.GET.get("period", "month")
     symptom = request.GET.get("symptom", "hot_flash")
@@ -320,3 +356,11 @@ def record_detail_view(request, record_date):
             "record_date": record_date,
         },
     )
+
+def login_required_page(request):
+    return render(request, "home/login_required.html")
+
+def index(request):
+    if request.user.is_authenticated:
+        return home_view(request)
+    return onboarding_view(request)

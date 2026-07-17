@@ -8,8 +8,8 @@ document.addEventListener("DOMContentLoaded", () => {
     return;
   }
 
-  const recordDetailUrlTemplate = dayActions.dataset.recordDetailUrlTemplate;
-  const createUrlTemplate = dayActions.dataset.createUrlTemplate;
+  const goRecordUrlTemplate =
+      dayActions.dataset.goRecordUrlTemplate;
 
   const buildUrl = (template, date) => {
     return template.replace("DATE_PLACEHOLDER", date);
@@ -18,7 +18,6 @@ document.addEventListener("DOMContentLoaded", () => {
   dayButtons.forEach((button) => {
     button.addEventListener("click", () => {
       const selectedDate = button.dataset.date;
-      const hasRecord = button.dataset.hasRecord === "true";
 
       dayButtons.forEach((dayButton) => {
         dayButton.classList.remove("calendar__day--selected");
@@ -28,11 +27,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
       calendarGrid.classList.add("calendar__grid--shrunk");
 
-      if (hasRecord) {
-        goRecordLink.href = buildUrl(recordDetailUrlTemplate, selectedDate);
-      } else {
-        goRecordLink.href = buildUrl(createUrlTemplate, selectedDate);
-      }
+      goRecordLink.href = buildUrl(goRecordUrlTemplate, selectedDate);
 
       dayActions.hidden = false;
     });
